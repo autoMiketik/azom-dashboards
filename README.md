@@ -15,4 +15,4 @@ Download the [dashboard package](dashboards/MOZA-CS-KS-Pro-Dashboards.zip) for t
 
 The layouts target MOZA CS Pro and KS Pro wheels through AZOM, with iRacing as the first telemetry environment. Use AZOM 1.7.5 or newer for formula channel mappings. Follow the [installation guide](dashboards/INSTALL.md) to set up live gaps, lap and fuel estimates, and setting-change notices.
 
-Earlier Race and Settings layouts have been displayed on a wheel. The revised Race and Qualy layouts, live gap behavior, and physical readability still need checking on the target SimHub host and wheel.
+The revised Race and Qualy package has received a successful wheel report. Detailed telemetry readings and the tested wheel and software versions remain to be recorded. [Verification notes](docs/verification.md)
