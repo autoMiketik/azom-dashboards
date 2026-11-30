@@ -94,12 +94,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 100,
-            "x": 20,
-            "y": 4
+            "width": 202,
+            "x": 14,
+            "y": 1
           },
           "id": 2,
           "macros": {},
@@ -111,7 +111,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 25,
+            "fontSize": 34,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -189,12 +189,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 180,
-            "x": 580,
-            "y": 4
+            "width": 202,
+            "x": 564,
+            "y": 1
           },
           "id": 3,
           "macros": {},
@@ -206,7 +206,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 25,
+            "fontSize": 34,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -214,6 +214,370 @@
             "paddingRight": 0,
             "paddingTop": 0,
             "text": "--:--",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
+        },
+        {
+          "actions": {},
+          "binding": {},
+          "borderStyle": {
+            "allBorders": 0,
+            "allCornerRadius": 0,
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 16,
+            "locked": false,
+            "visible": true,
+            "width": 151,
+            "x": 227,
+            "y": 0
+          },
+          "id": 29,
+          "macros": {},
+          "name": "Ahead gap label",
+          "plugins": [],
+          "text": {
+            "fontColor": {
+              "color": "#AEBBCA",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 13,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "AHEAD",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
+        },
+        {
+          "actions": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/TimeGapCarAhead\").value",
+                "((v)=>{const n=Number(v);return Number.isFinite(n)&&n>=1?(n-1).toFixed(1)+' s':'—';})(_result)"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
+          "borderStyle": {
+            "allBorders": 0,
+            "allCornerRadius": 0,
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 28,
+            "locked": false,
+            "visible": true,
+            "width": 151,
+            "x": 227,
+            "y": 16
+          },
+          "id": 26,
+          "macros": {},
+          "name": "Gap ahead",
+          "plugins": [],
+          "text": {
+            "fontColor": {
+              "color": "#F4F7FB",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 28,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "—",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
+        },
+        {
+          "actions": {},
+          "binding": {},
+          "borderStyle": {
+            "allBorders": 0,
+            "allCornerRadius": 0,
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 16,
+            "locked": false,
+            "visible": true,
+            "width": 151,
+            "x": 402,
+            "y": 0
+          },
+          "id": 30,
+          "macros": {},
+          "name": "Behind gap label",
+          "plugins": [],
+          "text": {
+            "fontColor": {
+              "color": "#AEBBCA",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 13,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "BEHIND",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
+        },
+        {
+          "actions": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/TimeGapCarBehind\").value",
+                "((v)=>{const n=Number(v);return Number.isFinite(n)&&n>=1?(n-1).toFixed(1)+' s':'—';})(_result)"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
+          "borderStyle": {
+            "allBorders": 0,
+            "allCornerRadius": 0,
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 28,
+            "locked": false,
+            "visible": true,
+            "width": 151,
+            "x": 402,
+            "y": 16
+          },
+          "id": 28,
+          "macros": {},
+          "name": "Gap behind",
+          "plugins": [],
+          "text": {
+            "fontColor": {
+              "color": "#F4F7FB",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 28,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "—",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -284,12 +648,81 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 166,
+            "height": 1,
+            "locked": false,
+            "visible": true,
+            "width": 752,
+            "x": 14,
+            "y": 44
+          },
+          "id": 27,
+          "macros": {},
+          "name": "Status bar divider",
+          "plugins": [],
+          "type": "Rectangle.qml"
+        },
+        {
+          "actions": {},
+          "binding": {},
+          "borderStyle": {
+            "allBorders": 5,
+            "allCornerRadius": 10,
+            "borderColor": {
+              "color": "#333333",
+              "type": "SOLID"
+            },
+            "bordersBottom": 5,
+            "bordersLeft": 5,
+            "bordersRight": 5,
+            "bordersTop": 5,
+            "radiusBottomLeft": 10,
+            "radiusBottomRight": 10,
+            "radiusTopLeft": 10,
+            "radiusTopRight": 10
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "innerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#FFFFFF",
+                "type": "SOLID"
+              },
+              "size": 0
+            },
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#34404D",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 187,
             "locked": false,
             "visible": true,
             "width": 1,
-            "x": 258,
-            "y": 55
+            "x": 246,
+            "y": 52
           },
           "id": 4,
           "macros": {},
@@ -353,12 +786,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 166,
+            "height": 187,
             "locked": false,
             "visible": true,
             "width": 1,
-            "x": 555,
-            "y": 55
+            "x": 533,
+            "y": 52
           },
           "id": 5,
           "macros": {},
@@ -417,9 +850,9 @@
             "height": 22,
             "locked": false,
             "visible": true,
-            "width": 220,
-            "x": 20,
-            "y": 58
+            "width": 221,
+            "x": 14,
+            "y": 49
           },
           "id": 6,
           "macros": {},
@@ -431,7 +864,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 15,
+            "fontSize": 19,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -509,12 +942,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 220,
-            "x": 20,
-            "y": 77
+            "width": 221,
+            "x": 14,
+            "y": 71
           },
           "id": 7,
           "macros": {},
@@ -526,7 +959,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 30,
+            "fontSize": 42,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -599,9 +1032,9 @@
             "height": 22,
             "locked": false,
             "visible": true,
-            "width": 220,
-            "x": 20,
-            "y": 113
+            "width": 221,
+            "x": 14,
+            "y": 115
           },
           "id": 8,
           "macros": {},
@@ -613,7 +1046,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 15,
+            "fontSize": 19,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -691,12 +1124,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 220,
-            "x": 20,
-            "y": 132
+            "width": 221,
+            "x": 14,
+            "y": 137
           },
           "id": 9,
           "macros": {},
@@ -708,7 +1141,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 28,
+            "fontSize": 40,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -781,9 +1214,9 @@
             "height": 22,
             "locked": false,
             "visible": true,
-            "width": 220,
-            "x": 20,
-            "y": 168
+            "width": 221,
+            "x": 14,
+            "y": 181
           },
           "id": 10,
           "macros": {},
@@ -795,7 +1228,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 15,
+            "fontSize": 19,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -873,12 +1306,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 220,
-            "x": 20,
-            "y": 187
+            "width": 221,
+            "x": 14,
+            "y": 203
           },
           "id": 11,
           "macros": {},
@@ -886,11 +1319,11 @@
           "plugins": [],
           "text": {
             "fontColor": {
-              "color": "#F4F7FB",
+              "color": "#71E6AD",
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 28,
+            "fontSize": 40,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -968,12 +1401,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 46,
+            "height": 45,
             "locked": false,
             "visible": true,
-            "width": 250,
-            "x": 280,
-            "y": 55
+            "width": 142,
+            "x": 263,
+            "y": 46
           },
           "id": 12,
           "macros": {},
@@ -985,9 +1418,9 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 36,
+            "fontSize": 44,
             "fontWeight": 700,
-            "horizontalAlignment": "AlignCenter",
+            "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
             "paddingLeft": 0,
             "paddingRight": 0,
@@ -1055,12 +1488,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 30,
+            "height": 35,
             "locked": false,
             "visible": true,
-            "width": 65,
-            "x": 476,
-            "y": 62
+            "width": 95,
+            "x": 416,
+            "y": 55
           },
           "id": 13,
           "macros": {},
@@ -1072,7 +1505,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 16,
+            "fontSize": 21,
             "fontWeight": 700,
             "horizontalAlignment": "AlignLeft",
             "paddingBottom": 0,
@@ -1104,7 +1537,7 @@
               ],
               "type": "METHOD_CHAINING"
             },
-            "text.fontColor.color": {
+            "text.fontColor": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/CarSettings_RPMShiftLight2\").value",
                 "((v)=>v===true||Number(v)>0?'#FF5967':'#F4F7FB')(_result)"
@@ -1157,12 +1590,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 102,
+            "height": 107,
             "locked": false,
             "visible": true,
-            "width": 210,
-            "x": 300,
-            "y": 97
+            "width": 260,
+            "x": 260,
+            "y": 91
           },
           "id": 14,
           "macros": {},
@@ -1174,7 +1607,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 94,
+            "fontSize": 104,
             "fontWeight": 700,
             "horizontalAlignment": "AlignCenter",
             "paddingBottom": 0,
@@ -1198,102 +1631,15 @@
         },
         {
           "actions": {},
-          "binding": {},
-          "borderStyle": {
-            "allBorders": 0,
-            "allCornerRadius": 0,
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "bordersBottom": 0,
-            "bordersLeft": 0,
-            "bordersRight": 0,
-            "bordersTop": 0,
-            "radiusBottomLeft": 0,
-            "radiusBottomRight": 0,
-            "radiusTopLeft": 0,
-            "radiusTopRight": 0
-          },
-          "children": [],
-          "effect": {
-            "blinkDelay": 250,
-            "blinkEnabled": false,
-            "blurRadius": 0,
-            "gravitySensorEnabled": false,
-            "opacity": 100,
-            "outerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#00000000",
-                "type": "SOLID"
-              },
-              "depth": 0,
-              "direction": 0
-            },
-            "rotation": 0
-          },
-          "general": {
-            "backgroundColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderRadius": 0,
-            "borderWidth": 0,
-            "height": 21,
-            "locked": false,
-            "visible": true,
-            "width": 210,
-            "x": 300,
-            "y": 195
-          },
-          "id": 15,
-          "macros": {},
-          "name": "Delta label",
-          "plugins": [],
-          "text": {
-            "fontColor": {
-              "color": "#AEBBCA",
-              "type": "SOLID"
-            },
-            "fontFamily": "Manrope3",
-            "fontSize": 15,
-            "fontWeight": 700,
-            "horizontalAlignment": "AlignCenter",
-            "paddingBottom": 0,
-            "paddingLeft": 0,
-            "paddingRight": 0,
-            "paddingTop": 0,
-            "text": "Δ VS SESSION BEST",
-            "verticalAlignment": "AlignCenter",
-            "wrapText": false
-          },
-          "textEffect": {
-            "shadowBlur": 0,
-            "shadowColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "shadowDepth": 0,
-            "shadowDirection": 0
-          },
-          "type": "Text.qml"
-        },
-        {
-          "actions": {},
           "binding": {
             "text.text": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/GAP\").value",
-                "((v)=>{const n=Number(v);if(!Number.isFinite(n))return '—';return (n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(2)+' s';})(_result)"
+                "((v)=>{if(v===undefined||v===null||v==='')return '—';const n=Number(v);if(!Number.isFinite(n))return '—';return (n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(2)+' s';})(_result)"
               ],
               "type": "METHOD_CHAINING"
             },
-            "text.fontColor.color": {
+            "text.fontColor": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/GAP\").value",
                 "((v)=>{const n=Number(v);if(!Number.isFinite(n))return '#F4F7FB';return n<0?'#71E6AD':n>0?'#FF8994':'#F4F7FB';})(_result)"
@@ -1346,12 +1692,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 30,
+            "height": 50,
             "locked": false,
             "visible": true,
-            "width": 230,
-            "x": 290,
-            "y": 214
+            "width": 274,
+            "x": 253,
+            "y": 198
           },
           "id": 16,
           "macros": {},
@@ -1363,7 +1709,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 30,
+            "fontSize": 44,
             "fontWeight": 700,
             "horizontalAlignment": "AlignCenter",
             "paddingBottom": 0,
@@ -1436,9 +1782,9 @@
             "height": 22,
             "locked": false,
             "visible": true,
-            "width": 190,
-            "x": 570,
-            "y": 58
+            "width": 221,
+            "x": 545,
+            "y": 49
           },
           "id": 17,
           "macros": {},
@@ -1450,7 +1796,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 15,
+            "fontSize": 19,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -1528,12 +1874,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 190,
-            "x": 570,
-            "y": 77
+            "width": 221,
+            "x": 545,
+            "y": 71
           },
           "id": 18,
           "macros": {},
@@ -1545,7 +1891,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 30,
+            "fontSize": 40,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -1618,9 +1964,9 @@
             "height": 22,
             "locked": false,
             "visible": true,
-            "width": 190,
-            "x": 570,
-            "y": 113
+            "width": 221,
+            "x": 545,
+            "y": 115
           },
           "id": 19,
           "macros": {},
@@ -1632,7 +1978,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 15,
+            "fontSize": 19,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -1710,12 +2056,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 190,
-            "x": 570,
-            "y": 132
+            "width": 221,
+            "x": 545,
+            "y": 137
           },
           "id": 20,
           "macros": {},
@@ -1727,7 +2073,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 28,
+            "fontSize": 36,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -1800,9 +2146,9 @@
             "height": 22,
             "locked": false,
             "visible": true,
-            "width": 190,
-            "x": 570,
-            "y": 168
+            "width": 221,
+            "x": 545,
+            "y": 181
           },
           "id": 21,
           "macros": {},
@@ -1814,7 +2160,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 15,
+            "fontSize": 19,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -1892,12 +2238,12 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 34,
+            "height": 43,
             "locked": false,
             "visible": true,
-            "width": 190,
-            "x": 570,
-            "y": 187
+            "width": 221,
+            "x": 545,
+            "y": 203
           },
           "id": 22,
           "macros": {},
@@ -1909,7 +2255,7 @@
               "type": "SOLID"
             },
             "fontFamily": "Manrope3",
-            "fontSize": 28,
+            "fontSize": 39,
             "fontWeight": 700,
             "horizontalAlignment": "AlignRight",
             "paddingBottom": 0,
@@ -2260,7 +2606,7 @@
   },
   "id": 0,
   "imageResources": [],
-  "lastModified": 1796023984,
+  "lastModified": 1796024741,
   "macros": {},
   "name": "MOZA Race",
   "plugins": [],

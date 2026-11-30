@@ -1,35 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="640" viewBox="0 0 820 640">
-  <rect width="820" height="640" fill="#232a34"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1208" viewBox="0 0 820 1208">
+  <defs>
+    <g id="driving-frame">
+      <rect width="780" height="248" fill="#0D1117"/>
+      <path d="M14 44.5H766 M246.5 52V239 M533.5 52V239" stroke="#34404D" stroke-width="1"/>
+      <g font-size="34">
+        <text x="14" y="22.5">P4</text>
+        <text x="766" y="22.5" text-anchor="end">23:48.000</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="302.5" y="8" font-size="13" fill="#AEBBCA">AHEAD</text>
+        <text x="477.5" y="8" font-size="13" fill="#AEBBCA">BEHIND</text>
+        <text x="302.5" y="30" font-size="28">1.2 s</text>
+        <text x="477.5" y="30" font-size="28">0.8 s</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="820" height="1208" fill="#232a34"/>
   <g font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="700">
-    <text x="20" y="26" fill="#F4F7FB" font-size="18">RACE · SETTING CHANGE VIEW</text>
-    <rect x="20" y="40" width="780" height="248" fill="#E8B760"/>
-    <text x="410" y="98" fill="#0D1117" font-size="32" text-anchor="middle">Brake Bias</text>
-    <text x="410" y="209" fill="#0D1117" font-size="112" text-anchor="middle">56.2%</text>
+    <text x="20" y="26" fill="#F4F7FB" font-size="18">RACE · NORMAL VIEW</text>
+    <g transform="translate(20 40)" dominant-baseline="central" fill="#F4F7FB">
+      <use href="#driving-frame"/>
+      <g fill="#AEBBCA" font-size="19">
+        <text x="14" y="60">CURRENT LAP</text>
+        <text x="14" y="126">LAST LAP</text>
+        <text x="14" y="192">BEST LAP</text>
+        <g text-anchor="end">
+          <text x="766" y="60">FUEL LEFT</text>
+          <text x="766" y="126">FUEL PER LAP</text>
+          <text x="766" y="192">EST. FUEL LAPS</text>
+        </g>
+      </g>
+      <text x="14" y="92.5" font-size="42">0:38.213</text>
+      <text x="14" y="158.5" font-size="40">1:42.635</text>
+      <text x="14" y="224.5" fill="#71E6AD" font-size="40">1:41.782</text>
+      <text x="405" y="68.5" font-size="44" text-anchor="end">187</text>
+      <text x="416" y="72.5" fill="#AEBBCA" font-size="21">km/h</text>
+      <text x="390" y="144.5" font-size="104" text-anchor="middle">5</text>
+      <text x="390" y="223" fill="#71E6AD" font-size="44" text-anchor="middle">−0.26 s</text>
+      <g text-anchor="end">
+        <text x="766" y="92.5" font-size="40">36.5 L</text>
+        <text x="766" y="158.5" font-size="36">2.47 L/lap</text>
+        <text x="766" y="224.5" font-size="39">14.8 laps</text>
+      </g>
+    </g>
+    <text x="20" y="326" fill="#F4F7FB" font-size="18">QUALY · NORMAL VIEW</text>
+    <g transform="translate(20 340)" dominant-baseline="central" fill="#F4F7FB">
+      <use href="#driving-frame"/>
+      <g fill="#AEBBCA" font-size="21">
+        <text x="14" y="73">CURRENT LAP</text>
+        <text x="14" y="164">EST. LAP TIME</text>
+        <text x="766" y="73" text-anchor="end">FUEL LEFT</text>
+        <text x="766" y="164" text-anchor="end">EST. FUEL LAPS</text>
+      </g>
+      <text x="14" y="113" font-size="46">0:38.213</text>
+      <text x="14" y="204" font-size="46">1:41.962</text>
+      <text x="405" y="68.5" font-size="44" text-anchor="end">187</text>
+      <text x="416" y="72.5" fill="#AEBBCA" font-size="21">km/h</text>
+      <text x="390" y="144.5" font-size="104" text-anchor="middle">5</text>
+      <text x="390" y="223" fill="#FF8994" font-size="44" text-anchor="middle">+0.18 s</text>
+      <text x="766" y="113" font-size="44" text-anchor="end">8.5 L</text>
+      <text x="766" y="204" font-size="42" text-anchor="end">3.4 laps</text>
+    </g>
+    <g transform="translate(0 600)">
+      <text x="20" y="26" fill="#F4F7FB" font-size="18">RACE · SETTING CHANGE VIEW</text>
+      <rect x="20" y="40" width="780" height="248" fill="#E8B760"/>
+      <text x="410" y="98" fill="#0D1117" font-size="32" text-anchor="middle">Brake Bias</text>
+      <text x="410" y="209" fill="#0D1117" font-size="112" text-anchor="middle">56.2%</text>
 
-    <text x="20" y="326" fill="#F4F7FB" font-size="18">SETTINGS PAGE · NORMAL VIEW</text>
-    <rect x="20" y="340" width="780" height="248" fill="#0D1117"/>
-    <path d="M284 380V570 M530 380V570 M40 480H780" stroke="#34404D" stroke-width="1"/>
-    <g fill="#AEBBCA" font-size="16" text-anchor="middle">
-      <text x="164" y="414">ABS</text>
-      <text x="410" y="414">BRAKE BIAS</text>
-      <text x="656" y="414">TRACTION CONTROL</text>
-      <text x="164" y="508">ENGINE MAP</text>
-      <text x="410" y="508">ENGINE BRAKING</text>
-      <text x="656" y="508">TC 2</text>
+      <text x="20" y="326" fill="#F4F7FB" font-size="18">SETTINGS PAGE · NORMAL VIEW</text>
+      <rect x="20" y="340" width="780" height="248" fill="#0D1117"/>
+      <path d="M284 380V570 M530 380V570 M40 480H780" stroke="#34404D" stroke-width="1"/>
+      <g fill="#AEBBCA" font-size="16" text-anchor="middle">
+        <text x="164" y="414">ABS</text>
+        <text x="410" y="414">BRAKE BIAS</text>
+        <text x="656" y="414">TRACTION CONTROL</text>
+        <text x="164" y="508">ENGINE MAP</text>
+        <text x="410" y="508">ENGINE BRAKING</text>
+        <text x="656" y="508">TC 2</text>
+      </g>
+      <g fill="#F4F7FB" font-size="44" text-anchor="middle">
+        <text x="164" y="465">4</text>
+        <text x="410" y="465">56.2%</text>
+        <text x="656" y="465">3</text>
+        <text x="164" y="558">2</text>
+        <text x="410" y="558">5</text>
+        <text x="656" y="558">—</text>
+      </g>
+      <path d="M142 473H186 M388 473H432 M634 473H678" stroke-width="3"/>
+      <path d="M142 566H186 M388 566H432 M634 566H678" stroke-width="3"/>
+      <path d="M142 473H186 M142 566H186" stroke="#67C8C1"/>
+      <path d="M388 473H432 M388 566H432" stroke="#E8B760"/>
+      <path d="M634 473H678" stroke="#B5A1EC"/>
+      <path d="M634 566H678" stroke="#B6C77B"/>
     </g>
-    <g fill="#F4F7FB" font-size="44" text-anchor="middle">
-      <text x="164" y="465">4</text>
-      <text x="410" y="465">56.2%</text>
-      <text x="656" y="465">3</text>
-      <text x="164" y="558">2</text>
-      <text x="410" y="558">5</text>
-      <text x="656" y="558">—</text>
-    </g>
-    <path d="M142 473H186 M388 473H432 M634 473H678" stroke-width="3"/>
-    <path d="M142 566H186 M388 566H432 M634 566H678" stroke-width="3"/>
-    <path d="M142 473H186 M142 566H186" stroke="#67C8C1"/>
-    <path d="M388 473H432 M388 566H432" stroke="#E8B760"/>
-    <path d="M634 473H678" stroke="#B5A1EC"/>
-    <path d="M634 566H678" stroke="#B6C77B"/>
   </g>
 </svg>

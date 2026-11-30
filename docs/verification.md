@@ -1,5 +1,12 @@
 # Dashboard verification
 
+## 2026-11-30 · Race readability and Qualy
+
+- Revised Race enlarges the readouts, gives the best lap time a fixed green color, and replaces the delta label with a larger signed value. Qualy uses the same top bar and driving readouts, with current and estimated lap time on the left and fuel and estimated fuel laps on the right.
+- Source check. The SimHub 9.13.8 reference assembly bundled with AZOM registers `PersistantTrackerPlugin.DriverAhead_00_Gap` and `DriverBehind_00_Gap` from the on-track opponent lists and reads each opponent's relative gap to the player. It also registers `EstimatedLapTime_SessionBestBasedSimhub`. AZOM provides both float gap channels and the estimated lap time channel. [SimHub reference version](https://github.com/giantorth/AZOM/blob/v1.7.6/libs/SimHub/VERSION) · [AZOM gap channels](https://github.com/giantorth/AZOM/blob/v1.7.6/Data/Telemetry.json#L9317-L9360)
+- Local simulation. The two gap formulas and both layouts passed checks for changing values, unavailable opponents, and valid zero gaps. The signed delta returned green, red, and neutral for negative, positive, and zero values. The Qualy estimate and the setting-change overlay on all three layouts passed simulated input checks. Inspected the rendered design preview at the 780 × 248 layout size.
+- Restart point. Apply the Race and Qualy mappings in the [installation guide](../dashboards/INSTALL.md). With traffic in iRacing, compare both gaps to Relative mid-lap and through start/finish. Check delta sign and color against the cockpit, verify the Qualy estimate after recording a reference lap, and record observed values and software and firmware versions. Check legibility and the overlay on the wheel.
+
 ## 2026-11-30 · Overlay background binding
 
 - Wheel report. After the mapping was reloaded, a setting change partially obscured the neutral gear indicator, and the notice was unreadable.

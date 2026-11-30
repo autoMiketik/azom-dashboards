@@ -1,6 +1,6 @@
 # MOZA CS Pro / KS Pro Dashboards
 
-Download the [dashboard package](dashboards/MOZA-CS-KS-Pro-Dashboards.zip) for two MOZA Dash Studio layouts: Race and Settings. A setting change temporarily takes over the full display: its name appears at the top, its value is large and centered, and the background matches that setting's accent color. The same dashboard reappears after five seconds. The display runs through SimHub and AZOM channel formulas; using the package needs no Python install, helper app, or separate background process.
+Download the [dashboard package](dashboards/MOZA-CS-KS-Pro-Dashboards.zip) for three MOZA Dash Studio layouts. **Race** shows lap times, fuel, and live gaps. **Qualy** prioritizes current lap time and the estimated finish time for that lap. **Settings** shows the current in-car adjustments. A setting change fills the display for five seconds with its name, value, and matching accent color. The display runs through SimHub and AZOM channel formulas.
 
 ## Files
 
@@ -13,6 +13,6 @@ Download the [dashboard package](dashboards/MOZA-CS-KS-Pro-Dashboards.zip) for t
 
 ## Compatibility and verification
 
-The layouts target MOZA CS Pro and KS Pro wheels through AZOM, with iRacing as the first telemetry environment. The notice uses AZOM's formula channel mappings and requires a version with that feature (AZOM 1.7.5 or newer). Fuel estimates need AZOM channel mapping as described in the installation guide.
+The layouts target MOZA CS Pro and KS Pro wheels through AZOM, with iRacing as the first telemetry environment. Use AZOM 1.7.5 or newer for formula channel mappings. Follow the [installation guide](dashboards/INSTALL.md) to set up live gaps, lap and fuel estimates, and setting-change notices.
 
-The package has not yet been imported into Dashboard Studio or exercised on a wheel. Live telemetry values, the notice formula, physical readability, and wheel behavior still need checking on the target SimHub host and wheel.
+Earlier Race and Settings layouts have been displayed on a wheel. The revised Race and Qualy layouts, live gap behavior, and physical readability still need checking on the target SimHub host and wheel.
