@@ -1934,7 +1934,7 @@
         {
           "actions": {},
           "binding": {
-            "general.backgroundColor.color": {
+            "general.backgroundColor": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/SessionTypeName\").value",
                 "((v)=>{if(v===undefined||v===null||String(v)==='')return '#00000000';const p=String(v).split('|');return p.length===3?p[2]:'#00000000';})(_result)"
@@ -2260,7 +2260,7 @@
   },
   "id": 0,
   "imageResources": [],
-  "lastModified": 1795739070,
+  "lastModified": 1796023984,
   "macros": {},
   "name": "MOZA Race",
   "plugins": [],

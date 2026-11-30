@@ -1,5 +1,12 @@
 # Dashboard verification
 
+## 2026-11-30 · Overlay background binding
+
+- Wheel report. After the mapping was reloaded, a setting change partially obscured the neutral gear indicator, and the notice was unreadable.
+- Layout correction. Race and Settings now bind the backdrop to `general.backgroundColor`, the target described by the Dashboard Studio metadata and used by the AZOM exporter. The dark overlay text depends on the accent backdrop for contrast. [Dashboard Studio metadata](https://github.com/giantorth/AZOM/blob/v1.7.6/docs/dashboard-studio.md#bindable-properties) · [AZOM exporter](https://github.com/giantorth/AZOM/blob/v1.7.6/UI/DjsonImport/BindingTranslator.cs#L490-L498)
+- Local simulation. Node.js passed the SimHub formula output through both dashboards' binding expressions. All six settings returned the matching Settings-page color, heading, and value. Repeated changes replaced the notice, and expiry returned a transparent background and empty text.
+- Restart point. Upload the updated Race layout over the existing Race layout in AZOM, confirm its `SessionTypeName` mapping, and change brake bias in a car that exposes it. Check for a full gold background, readable text, and the return to Race after five seconds. Repeat on Settings. The updated layout still needs wheel verification.
+
 ## 2026-11-30 · AZOM text-channel mapping reload
 
 - Wheel report. Race and Settings uploaded and displayed. The overlay did not appear after a setting change, and reopening the formula editor showed the default `SessionTypeName` property. Wheel model, firmware, SimHub and AZOM versions, car, session, and telemetry values are unrecorded.
