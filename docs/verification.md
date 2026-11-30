@@ -1,5 +1,12 @@
 # Dashboard verification
 
+## 2026-11-30 · AZOM text-channel mapping reload
+
+- Wheel report. Race and Settings uploaded and displayed. The overlay did not appear after a setting change, and reopening the formula editor showed the default `SessionTypeName` property. Wheel model, firmware, SimHub and AZOM versions, car, session, and telemetry values are unrecorded.
+- Local formula check. Node.js compiled the JavaScript body and passed checks with simulated input for the initial baseline, an ABS change from zero, a subsequent brake-bias change, timer reset, and expiry. This was a simulation of formula inputs.
+- AZOM source check. The 1.7.5 and 1.7.6 live edit handler skips text channels. Applying stored overrides includes them, and the dashboard switch path can rebind them. [Live edit](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/ChannelMappingCoordinator.cs#L119-L143) · [Stored overrides](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/Dashboard/DashboardProfileStore.cs#L896-L926) · [Switch](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/DashboardBindingCoordinator.cs#L871-L892)
+- Restart point. Save the JavaScript body in each dashboard as described in the [installation guide](../dashboards/INSTALL.md). Switch away and back on the wheel, then check whether the same profile loads the formula. If it does, test a setting that changes in SimHub during live iRacing telemetry and record the wheel result.
+
 ## 2026-11-27 · Full-screen SimHub-native setting view
 
 ### Documentation check
