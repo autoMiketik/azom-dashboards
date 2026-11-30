@@ -21,7 +21,7 @@ Keep all four Race and Qualy editable and exported files byte-for-byte identical
 | 3 | [Build adaptive Settings](../briefs/adaptive-settings/settings-layout.md) | Standard | Single |
 | 4 | [Package and verify the update](../briefs/adaptive-settings/package.md) | Standard | Single |
 
-The [manifest](adaptive-settings.toml) runs these tasks in sequence in one execution worktree. Each task uses a pinned writer and a cross-family reviewer. The runner saves the exact check outputs and a clean review before accepting each task. Reviewers read saved evidence and inspect the candidate. A failing check, scope violation, unresolved review, or ambiguous dispatch stops the runner at the saved attempt.
+The [manifest](adaptive-settings.toml) runs these tasks in sequence in one execution worktree. Each task uses a pinned Codex writer and a separate pinned Codex reviewer. Because both routes use the OpenAI family, the review is recorded as the review tool's same-family fallback. The runner saves the exact check outputs and a clean review before accepting each task. Reviewers read saved evidence and inspect the candidate. A failing check, scope violation, unresolved review, or ambiguous dispatch stops the runner at the saved attempt.
 
 ## Acceptance and handoff
 

@@ -46,8 +46,8 @@ risk = "low"
 depends_on = []
 
 [tasks.providers]
-worker = ["cursor:grok-4.7-low"]
-reviewer = ["codex:gpt-6.2-sol@low"]
+worker = ["codex:gpt-6.2-sol@low"]
+reviewer = ["codex:gpt-6.2-astra@low"]
 
 [[tasks]]
 id = "shared-library"
@@ -69,8 +69,8 @@ risk = "medium"
 depends_on = ["prototype-evidence"]
 
 [tasks.providers]
-worker = ["cursor:grok-4.7-medium"]
-reviewer = ["codex:gpt-6.2-sol@medium"]
+worker = ["codex:gpt-6.2-sol@medium"]
+reviewer = ["codex:gpt-6.2-astra@medium"]
 
 [[tasks]]
 id = "settings-layout"
@@ -98,8 +98,8 @@ risk = "medium"
 depends_on = ["shared-library"]
 
 [tasks.providers]
-worker = ["cursor:grok-4.7-medium"]
-reviewer = ["codex:gpt-6.2-sol@medium"]
+worker = ["codex:gpt-6.2-sol@medium"]
+reviewer = ["codex:gpt-6.2-astra@medium"]
 
 [[tasks]]
 id = "package-for-wheel-test"
@@ -128,5 +128,5 @@ risk = "low"
 depends_on = ["settings-layout"]
 
 [tasks.providers]
-worker = ["cursor:grok-4.7-medium"]
-reviewer = ["codex:gpt-6.2-sol@low"]
+worker = ["codex:gpt-6.2-sol@medium"]
+reviewer = ["codex:gpt-6.2-astra@low"]
