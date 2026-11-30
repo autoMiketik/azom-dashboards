@@ -1,0 +1,132 @@
+[plan]
+approved = true
+goal = "Deliver adaptive prototype-first MOZA Settings and overlays with one editable palette"
+acceptance = [
+  "Prototype F8 and SimHub evidence drives the settings list and the fallback for cars with limited evidence.",
+  "A shared ES5.1 SimHub extension serves short AZOM mapping calls and one user-editable palette.",
+  "Settings lays out one to six controls per page, rotates overflow at a configurable interval, and holds the changed control's page during its matching five-second overlay.",
+  "The editable and exported Race and Qualy files match d03f43b byte for byte.",
+  "An installable ZIP, setup guide, preview, and offline evidence are ready for the user's later hardware test.",
+]
+integration = "Accept task commits in one runner-owned worktree. After runner completion, the lead reviews saved checks and reviews, integrates and pushes the package, records the exact user test handoff, and verifies cleanup."
+failure_policy = "stop_and_resume"
+restart_policy = "With no persisted state start prototype-evidence. After launch reconcile the same plan identity, execution worktree, jobs, accepted commits, and saved checks and reviews before continuing. Preserve failed candidates and use supported recovery for a failed task."
+human_gates = []
+
+[[tasks]]
+id = "prototype-evidence"
+brief = "../briefs/adaptive-settings/prototype-evidence.md"
+source_scope = ["telemetry/prototype-adjustments.csv"]
+verification = [
+  "git diff --check",
+  """python3 - <<'PY'
+import csv
+from pathlib import Path
+path = Path("telemetry/prototype-adjustments.csv")
+with path.open(newline="", encoding="utf-8") as stream:
+    rows = list(csv.DictReader(stream))
+fields = {"car", "car_id", "control", "simhub_property", "unit", "evidence", "source", "observed_value", "notes"}
+cars = {"Audi R18", "Porsche 919", "HPD ARX-01c", "Dallara P217", "Ligier JS P320", "Aston Martin Valkyrie AMR-LMH", "Acura ARX-06", "BMW M Hybrid V8", "Cadillac V-Series.R", "Ferrari 499P", "Porsche 963"}
+assert rows and set(rows[0]) == fields
+assert cars <= {row["car"] for row in rows}
+for row in rows:
+    assert row["control"] and row["evidence"] and row["notes"]
+    assert row["source"].startswith("https://"), row
+    assert not row["observed_value"] or row["evidence"] in {"recorded sample", "live SimHub"}
+    if row["evidence"] == "live SimHub":
+        assert row["simhub_property"] and row["unit"] and row["observed_value"]
+print(f"{len(rows)} evidence records cover the required prototype models.")
+PY""",
+]
+role = "worker"
+tier = "light"
+worker_tier = "light"
+review = "single"
+risk = "low"
+depends_on = []
+
+[tasks.providers]
+worker = ["cursor:grok-4.7-low"]
+reviewer = ["codex:gpt-6.2-sol@low"]
+
+[[tasks]]
+id = "shared-library"
+brief = "../briefs/adaptive-settings/shared-library.md"
+source_scope = [
+  "dashboards/JavascriptExtensions/MozaDash.js",
+  "dashboards/JavascriptExtensions/MozaDashConfig.js",
+  "tests/moza-settings.test.cjs",
+]
+verification = [
+  "node --test tests/moza-settings.test.cjs",
+  "git diff --check",
+]
+role = "worker"
+tier = "standard"
+worker_tier = "standard"
+review = "single"
+risk = "medium"
+depends_on = ["prototype-evidence"]
+
+[tasks.providers]
+worker = ["cursor:grok-4.7-medium"]
+reviewer = ["codex:gpt-6.2-sol@medium"]
+
+[[tasks]]
+id = "settings-layout"
+brief = "../briefs/adaptive-settings/settings-layout.md"
+source_scope = [
+  "dashboards/editable/02-settings.mzdash",
+  "dashboards/exports/02-settings.mzdash",
+  "docs/mockups/dashboard-preview.svg",
+  "docs/mockups/dashboard-preview.png",
+  "tools/update_settings_bindings.cjs",
+  "tests/moza-settings-layout.test.cjs",
+]
+verification = [
+  "node tools/update_settings_bindings.cjs --check",
+  "node --test tests/moza-settings.test.cjs tests/moza-settings-layout.test.cjs",
+  "cmp dashboards/editable/02-settings.mzdash dashboards/exports/02-settings.mzdash",
+  "git diff --exit-code d03f43b -- dashboards/editable/01-race.mzdash dashboards/exports/01-race.mzdash dashboards/editable/03-qualy.mzdash dashboards/exports/03-qualy.mzdash",
+  "git diff --check",
+]
+role = "worker"
+tier = "standard"
+worker_tier = "standard"
+review = "single"
+risk = "medium"
+depends_on = ["shared-library"]
+
+[tasks.providers]
+worker = ["cursor:grok-4.7-medium"]
+reviewer = ["codex:gpt-6.2-sol@medium"]
+
+[[tasks]]
+id = "package-for-wheel-test"
+brief = "../briefs/adaptive-settings/package.md"
+source_scope = [
+  "README.md",
+  "PROJECT_GOALS.md",
+  "dashboards/INSTALL.md",
+  "dashboards/bindings.csv",
+  "dashboards/MOZA-CS-KS-Pro-Dashboards.zip",
+  "docs/verification.md",
+  "tools/package_dashboards.py",
+]
+verification = [
+  "python3 -B tools/package_dashboards.py --check",
+  "node tools/update_settings_bindings.cjs --check",
+  "node --test tests/moza-settings.test.cjs tests/moza-settings-layout.test.cjs",
+  "git diff --exit-code d03f43b -- dashboards/editable/01-race.mzdash dashboards/exports/01-race.mzdash dashboards/editable/03-qualy.mzdash dashboards/exports/03-qualy.mzdash dashboards/setting-change-notice.js",
+  "git diff --check",
+]
+role = "worker"
+tier = "standard"
+worker_tier = "standard"
+review = "single"
+risk = "low"
+depends_on = ["settings-layout"]
+
+[tasks.providers]
+worker = ["cursor:grok-4.7-medium"]
+reviewer = ["codex:gpt-6.2-sol@low"]
