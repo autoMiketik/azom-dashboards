@@ -2,20 +2,20 @@
 
 ## Current restart point
 
-Adaptive Settings stopped at `prototype-evidence` after job `898` exhausted its pinned Cursor quota.
-The approved manifest is amended to use Codex Sol writers and Codex Astra reviewers. Recovery
-candidate commit `18ff67e` is in the retained plan worktree after checks passed and the review's
-minor BMW label finding was fixed. Next commit the plan amendment, integrate the candidate into
-source, then run `agent-plan recover` with the saved check and review-resolution evidence. Resume
-only after the plan reports the first task accepted.
+`prototype-evidence` is accepted after supported recovery. Resume the same manifest at
+`shared-library` with `agent-plan resume docs/plans/adaptive-settings.toml`. The approved routes
+are Codex-only. Plan generation 2 is based on `b1bb213` (main). Retain generation 1 worktree
+`/home/mike/.herdr/worktrees/moza/agent-plan-e406c3875a5ed08b` (900K, clean, plan-owned) until
+integration and evidence are complete. The source branch is clean and four commits ahead of
+`origin/main`; push with the completed package integration.
 
 ### 2026-11-30 — Adaptive Settings and shared palette
 
-- Status: In progress; recovery candidate ready for source integration.
-- Implemented: Amended the approved provider policy to Codex-only. Candidate CSV contains 53 source-cited records for all 11 required prototypes.
-- Files: [Plan](docs/plans/adaptive-settings.md), [manifest](docs/plans/adaptive-settings.toml), [fix brief](docs/briefs/adaptive-settings/fix-prototype-evidence-1.md), and candidate `telemetry/prototype-adjustments.csv` in the plan worktree.
-- Verification: `agent-plan validate` and `dry-run` passed after amendment. Jobs `899` and `901` passed `git diff --check`; lead reran the schema, coverage, and whitespace checks successfully (53 records, all 11 models).
-- Review: Job `900`, Codex Astra same-family fallback, found one minor BMW label omission. Job `901` fixed it; lead verified the official 2025.09.24 patch notes and final rows. No re-review for this minor fix.
-- Commit/push: Candidate commit `18ff67e` exists in the plan worktree. Coordination changes remain uncommitted on source HEAD `4395934`.
-- Blockers: Original runner job `898` remains failed with Cursor quota exhaustion. Preserve the plan worktree `/home/mike/.herdr/worktrees/moza/agent-plan-e406c3875a5ed08b` (900K; candidate commit, runner-owned) through recovery and final integration.
-- Exact next step: Commit the amended plan and this status record, integrate candidate `18ff67e` into source, and call supported `agent-plan recover` with saved evidence. Resume only after `prototype-evidence` is accepted.
+- Status: In progress; first task accepted, remaining tasks pending.
+- Implemented: `telemetry/prototype-adjustments.csv` has 53 source-cited records across all 11 required prototypes. The approved provider policy is Codex-only.
+- Files: [Plan](docs/plans/adaptive-settings.md), [manifest](docs/plans/adaptive-settings.toml), [fix brief](docs/briefs/adaptive-settings/fix-prototype-evidence-1.md), and [prototype evidence](telemetry/prototype-adjustments.csv).
+- Verification: `agent-plan validate` and `dry-run` passed. Jobs `899` and `901` passed; lead reran the schema, required-model coverage, whitespace, and `git diff --check` checks (53 records, all 11 models). Recovery evidence is saved in plan state from `/tmp/moza-prototype-verification.md` and `/tmp/moza-prototype-review.md`.
+- Review: Job `900`, Codex Astra same-family fallback, found a minor BMW label omission. Job `901` fixed it. Lead verified the official 2025.09.24 patch notes and final rows; no second review was run for the minor fix.
+- Commit/push: `3e624db` records the route amendment and recovery brief; `18ff67e` adds the accepted CSV; merge `b1bb213` integrates it. Main is four commits ahead of origin; push with final package integration.
+- Blockers: None for the next task. The original job `898` remains recorded as failed in history; supported recovery accepted its replacement candidate.
+- Exact next step: Run `agent-plan resume docs/plans/adaptive-settings.toml` from the project. It must continue at `shared-library` in generation 2. Retain generation 1 plan worktree `/home/mike/.herdr/worktrees/moza/agent-plan-e406c3875a5ed08b` (900K, clean) until final integration and evidence are complete.
