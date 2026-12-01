@@ -1,0 +1,277 @@
+// SimHub global extension for the MOZA Settings page and change overlay.
+var MozaDash = (function () {
+    "use strict";
+
+    var gameData = "DataCorePlugin.GameData.";
+    var durationMs = 5000;
+    var framePrefix = "MS1";
+    var colorAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+    // Codes are part of the MS1 packet contract. Keep them stable when editing the palette.
+    var controls = {
+        B: { label: "Brake Bias", colorKey: "brakeBias", color: "#E8B760",
+            sources: [gameData + "BrakeBias"], display: brakeBias },
+        A: { label: "ABS", colorKey: "abs", color: "#67C8C1",
+            sources: [gameData + "ABSLevel"], display: discreteMode },
+        T: { label: "Traction Control", colorKey: "tractionControl", color: "#B5A1EC",
+            sources: [gameData + "TCLevel"], display: tractionControl },
+        M: { label: "Engine Map", colorKey: "engineMap", color: "#7DA8EA",
+            sources: [gameData + "ECUMap"], display: discreteMode },
+        E: { label: "Engine Braking", colorKey: "engineBraking", color: "#E59BAA",
+            sources: [gameData + "EngineBrake"], display: discreteMode },
+        S: { label: "TC 2", colorKey: "tc2", color: "#B6C77B",
+            sources: [gameData + "TC_B"], display: discreteMode }
+    };
+
+    // Candidate sources and profile order are based on telemetry/prototype-adjustments.csv
+    // and telemetry/simhub.csv. The shared TC level does not identify the Gain/Slip field.
+    // Pending live validation: prototype TC field order, throttle shape, deployment mode
+    // and signed offset, brake migration and target, and the Valkyrie's filepath and F8 controls.
+    var iracingProfiles = [
+        { cars: ["audir18", "audi r18", "porsche919", "porsche 919"], order: "B" },
+        { cars: ["dallarap217", "dallara p217", "hpdarx01c", "hpd arx-01c",
+            "acuraarx06gtp", "acura arx-06", "bmwlmdh", "bmw m hybrid v8",
+            "cadillacvseriesgtp", "cadillac v-series.r", "porsche963gtp", "porsche 963",
+            "ferrari499p", "ferrari 499p"], order: "BT" },
+        { cars: ["ligierjsp320", "ligier js p320"], order: "BT", zeroTcIsOff: true },
+        { cars: ["aston martin valkyrie amr-lmh"], order: "B" }
+    ];
+    var sharedProfile = { order: "BATMES" };
+
+    function normalizeId(value) {
+        return value == null ? "" : String(value).trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function resolveProfile(game, carId, carModel) {
+        if (game === "iracing") {
+            for (var i = 0; i < iracingProfiles.length; i++) {
+                var profile = iracingProfiles[i];
+                if (carId !== "" && profile.cars.indexOf(carId) !== -1) return profile;
+            }
+            if (carId === "") {
+                var modelProfile = null;
+                for (var j = 0; j < iracingProfiles.length; j++) {
+                    var modelCandidate = iracingProfiles[j];
+                    if (modelCandidate.cars.indexOf(carModel) !== -1) modelProfile = modelCandidate;
+                }
+                if (modelProfile) return modelProfile;
+            }
+        }
+        return sharedProfile;
+    }
+
+    function number(value) {
+        if (typeof value === "string" &&
+                /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) {
+            value = Number(value);
+        }
+        return typeof value === "number" && isFinite(value) ? value : null;
+    }
+
+    function brakeBias(value) {
+        // SimHub sources can report a fraction or a front-axle percentage.
+        if (value > 0 && value <= 1) value *= 100;
+        // Reject implausible front-bias readings, including fraction/percent sentinels.
+        return value >= 10 && value <= 90 ? value.toFixed(1) + "%" : null;
+    }
+
+    function discreteMode(value) {
+        // Shared discrete indices are non-negative integers. Bound them to two digits.
+        return value >= 0 && value <= 99 && value === Math.floor(value) ? String(value) : null;
+    }
+
+    function tractionControl(value, profile) {
+        return value === 0 && profile.zeroTcIsOff ? "OFF" : discreteMode(value);
+    }
+
+    function readControl(control, prop, profile) {
+        for (var i = 0; i < control.sources.length; i++) {
+            var path = control.sources[i];
+            var raw = number(prop(path));
+            var display = raw === null ? null : control.display(raw, profile);
+            if (display !== null) {
+                return { source: path, value: /^[\x20-\x7B\x7D-\x7E]{1,8}$/.test(display) ? display : null };
+            }
+        }
+        return { source: null, value: null };
+    }
+
+    function gameFlag(value) {
+        return value === true || value === 1 || normalizeId(value) === "true" || value === "1";
+    }
+
+    // Both mappings run the same detector, using state scoped to their own formula.
+    function update(root, key, prop, now) {
+        if (!gameFlag(prop("DataCorePlugin.GameRunning"))) {
+            root[key] = null;
+            return null;
+        }
+
+        var game = normalizeId(prop("DataCorePlugin.GameName"));
+        var carId = normalizeId(prop(gameData + "CarId"));
+        var carModel = normalizeId(prop(gameData + "CarModel"));
+        var profile = resolveProfile(game, carId, carModel);
+        var car = carId || carModel;
+        var context = JSON.stringify([game, car, normalizeId(prop(gameData + "TrackId")),
+            normalizeId(prop(gameData + "SessionTypeName")), gameFlag(prop(gameData + "IsSessionRestart"))]);
+        var previous = root[key];
+        if (previous && previous.context !== context) previous = null;
+
+        var readings = {};
+        var codes = [];
+        for (var i = 0; i < profile.order.length; i++) {
+            var code = profile.order.charAt(i);
+            var reading = readControl(controls[code], prop, profile);
+            // A usable source admits a tile for this context. Keep its position through dropouts.
+            if (reading.source !== null || (previous && previous.readings[code])) {
+                codes.push(code);
+                readings[code] = reading;
+            }
+        }
+
+        if (!previous || codes.join("") !== previous.codes.join("")) {
+            root[key] = {
+                context: context, readings: readings, codes: codes,
+                active: null, changedAt: null, pinnedIndex: null, page: 0, pageStartedAt: now
+            };
+            return root[key];
+        }
+
+        var changedIndex = null;
+        for (var j = 0; j < codes.length; j++) {
+            var current = readings[codes[j]];
+            var prior = previous.readings[codes[j]];
+            if (current.source === prior.source && current.value !== null &&
+                    prior.value !== null && current.value !== prior.value) {
+                changedIndex = j;
+                break;
+            }
+        }
+
+        if (changedIndex !== null) {
+            previous.active = codes[changedIndex];
+            previous.changedAt = now;
+            previous.pinnedIndex = changedIndex;
+            previous.postHoldStartedAt = null;
+        } else if (previous.active !== null &&
+                (now - previous.changedAt >= durationMs || readings[previous.active].value === null ||
+                readings[previous.active].source !== previous.readings[previous.active].source)) {
+            previous.active = null;
+        }
+        previous.readings = readings;
+        return previous;
+    }
+
+    function config() {
+        return typeof MozaDashConfig === "object" && MozaDashConfig !== null ? MozaDashConfig : {};
+    }
+
+    function positiveInteger(value, fallback, maximum) {
+        return typeof value === "number" && isFinite(value) && value > 0 &&
+            value === Math.floor(value) && value <= maximum ? value : fallback;
+    }
+
+    function luminance(color) {
+        var rgb = parseInt(color.slice(1), 16);
+        return 0.2126 * linearChannel(rgb >> 16) + 0.7152 * linearChannel((rgb >> 8) & 255) +
+            0.0722 * linearChannel(rgb & 255);
+    }
+
+    function linearChannel(byte) {
+        var channel = byte / 255;
+        return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    }
+
+    var foregroundLuminance = luminance("#0D1117");
+
+    function accent(control, palette) {
+        var color = palette && palette[control.colorKey];
+        if (typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color)) {
+            var background = luminance(color);
+            var lighter = Math.max(background, foregroundLuminance);
+            var darker = Math.min(background, foregroundLuminance);
+            if ((lighter + 0.05) / (darker + 0.05) >= 4.5) return color.toUpperCase();
+        }
+        return control.color;
+    }
+
+    function encodeColor(color) {
+        var rgb = parseInt(color.slice(1), 16);
+        return colorAlphabet.charAt(rgb >> 18) + colorAlphabet.charAt((rgb >> 12) & 63) +
+            colorAlphabet.charAt((rgb >> 6) & 63) + colorAlphabet.charAt(rgb & 63);
+    }
+
+    /** Return the installation probe string. */
+    function version() {
+        return "MozaDash 1";
+    }
+
+    /** Return the overlay payload for AZOM's SessionTypeName mapping. */
+    function settingNotice(root, prop, now) {
+        var state = update(root, "mozaDashNotice", prop, now === undefined ? Date.now() : now);
+        if (!state || state.active === null) return "";
+        var control = controls[state.active];
+        return [control.label, state.readings[state.active].value, accent(control, config().colors)].join("|");
+    }
+
+    /** Return the current Settings page packet for AZOM's CarModel mapping. */
+    function settingsFrame(root, prop, now) {
+        if (now === undefined) now = Date.now();
+        var state = update(root, "mozaDashSettings", prop, now);
+        if (!state || !state.codes.length) return framePrefix;
+
+        var settings = config();
+        var tiles = positiveInteger(settings.tilesPerPage, 6, 6);
+        var interval = positiveInteger(settings.pageSeconds, 8, Number.MAX_VALUE / 1000) * 1000;
+        var lastPage = Math.ceil(state.codes.length / tiles) - 1;
+
+        if (state.pinnedIndex != null && state.tiles !== tiles) state.postHoldStartedAt = null;
+        if (state.pinnedIndex != null) {
+            state.page = Math.floor(state.pinnedIndex / tiles);
+            var holdEndsAt = state.changedAt + durationMs;
+            if (now < holdEndsAt) {
+                state.pageStartedAt = holdEndsAt;
+            } else if (state.postHoldStartedAt == null) {
+                state.postHoldStartedAt = now;
+            }
+        } else if (state.tiles !== tiles) {
+            state.page = 0;
+            state.pageStartedAt = now;
+        }
+        var intervalStartedAt = state.pinnedIndex != null && state.postHoldStartedAt != null ?
+            state.postHoldStartedAt : state.pageStartedAt;
+        if (now - intervalStartedAt >= interval) {
+            state.pinnedIndex = null;
+            state.postHoldStartedAt = null;
+            state.page = (state.page + 1) % (lastPage + 1);
+            state.pageStartedAt = now;
+        }
+        state.tiles = tiles;
+
+        var frame = framePrefix + state.page.toString(36).toUpperCase() + lastPage.toString(36).toUpperCase();
+        var start = state.page * tiles;
+        var codes = state.codes.slice(start, start + tiles);
+        for (var i = 0; i < codes.length; i++) {
+            var code = codes[i];
+            var value = state.readings[code].value || "";
+            frame += code + (value + "        ").slice(0, 8) + encodeColor(accent(controls[code], settings.colors));
+        }
+        return frame;
+    }
+
+    /** Return a fresh code-to-label table for the Settings layout generator. */
+    function settingLabels() {
+        var labels = {};
+        Object.keys(controls).forEach(function (code) {
+            labels[code] = controls[code].label;
+        });
+        return labels;
+    }
+
+    return {
+        version: version,
+        settingNotice: settingNotice,
+        settingsFrame: settingsFrame,
+        settingLabels: settingLabels
+    };
+}());
