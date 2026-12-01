@@ -2,14 +2,13 @@
 
 ## Current restart point
 
-All four tasks in `docs/plans/adaptive-settings.toml` are accepted with no manifest drift. Sol
-medium review `917` findings were addressed by Luna xhigh job `918`, integrated in merge `b4f4b38`,
-and independently reviewed with no findings by Luna low job `919`. Final checks pass: 30 Node
-tests, the ZIP duplicate-name regression, binding and package checks, unchanged Race/Qualy baseline,
-and clean diff. The review-fix worktree is removed after integration. The current restart point is
-the post-delivery checklist: install `dashboards/MOZA-CS-KS-Pro-Dashboards.zip`, then record live
-Windows SimHub/AZOM, telemetry, replay, and physical-wheel results separately in
-`docs/verification.md`; those checks remain unverified.
+The offline package is ready for user test. Sol 6.2 high investigation job `920` confirmed AZOM
+v1.7.6 supports `.shmozawheel` profiles with per-dashboard channel mappings; the current ZIP does
+not include one. A validated profile could replace 12 required mapping edits and two optional
+notice edits, with an import into each target wheel's profile store. The recommended next milestone
+is a Windows export/import round-trip on both CS Pro and KS Pro, then package the profile only if
+its dashboard keys resolve and existing wheel settings stay intact. Live hardware results remain
+unverified. See `docs/briefs/adaptive-settings/mapping-profile-investigation.md`.
 
 ### 2026-11-30 — Adaptive Settings and shared palette
 
