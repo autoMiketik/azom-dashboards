@@ -1,5 +1,15 @@
 # Dashboard verification
 
+## Adaptive Settings package · offline checks and post-delivery wheel test
+
+- The adaptive Settings page uses `MozaDash.settingsFrame(root, $prop)` on `v1/gameData/CarModel`; its overlay uses `MozaDash.settingNotice(root, $prop)` on `v1/gameData/SessionTypeName`. The same notice mapping is optional on installed Race and Qualy dashboards. The legacy inline formula remains available in `dashboards/setting-change-notice.js`.
+- Offline checks are run with the manifest commands and recorded with the task handoff. These cover the JavaScript library and layout expressions with simulated telemetry, package ZIP integrity/member parity, and unchanged Race/Qualy source files. They do not establish behavior on a Windows SimHub/AZOM installation or a physical wheel.
+- Post-delivery Windows check: copy both files from `dashboards/JavascriptExtensions/` into SimHub's `JavascriptExtensions` folder, restart SimHub, and use an AZOM formula probe `return MozaDash.version();` expecting `MozaDash 1`. Save the channel formulas, switch away from each dashboard and back, and inspect the saved mappings independently of the editor preview.
+- Post-delivery replay and live SimHub check: record simulator, prototype car and car ID, session, iRacing/SimHub/AZOM versions, exact source path, before/after readings, and units. Check each available signal against the cockpit. Keep replay and live telemetry observations in separate records.
+- Live brake-bias validation: record the raw `BrakeBias` value and sign alongside `dcBrakeBias` (if available) and the cockpit display. Record any negative values separately; confirm their meaning before changing the current unavailable behavior.
+- Post-delivery wheel check: record MOZA wheel model and firmware. Change a palette key and confirm its accent on both the Settings tile and its overlay. Test a valid zero when the selected car provides one, one setting change, another within five seconds, and expiry on the same dashboard. Lower `tilesPerPage` to exercise overflow if needed; watch pages wrap, then change a control on a later page and confirm Settings holds that page. Switch cars during normal driving and verify baseline reset without a false notice. Record readability at normal driving distance independently from replay and telemetry results.
+- Prototype signal gaps remain: TC Gain/Slip source order, throttle shape, hybrid deployment mode and signed offset, brake migration and target, and the Valkyrie's exact filepath and F8 controls need live validation. See [prototype adjustment evidence](../telemetry/prototype-adjustments.csv).
+
 ## 2026-11-30 · Race readability and Qualy
 
 - Revised Race enlarges the readouts, gives the best lap time a fixed green color, and replaces the delta label with a larger signed value. Qualy uses the same top bar and driving readouts, with current and estimated lap time on the left and fuel and estimated fuel laps on the right.
