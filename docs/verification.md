@@ -14,7 +14,7 @@
 
 - The user reported that **Include global JS extensions** does not remain selected. The packaged profile now embeds the library and palette in each of its four Settings/notice formulas, so those mappings do not need global extension functions.
 - Local checks: Node compiled all four formulas and simulated baseline seeding, a Brake Bias change and the Settings frame. `python3 -B tests/test_package_dashboards.py`, `node --test tests/moza-settings.test.cjs tests/moza-settings-layout.test.cjs` (30 passed), `node tools/update_settings_bindings.cjs --check`, `python3 -B tools/package_dashboards.py --check`, and `git diff --check` passed.
-- Windows AZOM remains unverified. Import the profile on both wheels, switch away from and back to each dashboard, and confirm the Settings/notice mappings evaluate with the global-extension selector off. Then record live and wheel results separately.
+- User report: the updated profile worked on the first try and resolved the selector issue. The wheel model, software versions, and exact dashboard checks were not recorded. Further live telemetry and hardware results remain unverified; record them separately when available.
 
 ## 2026-11-30 · Race readability and Qualy
 
