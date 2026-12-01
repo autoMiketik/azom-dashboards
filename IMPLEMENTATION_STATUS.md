@@ -3,10 +3,10 @@
 ## Current restart point
 
 All four tasks in `docs/plans/adaptive-settings.toml` are accepted with no manifest drift. Main
-includes the package candidate via merge `db3baaa`. Final checks passed: nine-member ZIP parity,
-binding updater, 26 offline tests, unchanged Race/Qualy baseline, and clean diff. Windows SimHub,
-live telemetry, replay, and physical-wheel checks remain for the user's post-delivery test. Push
-`main`, then remove the clean integrated plan worktrees and verify upstream and workspace status.
+`cd89866` is pushed to origin. Final checks passed: nine-member ZIP parity, binding updater,
+26 offline tests, unchanged Race/Qualy baseline, and clean diff. All four task worktrees and their
+temporary evidence files were removed after plan-state import. Windows SimHub, live telemetry,
+replay, and physical-wheel checks remain for the user's post-delivery test.
 Retain generation 1 worktree `/home/mike/.herdr/worktrees/moza/agent-plan-e406c3875a5ed08b`
 (932K, clean) through final integration and evidence. Push with the completed package integration.
 
@@ -17,6 +17,6 @@ Retain generation 1 worktree `/home/mike/.herdr/worktrees/moza/agent-plan-e406c3
 - Files: [Plan](docs/plans/adaptive-settings.md), [manifest](docs/plans/adaptive-settings.toml), review-fix briefs in `docs/briefs/adaptive-settings/`, and [prototype evidence](telemetry/prototype-adjustments.csv).
 - Verification: `agent-plan validate` and `dry-run` passed; all four plan tasks are accepted. Prototype evidence has 53 source-cited records for all 11 models. Final main-branch checks pass: `python3 -B tools/package_dashboards.py --check`, `node tools/update_settings_bindings.cjs --check`, 26 Node tests, Race/Qualy and legacy formula comparison with `d03f43b`, and `git diff --check`. Windows SimHub/AZOM, live readings, replay, and wheel behavior are unverified and assigned to the user checklist.
 - Review: Jobs `900`–`901` resolved the prototype evidence label issue. Jobs `908`–`910` resolved shared-library findings. Layout jobs `911`–`913` resolved the decoder limit. Package job `914` findings were resolved in `915`; independent low-tier review `916` found no remaining issues.
-- Commit/push: `3e624db` records the Codex-only route amendment; `18ff67e` adds prototype evidence; shared library is integrated via `8d0c51f`, Settings layout via `ac09618`, package via `db3baaa`. Main is ready to push.
+- Commit/push: `3e624db` records the Codex-only route amendment; `18ff67e` adds prototype evidence; shared library is integrated via `8d0c51f`, Settings layout via `ac09618`, package via `db3baaa`. `cd89866` is the pushed `origin/main` head.
 - Blockers: None currently. Original job `898` remains recorded as failed in history; supported recovery accepted its replacement candidate.
-- Exact next step: Push `main`, remove only clean plan worktrees whose commits and evidence are integrated, verify the remote head and clean tree, and hand off `dashboards/INSTALL.md` plus the ZIP path.
+- Exact next step: User installs [MOZA-CS-KS-Pro-Dashboards.zip](dashboards/MOZA-CS-KS-Pro-Dashboards.zip) using `dashboards/INSTALL.md`, then records the Windows SimHub/AZOM, live telemetry, replay, cockpit, and wheel checklist in `docs/verification.md`.
