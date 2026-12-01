@@ -62,36 +62,32 @@
       <text x="766" y="204" font-size="42" text-anchor="end">3.4 laps</text>
     </g>
     <g transform="translate(0 600)">
-      <text x="20" y="26" fill="#F4F7FB" font-size="18">RACE · SETTING CHANGE VIEW</text>
-      <rect x="20" y="40" width="780" height="248" fill="#E8B760"/>
-      <text x="410" y="98" fill="#0D1117" font-size="32" text-anchor="middle">Brake Bias</text>
-      <text x="410" y="209" fill="#0D1117" font-size="112" text-anchor="middle">56.2%</text>
-
-      <text x="20" y="326" fill="#F4F7FB" font-size="18">SETTINGS PAGE · NORMAL VIEW</text>
-      <rect x="20" y="340" width="780" height="248" fill="#0D1117"/>
-      <path d="M284 380V570 M530 380V570 M40 480H780" stroke="#34404D" stroke-width="1"/>
+      <text x="20" y="26" fill="#F4F7FB" font-size="18">SETTINGS PAGE · FIVE ACTIVE CONTROLS</text>
+      <rect x="20" y="40" width="780" height="248" fill="#0D1117"/>
       <g fill="#AEBBCA" font-size="16" text-anchor="middle">
-        <text x="164" y="414">ABS</text>
-        <text x="410" y="414">BRAKE BIAS</text>
-        <text x="656" y="414">TRACTION CONTROL</text>
-        <text x="164" y="508">ENGINE MAP</text>
-        <text x="410" y="508">ENGINE BRAKING</text>
-        <text x="656" y="508">TC 2</text>
+        <text x="154" y="101">BRAKE BIAS</text>
+        <text x="410" y="101">ABS</text>
+        <text x="656" y="101">TRACTION CONTROL</text>
+        <text x="287" y="202">ENGINE MAP</text>
+        <text x="533" y="202">ENGINE BRAKING</text>
       </g>
       <g fill="#F4F7FB" font-size="44" text-anchor="middle">
-        <text x="164" y="465">4</text>
-        <text x="410" y="465">56.2%</text>
-        <text x="656" y="465">3</text>
-        <text x="164" y="558">2</text>
-        <text x="410" y="558">5</text>
-        <text x="656" y="558">—</text>
+        <text x="154" y="151">56.2%</text>
+        <text x="410" y="151">4</text>
+        <text x="656" y="151">3</text>
+        <text x="287" y="252">2</text>
+        <text x="533" y="252">5</text>
       </g>
-      <path d="M142 473H186 M388 473H432 M634 473H678" stroke-width="3"/>
-      <path d="M142 566H186 M388 566H432 M634 566H678" stroke-width="3"/>
-      <path d="M142 473H186 M142 566H186" stroke="#67C8C1"/>
-      <path d="M388 473H432 M388 566H432" stroke="#E8B760"/>
-      <path d="M634 473H678" stroke="#B5A1EC"/>
-      <path d="M634 566H678" stroke="#B6C77B"/>
+      <path d="M132 160H176 M388 160H432 M634 160H678 M265 261H309 M511 261H555" stroke-width="3"/>
+      <path d="M132 160H176 M265 261H309" stroke="#E8B760"/>
+      <path d="M388 160H432" stroke="#67C8C1"/>
+      <path d="M634 160H678" stroke="#B5A1EC"/>
+      <path d="M511 261H555" stroke="#E59BAA"/>
+
+      <text x="20" y="326" fill="#F4F7FB" font-size="18">SETTINGS · MATCHING CHANGE OVERLAY</text>
+      <rect x="20" y="340" width="780" height="248" fill="#E8B760"/>
+      <text x="410" y="398" fill="#0D1117" font-size="32" text-anchor="middle">Brake Bias</text>
+      <text x="410" y="509" fill="#0D1117" font-size="112" text-anchor="middle">56.2%</text>
     </g>
   </g>
 </svg>

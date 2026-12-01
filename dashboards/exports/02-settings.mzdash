@@ -40,7 +40,36 @@
       "children": [
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[0]?{\"B\":\"Brake Bias\",\"A\":\"ABS\",\"T\":\"Traction Control\",\"M\":\"Engine Map\",\"E\":\"Engine Braking\",\"S\":\"TC 2\"}[d.records[0].code]:\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[0]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[0])return 0;var count=d.records.length,index=0,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[0])return 0;var count=d.records.length,index=0,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 0,
             "allCornerRadius": 0,
@@ -89,13 +118,13 @@
             "height": 24,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 24,
             "y": 42
           },
           "id": 2,
           "macros": {},
-          "name": "ABS label",
+          "name": "Tile 1 label",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -110,7 +139,7 @@
             "paddingLeft": 0,
             "paddingRight": 0,
             "paddingTop": 0,
-            "text": "ABS",
+            "text": "",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -130,8 +159,29 @@
           "binding": {
             "text.text": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/ABSLevel\").value",
-                "((v)=>{if(v===undefined||v===null)return '—';const n=Number(v);if(!Number.isFinite(n)||n<0)return '—';return (n).toFixed(0);})(_result)"
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[0]?(d.records[0].value||\"—\"):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[0]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[0])return 0;var count=d.records.length,index=0,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[0])return 0;var count=d.records.length,index=0,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+20);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -184,13 +234,13 @@
             "height": 58,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 24,
             "y": 62
           },
           "id": 3,
           "macros": {},
-          "name": "ABS value",
+          "name": "Tile 1 value",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -206,162 +256,6 @@
             "paddingRight": 0,
             "paddingTop": 0,
             "text": "—",
-            "verticalAlignment": "AlignCenter",
-            "wrapText": false
-          },
-          "textEffect": {
-            "shadowBlur": 0,
-            "shadowColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "shadowDepth": 0,
-            "shadowDirection": 0
-          },
-          "type": "Text.qml"
-        },
-        {
-          "actions": {},
-          "binding": {},
-          "borderStyle": {
-            "allBorders": 5,
-            "allCornerRadius": 10,
-            "borderColor": {
-              "color": "#333333",
-              "type": "SOLID"
-            },
-            "bordersBottom": 5,
-            "bordersLeft": 5,
-            "bordersRight": 5,
-            "bordersTop": 5,
-            "radiusBottomLeft": 10,
-            "radiusBottomRight": 10,
-            "radiusTopLeft": 10,
-            "radiusTopRight": 10
-          },
-          "children": [],
-          "effect": {
-            "blinkDelay": 250,
-            "blinkEnabled": false,
-            "blurRadius": 0,
-            "gravitySensorEnabled": false,
-            "innerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#FFFFFF",
-                "type": "SOLID"
-              },
-              "size": 0
-            },
-            "opacity": 100,
-            "outerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#00000000",
-                "type": "SOLID"
-              },
-              "depth": 0,
-              "direction": 0
-            },
-            "rotation": 0
-          },
-          "general": {
-            "backgroundColor": {
-              "color": "#67C8C1",
-              "type": "SOLID"
-            },
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderRadius": 0,
-            "borderWidth": 0,
-            "height": 3,
-            "locked": false,
-            "visible": true,
-            "width": 44,
-            "x": 122,
-            "y": 123
-          },
-          "id": 4,
-          "macros": {},
-          "name": "ABS accent",
-          "plugins": [],
-          "type": "Rectangle.qml"
-        },
-        {
-          "actions": {},
-          "binding": {},
-          "borderStyle": {
-            "allBorders": 0,
-            "allCornerRadius": 0,
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "bordersBottom": 0,
-            "bordersLeft": 0,
-            "bordersRight": 0,
-            "bordersTop": 0,
-            "radiusBottomLeft": 0,
-            "radiusBottomRight": 0,
-            "radiusTopLeft": 0,
-            "radiusTopRight": 0
-          },
-          "children": [],
-          "effect": {
-            "blinkDelay": 250,
-            "blinkEnabled": false,
-            "blurRadius": 0,
-            "gravitySensorEnabled": false,
-            "opacity": 100,
-            "outerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#00000000",
-                "type": "SOLID"
-              },
-              "depth": 0,
-              "direction": 0
-            },
-            "rotation": 0
-          },
-          "general": {
-            "backgroundColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderRadius": 0,
-            "borderWidth": 0,
-            "height": 24,
-            "locked": false,
-            "visible": true,
-            "width": 240,
-            "x": 270,
-            "y": 42
-          },
-          "id": 5,
-          "macros": {},
-          "name": "BRAKE BIAS label",
-          "plugins": [],
-          "text": {
-            "fontColor": {
-              "color": "#AEBBCA",
-              "type": "SOLID"
-            },
-            "fontFamily": "Manrope3",
-            "fontSize": 16,
-            "fontWeight": 700,
-            "horizontalAlignment": "AlignCenter",
-            "paddingBottom": 0,
-            "paddingLeft": 0,
-            "paddingRight": 0,
-            "paddingTop": 0,
-            "text": "BRAKE BIAS",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -379,101 +273,35 @@
         {
           "actions": {},
           "binding": {
-            "text.text": {
+            "general.backgroundColor": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/BrakeBias\").value",
-                "((v)=>{if(v===undefined||v===null)return '—';const n=Number(v);if(!Number.isFinite(n))return '—';return (Math.abs(n)<=1?n*100:n).toFixed(1)+'%';})(_result)"
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[0]?d.records[0].color:\"#00000000\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[0]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[0])return 0;var count=d.records.length,index=0,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+88);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[0])return 0;var count=d.records.length,index=0,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+81);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
               ],
               "type": "METHOD_CHAINING"
             }
           },
-          "borderStyle": {
-            "allBorders": 0,
-            "allCornerRadius": 0,
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "bordersBottom": 0,
-            "bordersLeft": 0,
-            "bordersRight": 0,
-            "bordersTop": 0,
-            "radiusBottomLeft": 0,
-            "radiusBottomRight": 0,
-            "radiusTopLeft": 0,
-            "radiusTopRight": 0
-          },
-          "children": [],
-          "effect": {
-            "blinkDelay": 250,
-            "blinkEnabled": false,
-            "blurRadius": 0,
-            "gravitySensorEnabled": false,
-            "opacity": 100,
-            "outerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#00000000",
-                "type": "SOLID"
-              },
-              "depth": 0,
-              "direction": 0
-            },
-            "rotation": 0
-          },
-          "general": {
-            "backgroundColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "borderRadius": 0,
-            "borderWidth": 0,
-            "height": 58,
-            "locked": false,
-            "visible": true,
-            "width": 240,
-            "x": 270,
-            "y": 62
-          },
-          "id": 6,
-          "macros": {},
-          "name": "BRAKE BIAS value",
-          "plugins": [],
-          "text": {
-            "fontColor": {
-              "color": "#F4F7FB",
-              "type": "SOLID"
-            },
-            "fontFamily": "Manrope3",
-            "fontSize": 44,
-            "fontWeight": 700,
-            "horizontalAlignment": "AlignCenter",
-            "paddingBottom": 0,
-            "paddingLeft": 0,
-            "paddingRight": 0,
-            "paddingTop": 0,
-            "text": "—",
-            "verticalAlignment": "AlignCenter",
-            "wrapText": false
-          },
-          "textEffect": {
-            "shadowBlur": 0,
-            "shadowColor": {
-              "color": "#00000000",
-              "type": "SOLID"
-            },
-            "shadowDepth": 0,
-            "shadowDirection": 0
-          },
-          "type": "Text.qml"
-        },
-        {
-          "actions": {},
-          "binding": {},
           "borderStyle": {
             "allBorders": 5,
             "allCornerRadius": 10,
@@ -531,18 +359,47 @@
             "locked": false,
             "visible": true,
             "width": 44,
-            "x": 368,
-            "y": 123
+            "x": 88,
+            "y": 157
           },
-          "id": 7,
+          "id": 4,
           "macros": {},
-          "name": "BRAKE BIAS accent",
+          "name": "Tile 1 accent",
           "plugins": [],
           "type": "Rectangle.qml"
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[1]?{\"B\":\"Brake Bias\",\"A\":\"ABS\",\"T\":\"Traction Control\",\"M\":\"Engine Map\",\"E\":\"Engine Braking\",\"S\":\"TC 2\"}[d.records[1].code]:\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[1]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[1])return 0;var count=d.records.length,index=1,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[1])return 0;var count=d.records.length,index=1,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 0,
             "allCornerRadius": 0,
@@ -591,13 +448,343 @@
             "height": 24,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
+            "x": 270,
+            "y": 42
+          },
+          "id": 5,
+          "macros": {},
+          "name": "Tile 2 label",
+          "plugins": [],
+          "text": {
+            "fontColor": {
+              "color": "#AEBBCA",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 16,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
+        },
+        {
+          "actions": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[1]?(d.records[1].value||\"—\"):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[1]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[1])return 0;var count=d.records.length,index=1,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[1])return 0;var count=d.records.length,index=1,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+20);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
+          "borderStyle": {
+            "allBorders": 0,
+            "allCornerRadius": 0,
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 58,
+            "locked": false,
+            "visible": true,
+            "width": 220,
+            "x": 270,
+            "y": 62
+          },
+          "id": 6,
+          "macros": {},
+          "name": "Tile 2 value",
+          "plugins": [],
+          "text": {
+            "fontColor": {
+              "color": "#F4F7FB",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 44,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "—",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
+        },
+        {
+          "actions": {},
+          "binding": {
+            "general.backgroundColor": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[1]?d.records[1].color:\"#00000000\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[1]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[1])return 0;var count=d.records.length,index=1,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+88);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[1])return 0;var count=d.records.length,index=1,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+81);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
+          "borderStyle": {
+            "allBorders": 5,
+            "allCornerRadius": 10,
+            "borderColor": {
+              "color": "#333333",
+              "type": "SOLID"
+            },
+            "bordersBottom": 5,
+            "bordersLeft": 5,
+            "bordersRight": 5,
+            "bordersTop": 5,
+            "radiusBottomLeft": 10,
+            "radiusBottomRight": 10,
+            "radiusTopLeft": 10,
+            "radiusTopRight": 10
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "innerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#FFFFFF",
+                "type": "SOLID"
+              },
+              "size": 0
+            },
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#E8B760",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 3,
+            "locked": false,
+            "visible": true,
+            "width": 44,
+            "x": 88,
+            "y": 157
+          },
+          "id": 7,
+          "macros": {},
+          "name": "Tile 2 accent",
+          "plugins": [],
+          "type": "Rectangle.qml"
+        },
+        {
+          "actions": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[2]?{\"B\":\"Brake Bias\",\"A\":\"ABS\",\"T\":\"Traction Control\",\"M\":\"Engine Map\",\"E\":\"Engine Braking\",\"S\":\"TC 2\"}[d.records[2].code]:\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[2]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[2])return 0;var count=d.records.length,index=2,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[2])return 0;var count=d.records.length,index=2,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
+          "borderStyle": {
+            "allBorders": 0,
+            "allCornerRadius": 0,
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
+          },
+          "children": [],
+          "effect": {
+            "blinkDelay": 250,
+            "blinkEnabled": false,
+            "blurRadius": 0,
+            "gravitySensorEnabled": false,
+            "opacity": 100,
+            "outerShadow": {
+              "blur": 0,
+              "color": {
+                "color": "#00000000",
+                "type": "SOLID"
+              },
+              "depth": 0,
+              "direction": 0
+            },
+            "rotation": 0
+          },
+          "general": {
+            "backgroundColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "borderRadius": 0,
+            "borderWidth": 0,
+            "height": 24,
+            "locked": false,
+            "visible": true,
+            "width": 220,
             "x": 516,
             "y": 42
           },
           "id": 8,
           "macros": {},
-          "name": "TRACTION CONTROL label",
+          "name": "Tile 3 label",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -612,7 +799,7 @@
             "paddingLeft": 0,
             "paddingRight": 0,
             "paddingTop": 0,
-            "text": "TRACTION CONTROL",
+            "text": "",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -632,8 +819,29 @@
           "binding": {
             "text.text": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/TCLevel\").value",
-                "((v)=>{if(v===undefined||v===null)return '—';const n=Number(v);if(!Number.isFinite(n)||n<0)return '—';return (n).toFixed(0);})(_result)"
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[2]?(d.records[2].value||\"—\"):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[2]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[2])return 0;var count=d.records.length,index=2,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[2])return 0;var count=d.records.length,index=2,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+20);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -686,13 +894,13 @@
             "height": 58,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 516,
             "y": 62
           },
           "id": 9,
           "macros": {},
-          "name": "TRACTION CONTROL value",
+          "name": "Tile 3 value",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -724,7 +932,36 @@
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "general.backgroundColor": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[2]?d.records[2].color:\"#00000000\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[2]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[2])return 0;var count=d.records.length,index=2,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+88);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[2])return 0;var count=d.records.length,index=2,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+81);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 5,
             "allCornerRadius": 10,
@@ -769,7 +1006,7 @@
           },
           "general": {
             "backgroundColor": {
-              "color": "#B5A1EC",
+              "color": "#E8B760",
               "type": "SOLID"
             },
             "borderColor": {
@@ -782,18 +1019,47 @@
             "locked": false,
             "visible": true,
             "width": 44,
-            "x": 614,
-            "y": 123
+            "x": 88,
+            "y": 157
           },
           "id": 10,
           "macros": {},
-          "name": "TRACTION CONTROL accent",
+          "name": "Tile 3 accent",
           "plugins": [],
           "type": "Rectangle.qml"
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[3]?{\"B\":\"Brake Bias\",\"A\":\"ABS\",\"T\":\"Traction Control\",\"M\":\"Engine Map\",\"E\":\"Engine Braking\",\"S\":\"TC 2\"}[d.records[3].code]:\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[3]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[3])return 0;var count=d.records.length,index=3,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[3])return 0;var count=d.records.length,index=3,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 0,
             "allCornerRadius": 0,
@@ -842,13 +1108,13 @@
             "height": 24,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 24,
             "y": 136
           },
           "id": 11,
           "macros": {},
-          "name": "ENGINE MAP label",
+          "name": "Tile 4 label",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -863,7 +1129,7 @@
             "paddingLeft": 0,
             "paddingRight": 0,
             "paddingTop": 0,
-            "text": "ENGINE MAP",
+            "text": "",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -883,8 +1149,29 @@
           "binding": {
             "text.text": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/ECUMap\").value",
-                "((v)=>{if(v===undefined||v===null)return '—';const n=Number(v);if(!Number.isFinite(n)||n<0)return '—';return (n).toFixed(0);})(_result)"
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[3]?(d.records[3].value||\"—\"):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[3]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[3])return 0;var count=d.records.length,index=3,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[3])return 0;var count=d.records.length,index=3,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+20);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -937,13 +1224,13 @@
             "height": 58,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 24,
             "y": 156
           },
           "id": 12,
           "macros": {},
-          "name": "ENGINE MAP value",
+          "name": "Tile 4 value",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -975,7 +1262,36 @@
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "general.backgroundColor": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[3]?d.records[3].color:\"#00000000\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[3]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[3])return 0;var count=d.records.length,index=3,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+88);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[3])return 0;var count=d.records.length,index=3,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+81);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 5,
             "allCornerRadius": 10,
@@ -1020,7 +1336,7 @@
           },
           "general": {
             "backgroundColor": {
-              "color": "#7DA8EA",
+              "color": "#E8B760",
               "type": "SOLID"
             },
             "borderColor": {
@@ -1033,18 +1349,47 @@
             "locked": false,
             "visible": true,
             "width": 44,
-            "x": 122,
-            "y": 217
+            "x": 88,
+            "y": 157
           },
           "id": 13,
           "macros": {},
-          "name": "ENGINE MAP accent",
+          "name": "Tile 4 accent",
           "plugins": [],
           "type": "Rectangle.qml"
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[4]?{\"B\":\"Brake Bias\",\"A\":\"ABS\",\"T\":\"Traction Control\",\"M\":\"Engine Map\",\"E\":\"Engine Braking\",\"S\":\"TC 2\"}[d.records[4].code]:\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[4]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[4])return 0;var count=d.records.length,index=4,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[4])return 0;var count=d.records.length,index=4,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 0,
             "allCornerRadius": 0,
@@ -1093,13 +1438,13 @@
             "height": 24,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 270,
             "y": 136
           },
           "id": 14,
           "macros": {},
-          "name": "ENGINE BRAKING label",
+          "name": "Tile 5 label",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -1114,7 +1459,7 @@
             "paddingLeft": 0,
             "paddingRight": 0,
             "paddingTop": 0,
-            "text": "ENGINE BRAKING",
+            "text": "",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -1134,8 +1479,29 @@
           "binding": {
             "text.text": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/EngineBrake\").value",
-                "((v)=>{if(v===undefined||v===null)return '—';const n=Number(v);if(!Number.isFinite(n)||n<0)return '—';return (n).toFixed(0);})(_result)"
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[4]?(d.records[4].value||\"—\"):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[4]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[4])return 0;var count=d.records.length,index=4,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[4])return 0;var count=d.records.length,index=4,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+20);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -1188,13 +1554,13 @@
             "height": 58,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 270,
             "y": 156
           },
           "id": 15,
           "macros": {},
-          "name": "ENGINE BRAKING value",
+          "name": "Tile 5 value",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -1226,7 +1592,36 @@
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "general.backgroundColor": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[4]?d.records[4].color:\"#00000000\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[4]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[4])return 0;var count=d.records.length,index=4,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+88);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[4])return 0;var count=d.records.length,index=4,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+81);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 5,
             "allCornerRadius": 10,
@@ -1271,7 +1666,7 @@
           },
           "general": {
             "backgroundColor": {
-              "color": "#E59BAA",
+              "color": "#E8B760",
               "type": "SOLID"
             },
             "borderColor": {
@@ -1284,18 +1679,47 @@
             "locked": false,
             "visible": true,
             "width": 44,
-            "x": 368,
-            "y": 217
+            "x": 88,
+            "y": 157
           },
           "id": 16,
           "macros": {},
-          "name": "ENGINE BRAKING accent",
+          "name": "Tile 5 accent",
           "plugins": [],
           "type": "Rectangle.qml"
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[5]?{\"B\":\"Brake Bias\",\"A\":\"ABS\",\"T\":\"Traction Control\",\"M\":\"Engine Map\",\"E\":\"Engine Braking\",\"S\":\"TC 2\"}[d.records[5].code]:\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[5]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[5])return 0;var count=d.records.length,index=5,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[5])return 0;var count=d.records.length,index=5,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 0,
             "allCornerRadius": 0,
@@ -1344,13 +1768,13 @@
             "height": 24,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 516,
             "y": 136
           },
           "id": 17,
           "macros": {},
-          "name": "TC 2 label",
+          "name": "Tile 6 label",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -1365,7 +1789,7 @@
             "paddingLeft": 0,
             "paddingRight": 0,
             "paddingTop": 0,
-            "text": "TC 2",
+            "text": "",
             "verticalAlignment": "AlignCenter",
             "wrapText": false
           },
@@ -1385,8 +1809,29 @@
           "binding": {
             "text.text": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/TC_B\").value",
-                "((v)=>{if(v===undefined||v===null)return '—';const n=Number(v);if(!Number.isFinite(n)||n<0)return '—';return (n).toFixed(0);})(_result)"
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[5]?(d.records[5].value||\"—\"):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[5]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[5])return 0;var count=d.records.length,index=5,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[5])return 0;var count=d.records.length,index=5,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+20);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -1439,13 +1884,13 @@
             "height": 58,
             "locked": false,
             "visible": true,
-            "width": 240,
+            "width": 220,
             "x": 516,
             "y": 156
           },
           "id": 18,
           "macros": {},
-          "name": "TC 2 value",
+          "name": "Tile 6 value",
           "plugins": [],
           "text": {
             "fontColor": {
@@ -1477,7 +1922,36 @@
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "general.backgroundColor": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.records[5]?d.records[5].color:\"#00000000\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.records[5]);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.x": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[5])return 0;var count=d.records.length,index=5,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(x+88);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.y": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){if(!d||!d.records[5])return 0;var count=d.records.length,index=5,row=count<=3?0:Math.floor(index/3),inRow=count<=3?count:Math.min(3,count-row*3),column=count<=3?index:index%3,width=220,gap=26,x=(780-inRow*width-(inRow-1)*gap)/2+column*(width+gap),y=count<=3?76:(row===0?38:139);return Math.round(y+81);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
             "allBorders": 5,
             "allCornerRadius": 10,
@@ -1522,7 +1996,7 @@
           },
           "general": {
             "backgroundColor": {
-              "color": "#B6C77B",
+              "color": "#E8B760",
               "type": "SOLID"
             },
             "borderColor": {
@@ -1535,33 +2009,41 @@
             "locked": false,
             "visible": true,
             "width": 44,
-            "x": 614,
-            "y": 217
+            "x": 88,
+            "y": 157
           },
           "id": 19,
           "macros": {},
-          "name": "TC 2 accent",
+          "name": "Tile 6 accent",
           "plugins": [],
           "type": "Rectangle.qml"
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !d||!d.records.length?\"SETTINGS UNAVAILABLE\":\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
-            "allBorders": 5,
-            "allCornerRadius": 10,
+            "allBorders": 0,
+            "allCornerRadius": 0,
             "borderColor": {
-              "color": "#333333",
+              "color": "#00000000",
               "type": "SOLID"
             },
-            "bordersBottom": 5,
-            "bordersLeft": 5,
-            "bordersRight": 5,
-            "bordersTop": 5,
-            "radiusBottomLeft": 10,
-            "radiusBottomRight": 10,
-            "radiusTopLeft": 10,
-            "radiusTopRight": 10
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
           },
           "children": [],
           "effect": {
@@ -1569,14 +2051,6 @@
             "blinkEnabled": false,
             "blurRadius": 0,
             "gravitySensorEnabled": false,
-            "innerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#FFFFFF",
-                "type": "SOLID"
-              },
-              "size": 0
-            },
             "opacity": 100,
             "outerShadow": {
               "blur": 0,
@@ -1591,7 +2065,7 @@
           },
           "general": {
             "backgroundColor": {
-              "color": "#34404D",
+              "color": "#00000000",
               "type": "SOLID"
             },
             "borderColor": {
@@ -1600,37 +2074,78 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 190,
+            "height": 18,
             "locked": false,
             "visible": true,
-            "width": 1,
-            "x": 264,
-            "y": 40
+            "width": 440,
+            "x": 170,
+            "y": 224
           },
-          "id": 20,
+          "id": 26,
           "macros": {},
-          "name": "Vertical divider 1",
+          "name": "Settings unavailable",
           "plugins": [],
-          "type": "Rectangle.qml"
+          "text": {
+            "fontColor": {
+              "color": "#AEBBCA",
+              "type": "SOLID"
+            },
+            "fontFamily": "Manrope3",
+            "fontSize": 14,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "SETTINGS UNAVAILABLE",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
+          },
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
+              "color": "#00000000",
+              "type": "SOLID"
+            },
+            "shadowDepth": 0,
+            "shadowDirection": 0
+          },
+          "type": "Text.qml"
         },
         {
           "actions": {},
-          "binding": {},
+          "binding": {
+            "text.text": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return d&&d.lastPage>0?(d.page+1)+\"/\"+(d.lastPage+1):\"\";})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            },
+            "general.visible": {
+              "methods": [
+                "Telemetry.get(\"v1/gameData/CarModel\").value",
+                "(function(d){return !!(d&&d.lastPage>0);})((function(f){if(typeof f!==\"string\"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f===\"MS1\")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),last=parseInt(f[4],36),records=[],a=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_\",hex=function(n){return (n<16?\"0\":\"\")+n.toString(16).toUpperCase();};if(page>last)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,\"\"),rgb=0;if(\"BATMES\".indexOf(code)<0||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:\"#\"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:last,records:records};})(_result))"
+              ],
+              "type": "METHOD_CHAINING"
+            }
+          },
           "borderStyle": {
-            "allBorders": 5,
-            "allCornerRadius": 10,
+            "allBorders": 0,
+            "allCornerRadius": 0,
             "borderColor": {
-              "color": "#333333",
+              "color": "#00000000",
               "type": "SOLID"
             },
-            "bordersBottom": 5,
-            "bordersLeft": 5,
-            "bordersRight": 5,
-            "bordersTop": 5,
-            "radiusBottomLeft": 10,
-            "radiusBottomRight": 10,
-            "radiusTopLeft": 10,
-            "radiusTopRight": 10
+            "bordersBottom": 0,
+            "bordersLeft": 0,
+            "bordersRight": 0,
+            "bordersTop": 0,
+            "radiusBottomLeft": 0,
+            "radiusBottomRight": 0,
+            "radiusTopLeft": 0,
+            "radiusTopRight": 0
           },
           "children": [],
           "effect": {
@@ -1638,14 +2153,6 @@
             "blinkEnabled": false,
             "blurRadius": 0,
             "gravitySensorEnabled": false,
-            "innerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#FFFFFF",
-                "type": "SOLID"
-              },
-              "size": 0
-            },
             "opacity": 100,
             "outerShadow": {
               "blur": 0,
@@ -1660,7 +2167,7 @@
           },
           "general": {
             "backgroundColor": {
-              "color": "#34404D",
+              "color": "#00000000",
               "type": "SOLID"
             },
             "borderColor": {
@@ -1669,87 +2176,44 @@
             },
             "borderRadius": 0,
             "borderWidth": 0,
-            "height": 190,
+            "height": 20,
             "locked": false,
             "visible": true,
-            "width": 1,
-            "x": 510,
-            "y": 40
+            "width": 60,
+            "x": 700,
+            "y": 10
           },
-          "id": 21,
+          "id": 27,
           "macros": {},
-          "name": "Vertical divider 2",
+          "name": "Settings page indicator",
           "plugins": [],
-          "type": "Rectangle.qml"
-        },
-        {
-          "actions": {},
-          "binding": {},
-          "borderStyle": {
-            "allBorders": 5,
-            "allCornerRadius": 10,
-            "borderColor": {
-              "color": "#333333",
+          "text": {
+            "fontColor": {
+              "color": "#AEBBCA",
               "type": "SOLID"
             },
-            "bordersBottom": 5,
-            "bordersLeft": 5,
-            "bordersRight": 5,
-            "bordersTop": 5,
-            "radiusBottomLeft": 10,
-            "radiusBottomRight": 10,
-            "radiusTopLeft": 10,
-            "radiusTopRight": 10
+            "fontFamily": "Manrope3",
+            "fontSize": 13,
+            "fontWeight": 700,
+            "horizontalAlignment": "AlignCenter",
+            "paddingBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "text": "",
+            "verticalAlignment": "AlignCenter",
+            "wrapText": false
           },
-          "children": [],
-          "effect": {
-            "blinkDelay": 250,
-            "blinkEnabled": false,
-            "blurRadius": 0,
-            "gravitySensorEnabled": false,
-            "innerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#FFFFFF",
-                "type": "SOLID"
-              },
-              "size": 0
-            },
-            "opacity": 100,
-            "outerShadow": {
-              "blur": 0,
-              "color": {
-                "color": "#00000000",
-                "type": "SOLID"
-              },
-              "depth": 0,
-              "direction": 0
-            },
-            "rotation": 0
-          },
-          "general": {
-            "backgroundColor": {
-              "color": "#34404D",
-              "type": "SOLID"
-            },
-            "borderColor": {
+          "textEffect": {
+            "shadowBlur": 0,
+            "shadowColor": {
               "color": "#00000000",
               "type": "SOLID"
             },
-            "borderRadius": 0,
-            "borderWidth": 0,
-            "height": 1,
-            "locked": false,
-            "visible": true,
-            "width": 740,
-            "x": 20,
-            "y": 130
+            "shadowDepth": 0,
+            "shadowDirection": 0
           },
-          "id": 22,
-          "macros": {},
-          "name": "Horizontal divider",
-          "plugins": [],
-          "type": "Rectangle.qml"
+          "type": "Text.qml"
         },
         {
           "actions": {},
