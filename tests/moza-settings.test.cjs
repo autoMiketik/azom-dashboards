@@ -192,6 +192,33 @@ test("keeps the setting baseline when the model arrives for a prototype or share
     }
 });
 
+test("keeps the recognized car baseline across either model and ID arrival order", () => {
+    const { MozaDash } = load();
+    for (const [initial, arriving] of [
+        [{ CarId: "", CarModel: "Dallara P217" }, { CarId: "dallarap217" }],
+        [{ CarId: "dallarap217", CarModel: "" }, { CarModel: "Dallara P217" }]
+    ]) {
+        const { values, prop } = telemetry({ ...sharedValues, ...initial, BrakeBias: 55 });
+        const root = {};
+        assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 0)), "BT");
+        assert.equal(MozaDash.settingNotice(root, prop, 0), "");
+        Object.assign(values, arriving, { BrakeBias: 56 });
+        assert.equal(MozaDash.settingNotice(root, prop, 1), "Brake Bias|56.0%|#E8B760");
+    }
+});
+
+test("a nonempty unknown car ID ignores a conflicting recognized model", () => {
+    const { MozaDash } = load();
+    const { values, prop } = telemetry({ ...sharedValues, CarId: "unknown", CarModel: "Dallara P217", BrakeBias: 55 });
+    const root = {};
+    assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 0)), codes);
+    assert.equal(MozaDash.settingNotice(root, prop, 0), "");
+    values.CarModel = "Aston Martin Valkyrie AMR-LMH";
+    values.BrakeBias = 56;
+    assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 1)), codes);
+    assert.equal(MozaDash.settingNotice(root, prop, 1), "Brake Bias|56.0%|#E8B760");
+});
+
 test("resets for car, game, track, session, restart, and newly eligible settings", () => {
     const { MozaDash } = load();
     const { values, prop, setGame, setRunning } = telemetry({ BrakeBias: 55 });
@@ -224,7 +251,7 @@ test("resets for car, game, track, session, restart, and newly eligible settings
 test("resets the baseline and page when eligible codes change or reorder at the same count", () => {
     const { MozaDash } = load({
         config: "var MozaDashConfig = { tilesPerPage: 1, pageSeconds: 1 };",
-        synthetic: '    iracingProfiles.push({ cars: ["fixture"], order: "AB" });\n'
+        synthetic: '    iracingProfiles.push({ cars: [["fixture"]], order: "AB" });\n'
     });
     for (const [model, expected] of [["Dallara P217", "BT"], ["fixture", "AB"]]) {
         const { values, prop } = telemetry({ CarId: "", BrakeBias: 55, ABSLevel: 2 });

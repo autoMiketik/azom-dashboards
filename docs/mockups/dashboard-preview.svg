@@ -79,7 +79,8 @@
         <text x="533" y="252">5</text>
       </g>
       <path d="M132 160H176 M388 160H432 M634 160H678 M265 261H309 M511 261H555" stroke-width="3"/>
-      <path d="M132 160H176 M265 261H309" stroke="#E8B760"/>
+      <path d="M132 160H176" stroke="#E8B760"/>
+      <path d="M265 261H309" stroke="#7DA8EA"/>
       <path d="M388 160H432" stroke="#67C8C1"/>
       <path d="M634 160H678" stroke="#B5A1EC"/>
       <path d="M511 261H555" stroke="#E59BAA"/>

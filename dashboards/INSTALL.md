@@ -62,7 +62,7 @@ To keep Race or Qualy's prior overlay, restore its `SessionTypeName` formula fro
 
 See AZOM's [wheel files guide](https://giant.orth.cc/guides/wheel-files/) for `.mzdash` upload and Dashboard Studio editing. Exact signal availability, units, sign, and conversion depend on installed versions and the active car. Confirm them against live telemetry before relying on a value.
 
-The prototype settings profiles are evidence-led candidates, not live-verified mappings. Prototype control types that remain unverified include TC Gain/Slip source ordering, throttle shape, hybrid deployment mode and signed offset, brake migration and target, and the Valkyrie's exact filepath and F8 controls. See [prototype adjustment evidence](../telemetry/prototype-adjustments.csv).
+The prototype settings profiles are evidence-led candidates, not live-verified mappings. Prototype control types that remain unverified include TC Gain/Slip source ordering, throttle shape, hybrid deployment mode and signed offset, brake migration and target, and the Valkyrie's exact filepath and F8 controls. See the [prototype adjustment evidence](https://github.com/autoMiketik/azom-dashboards/blob/main/telemetry/prototype-adjustments.csv).
 
 ### Post-delivery wheel checklist
 

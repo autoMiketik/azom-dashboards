@@ -1,0 +1,43 @@
+"""Regression tests for the dashboard archive checker."""
+
+from __future__ import annotations
+
+import contextlib
+import importlib.util
+import io
+import tempfile
+import unittest
+import warnings
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("package_dashboards", ROOT / "tools/package_dashboards.py")
+package_dashboards = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(package_dashboards)
+
+
+class PackageDashboardTests(unittest.TestCase):
+    def test_rejects_duplicate_stale_member_even_when_latest_bytes_match(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            archive_path = Path(directory) / "duplicate.zip"
+            duplicated_name = "JavascriptExtensions/MozaDash.js"
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                    for name, source in package_dashboards.MEMBERS.items():
+                        if name == duplicated_name:
+                            archive.writestr(name, b"stale duplicate bytes")
+                        archive.write(source, name)
+
+            error_output = io.StringIO()
+            with patch.object(package_dashboards, "ARCHIVE", archive_path), contextlib.redirect_stderr(error_output):
+                self.assertFalse(package_dashboards.check_archive())
+            self.assertIn(duplicated_name, error_output.getvalue())
+            self.assertIn("duplicate", error_output.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

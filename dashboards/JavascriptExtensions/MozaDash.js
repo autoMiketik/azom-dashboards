@@ -28,13 +28,13 @@ var MozaDash = (function () {
     // Pending live validation: prototype TC field order, throttle shape, deployment mode
     // and signed offset, brake migration and target, and the Valkyrie's filepath and F8 controls.
     var iracingProfiles = [
-        { cars: ["audir18", "audi r18", "porsche919", "porsche 919"], order: "B" },
-        { cars: ["dallarap217", "dallara p217", "hpdarx01c", "hpd arx-01c",
-            "acuraarx06gtp", "acura arx-06", "bmwlmdh", "bmw m hybrid v8",
-            "cadillacvseriesgtp", "cadillac v-series.r", "porsche963gtp", "porsche 963",
-            "ferrari499p", "ferrari 499p"], order: "BT" },
-        { cars: ["ligierjsp320", "ligier js p320"], order: "BT", zeroTcIsOff: true },
-        { cars: ["aston martin valkyrie amr-lmh"], order: "B" }
+        { cars: [["audir18", "audi r18"], ["porsche919", "porsche 919"]], order: "B" },
+        { cars: [["dallarap217", "dallara p217"], ["hpdarx01c", "hpd arx-01c"],
+            ["acuraarx06gtp", "acura arx-06"], ["bmwlmdh", "bmw m hybrid v8"],
+            ["cadillacvseriesgtp", "cadillac v-series.r"], ["porsche963gtp", "porsche 963"],
+            ["ferrari499p", "ferrari 499p"]], order: "BT" },
+        { cars: [["ligierjsp320", "ligier js p320"]], order: "BT", zeroTcIsOff: true },
+        { cars: [["aston martin valkyrie amr-lmh"]], order: "B" }
     ];
     var sharedProfile = { order: "BATMES" };
 
@@ -42,22 +42,24 @@ var MozaDash = (function () {
         return value == null ? "" : String(value).trim().toLowerCase().replace(/\s+/g, " ");
     }
 
-    function resolveProfile(game, carId, carModel) {
-        if (game === "iracing") {
-            for (var i = 0; i < iracingProfiles.length; i++) {
-                var profile = iracingProfiles[i];
-                if (carId !== "" && profile.cars.indexOf(carId) !== -1) return profile;
-            }
-            if (carId === "") {
-                var modelProfile = null;
-                for (var j = 0; j < iracingProfiles.length; j++) {
-                    var modelCandidate = iracingProfiles[j];
-                    if (modelCandidate.cars.indexOf(carModel) !== -1) modelProfile = modelCandidate;
-                }
-                if (modelProfile) return modelProfile;
+    function recognizedCar(identifier) {
+        for (var i = 0; i < iracingProfiles.length; i++) {
+            var profile = iracingProfiles[i];
+            for (var j = 0; j < profile.cars.length; j++) {
+                var aliases = profile.cars[j];
+                if (aliases.indexOf(identifier) !== -1) return { profile: profile, identity: aliases[0] };
             }
         }
-        return sharedProfile;
+        return null;
+    }
+
+    function resolveCar(game, carId, carModel) {
+        if (game === "iracing") {
+            var recognized = carId !== "" ? recognizedCar(carId) : recognizedCar(carModel);
+            if (recognized) return recognized;
+            if (carId !== "") return { profile: sharedProfile, identity: carId };
+        }
+        return { profile: sharedProfile, identity: carId || carModel };
     }
 
     function number(value) {
@@ -110,9 +112,9 @@ var MozaDash = (function () {
         var game = normalizeId(prop("DataCorePlugin.GameName"));
         var carId = normalizeId(prop(gameData + "CarId"));
         var carModel = normalizeId(prop(gameData + "CarModel"));
-        var profile = resolveProfile(game, carId, carModel);
-        var car = carId || carModel;
-        var context = JSON.stringify([game, car, normalizeId(prop(gameData + "TrackId")),
+        var car = resolveCar(game, carId, carModel);
+        var profile = car.profile;
+        var context = JSON.stringify([game, car.identity, normalizeId(prop(gameData + "TrackId")),
             normalizeId(prop(gameData + "SessionTypeName")), gameFlag(prop(gameData + "IsSessionRestart"))]);
         var previous = root[key];
         if (previous && previous.context !== context) previous = null;
