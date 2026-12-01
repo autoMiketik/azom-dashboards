@@ -1,15 +1,40 @@
 # Installation guide
 
-This package contains three MOZA Dash Studio `.mzdash` layouts, a telemetry binding map, the SimHub formula for setting-change notices, and a design preview. It uses SimHub with the AZOM plugin. You do not need Python, SimHub Property Server, or a separate helper program to use it.
+This package contains three MOZA Dash Studio `.mzdash` layouts, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and a design preview. It uses SimHub with the AZOM plugin; no separate runtime is required.
 
 ## Upload the dashboards
 
 1. Extract this ZIP.
 2. In SimHub, open AZOM, select the connected MOZA wheel under Devices, and open Files.
 3. Upload and enable `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`.
-4. Open the layouts in MOZA Dashboard Studio to inspect or edit them. `dashboard-preview.png` shows the design overview; use Studio's device preview to inspect the wheel rendering.
-5. In AZOM's Dashboard & Channels view, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_RPMShiftLight2` on both using the formula in `bindings.csv`.
-6. On Race, map `v1/gameData/FuelConsumeLap` to `DataCorePlugin.Computed.Fuel_LitersPerLap`. On Qualy, map `v1/gameData/EstimatedLapTime` to `PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub`. AZOM converts a SimHub time span to seconds when reading a property mapping. The estimate displays a placeholder until SimHub has a positive estimate. [AZOM value conversion](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/Frames/PropertyCoercion.cs#L28-L50)
+4. Copy `JavascriptExtensions/MozaDash.js` and `JavascriptExtensions/MozaDashConfig.js` into SimHub's global `JavascriptExtensions` folder (typically `<SimHub install>\JavascriptExtensions`). Restart SimHub after adding or changing extension files.
+5. Open the layouts in MOZA Dashboard Studio to inspect or edit them. View `dashboard-preview.png` from the extracted package as a design reference; it is not a file to upload to AZOM or MOZA Dashboard Studio, and it does not test the saved AZOM mappings or live wheel output.
+6. In AZOM's Dashboard & Channels view, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_RPMShiftLight2` on both using the formula in `bindings.csv`.
+7. On Race, map `v1/gameData/FuelConsumeLap` to `DataCorePlugin.Computed.Fuel_LitersPerLap`. On Qualy, map `v1/gameData/EstimatedLapTime` to `PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub`. AZOM converts a SimHub time span to seconds when reading a property mapping. The estimate displays a placeholder until SimHub has a positive estimate. [AZOM value conversion](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/Frames/PropertyCoercion.cs#L28-L50)
+
+## Set up adaptive Settings
+
+`MozaDashConfig.js` is the user-editable palette and page configuration. Edit `colors` using six-digit `#RRGGBB` values, `tilesPerPage` from 1 through 6, and `pageSeconds` as a positive whole number of seconds (default 8). Colors need 4.5:1 contrast against `#0D1117`. Missing or invalid color entries use each control's built-in accent; invalid tile limits use 6 and invalid rotation intervals use 8 seconds. Restart SimHub after changing either extension file.
+
+In AZOM **Dashboard & Channels**, use **ƒx / Compound value**, enable **Use JavaScript**, and save these formulas:
+
+**Settings** · `v1/gameData/CarModel`
+
+```javascript
+return MozaDash.settingsFrame(root, $prop);
+```
+
+**Settings** · `v1/gameData/SessionTypeName`
+
+```javascript
+return MozaDash.settingNotice(root, $prop);
+```
+
+The first formula supplies the Settings tiles and page rotation. The second supplies its five-second setting-change overlay. The same `SessionTypeName` notice formula is optional on already-installed Race and Qualy dashboards. It does not change their driving bindings. If a dashboard should keep the legacy notice behavior, paste the complete inline formula from `setting-change-notice.js` into its `SessionTypeName` mapping instead. The package's `README.md` is this guide; the legacy formula is also available as a separate top-level file.
+
+For a smoke test, enter `return MozaDash.version();` on a temporary AZOM formula mapping. It should return `MozaDash 1`. Then verify the saved `CarModel` and `SessionTypeName` mappings themselves in AZOM and change a live setting; the editor preview does not exercise these mappings.
+
+AZOM 1.7.5 and 1.7.6 have a documented string-mapping behavior: live edits skip text channels, while switching away from a dashboard and back reloads its stored override. After saving each string formula, select another dashboard, select the target dashboard again, and reopen its channel to check the saved formula. This check is separate from checking what the formula editor preview displays. [AZOM live update](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/ChannelMappingCoordinator.cs#L119-L143) · [AZOM dashboard switch](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/DashboardBindingCoordinator.cs#L871-L892)
 
 ## Set up the live relative gaps
 
@@ -29,23 +54,16 @@ var gap = $prop("PersistantTrackerPlugin.DriverBehind_00_Gap"); return $prop("Pe
 
 The formulas send zero when the opponent or gap is unavailable. Valid values include a one-second offset that the dash removes, so it can distinguish an unavailable reading from a real `0.0 s` gap. The numbers refresh with telemetry. Compare them with iRacing's **Relative** display between timing lines in a session with other cars. [SimHub gap calculation](https://github.com/SHWotever/SimHub/issues/1152)
 
-## Set up setting-change notices
+## Setting-change overlay
 
-When one of the six supported settings changes, a full-screen view shows the setting name at the top and its value in large type at the center for five seconds. The background uses the same accent color as that setting's line on the Settings page, with dark text for contrast. The overlay then clears to reveal the active dashboard.
+The library formula detects supported setting changes using a baseline sample, preserves valid zero values, and shows the changed setting with its configured accent for five seconds. A second change restarts the timer. It resets its baseline when the game, car, track, session, or restart state changes. The Settings page holds the page containing the changed control during the notice and its following page interval.
 
-1. With **MOZA Race** active on the wheel, open its channel mappings in AZOM's Dashboard & Channels view.
-2. Find `v1/gameData/SessionTypeName` and open **ƒx / Compound value**. Enable **Use JavaScript** and paste the final line of `setting-change-notice.js` starting at `return` into the main JavaScript field. Omit the `js:` prefix and leave **Run once** empty. AZOM adds the prefix when it saves the mapping.
-3. Click **OK**, then repeat with **MOZA Settings** and **MOZA Qualy** active in turn. Switch the wheel back to **MOZA Race** and reopen its mapping to confirm the JavaScript is there.
-4. In iRacing, enter the cockpit and let live telemetry settle. Change a setting that your car exposes, such as brake bias. The formula needs a baseline sample before it can detect the change.
-
-AZOM 1.7.5 and 1.7.6 skip text channels when applying edits to the active dashboard, so reopening the editor immediately can show the default `[DataCorePlugin.GameData.SessionTypeName]` even after the mapping is saved. Switching away and back should reload the stored mapping. If it still shows the default, close SimHub fully, reopen it, and check the same dashboard and AZOM wheel profile again. [AZOM live update](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/ChannelMappingCoordinator.cs#L119-L143) · [AZOM dashboard switch](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/DashboardBindingCoordinator.cs#L871-L892)
-
-To change the shared duration, edit `durationMs` in the formula and paste the updated formula into each dashboard's mapping.
-
-The formula seeds its first telemetry sample as a baseline, ignores negative/unavailable values for discrete settings while preserving zero, normalizes brake bias for display, and replaces the view when another setting changes. Each new change restarts the five-second timer. It resets its baseline when the game, car, track, session, or restart state changes. If several settings change in one telemetry update, the last setting in the order listed in `bindings.csv` is shown.
-
-AZOM 1.7.5 or newer is required for formula channel mappings. SimHub and AZOM evaluate the formula as part of their normal telemetry flow; no console or additional process needs to stay open.
+To keep Race or Qualy's prior overlay, restore its `SessionTypeName` formula from the included `setting-change-notice.js`. AZOM 1.7.5 or newer is required for formula channel mappings. SimHub evaluates formulas as part of its normal telemetry flow; no console or additional process needs to stay open.
 
 See AZOM's [wheel files guide](https://giant.orth.cc/guides/wheel-files/) for `.mzdash` upload and Dashboard Studio editing. Exact signal availability, units, sign, and conversion depend on installed versions and the active car. Confirm them against live telemetry before relying on a value.
 
-The layouts are first-pass designs based on a supplied 780 × 248 sample. Dashboard Studio import/rendering, live values, physical readability, and notice timing have not yet been confirmed on a target wheel.
+The prototype settings profiles are evidence-led candidates, not live-verified mappings. Prototype control types that remain unverified include TC Gain/Slip source ordering, throttle shape, hybrid deployment mode and signed offset, brake migration and target, and the Valkyrie's exact filepath and F8 controls. See [prototype adjustment evidence](../telemetry/prototype-adjustments.csv).
+
+### Post-delivery wheel checklist
+
+Use whichever supported prototype car you drive. Record simulator, car and identifier, session, SimHub/AZOM/iRacing versions, exact SimHub signal paths, observed values and units, wheel model, and firmware. Keep Windows installation and saved mapping checks, actual SimHub readings, replay results, and physical wheel results as separate entries. On the wheel, verify a palette edit appears on both its Settings tile and matching overlay; verify a valid zero if the chosen car has one; test one change, another within five seconds, and expiry back to the same dashboard. If the car has more controls than the configured tile limit, lower `tilesPerPage`, watch the pages wrap, then change a control on a later page and confirm Settings holds that page. Switch cars during normal driving and confirm the baseline resets without a false notice. Compare live settings with the cockpit and check readability at normal driving distance.
