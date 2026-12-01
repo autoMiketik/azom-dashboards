@@ -112,6 +112,17 @@ path. JSON structure, dashboard keys, mapping coverage, no-op hardware fields, a
 were checked locally. Import into AZOM, key resolution on both CS Pro and KS Pro, formula persistence,
 and live wheel behavior remain unverified.
 
+### Global JavaScript extension selector — 2026-12-01
+
+The initial profile formulas called `MozaDash.*`, which depended on SimHub exposing the global
+extensions to the AZOM formula engine. SimHub's [JavaScript Formula Engine documentation](https://github.com/SHWotever/SimHub/wiki/Javascript-Formula-Engine)
+describes extensions as common functions loaded from the `JavascriptExtensions` folder and notes
+that extension sharing depends on formula scope. AZOM v1.7.6 stores each channel mapping as a
+formula string and caches compiled expressions by that string ([evaluator source](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/NCalcExpressionEvaluator.cs#L23-L33)).
+The package builder now embeds the library and palette source inside each Settings/notice mapping,
+so those formulas do not depend on the editor's global-extension selector. This is a source-based
+fix; execution in Windows AZOM with the selector off remains unverified.
+
 ### Next milestone
 
 On Windows, import the packaged profile into each wheel's profile store, select it for iRacing, and

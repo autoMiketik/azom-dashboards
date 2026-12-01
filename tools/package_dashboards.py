@@ -9,6 +9,12 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
+TOOLS = Path(__file__).resolve().parent
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+
+from build_mapping_profile import check_profile, write_profile
+
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "dashboards/MOZA-CS-KS-Pro-Dashboards.zip"
@@ -30,6 +36,8 @@ MEMBERS = {
 
 def check_archive() -> bool:
     """Check ZIP integrity, its exact member list, and every member's source bytes."""
+    if not check_profile():
+        return False
     try:
         with zipfile.ZipFile(ARCHIVE) as archive:
             names = archive.namelist()
@@ -60,6 +68,7 @@ def check_archive() -> bool:
 
 def build_archive() -> None:
     """Write the dashboard archive from the current repository files."""
+    write_profile()
     with zipfile.ZipFile(ARCHIVE, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, source in MEMBERS.items():
             archive.write(source, name)
