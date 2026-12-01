@@ -48,7 +48,9 @@ official docs and source before reporting.
 Yes. AZOM v1.7.6 has a native wheel-profile format, `.shmozawheel`, that can carry per-dashboard
 SimHub property paths and formulas. `MozaWheelProfile.ChannelMappings` is keyed by dashboard key,
 then AZOM channel URL, then property/formula string. AZOM resolves these mappings before built-in
-channel defaults. The current package manifest does not include a wheel profile.
+channel defaults. The package had no wheel profile when this investigation started; the supplied
+reference profile has since been adapted and added to the package as a candidate for Windows import
+testing.
 
 The install guide has 12 required manual channel mappings per wheel: six Race/Qualy telemetry
 property mappings, two adaptive Settings formulas, and four Race/Qualy live-gap formulas. It also
@@ -69,10 +71,9 @@ the profile would need importing into both the CS Pro and KS Pro pages and selec
   `plugin-settings.json`; docs describe attaching it to support reports, not importing it as a
   shareable profile.
 
-The wheel profile schema also has dashboard selection and hardware-setting fields. Prepare a clean
-profile with non-mapping values left unset, inspect its contents, and import it as a separate
-profile so existing settings stay available. A profile import round-trip and cross-wheel reuse are
-not verified yet.
+The wheel profile schema also has dashboard selection and hardware-setting fields. The packaged
+derivative leaves hardware-setting values unset and uses a new profile ID so it can be imported as a
+separate mapping profile. Its AZOM import round-trip and cross-wheel reuse are not verified yet.
 
 ### Evidence
 
@@ -91,13 +92,29 @@ not verified yet.
 - The [diagnostics guide](https://giant.orth.cc/guides/diagnostics-and-bug-reports/)
   describes Export Bundle contents as support diagnostics, including plugin settings, logs, and
   serial captures.
-- `dashboards/INSTALL.md` lists the mappings. `tools/package_dashboards.py` lists the nine current
-  ZIP members and has no `.shmozawheel` profile.
+- `dashboards/INSTALL.md` lists the mappings. At investigation time,
+  `tools/package_dashboards.py` listed nine ZIP members and had no `.shmozawheel` profile; it now
+  packages the adapted profile as a tenth member.
 
-### Recommended next milestone
+### Supplied profile adapted for the package
 
-On Windows with AZOM 1.7.6, configure the mappings once, export a clean wheel profile, inspect it,
-then import it as a new profile on each CS Pro and KS Pro device page. Check that all three
-dashboard keys resolve, formulas remain saved after dashboard switching, Race/Qualy values work,
-and no wheel settings change. If that passes, add the profile to the package and simplify the guide
-to profile import plus the remaining extension install/restart and dashboard upload steps.
+The user-supplied `docs/IRacing - iRacing.shmozawheel` was preserved unchanged. Its MOZA Race,
+Settings, and Qualy dashboard keys match the current `.mzdash` titles. The derivative at
+`dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel` keeps the iRacing association and the
+reference's MOZA Qualy selection, gives the imported profile a new ID/name, and contains the 12
+required mappings plus the two optional Race/Qualy notice formulas. The unrelated popup-dashboard
+mapping is not carried into the package profile. Hardware values use the AZOM unset sentinels so
+the mappings can be imported on both wheel pages without copying the reference's LED, input, or
+display settings.
+
+The package now includes the derivative and the install guide makes profile import the primary
+path. JSON structure, dashboard keys, mapping coverage, no-op hardware fields, and ZIP member parity
+were checked locally. Import into AZOM, key resolution on both CS Pro and KS Pro, formula persistence,
+and live wheel behavior remain unverified.
+
+### Next milestone
+
+On Windows, import the packaged profile into each wheel's profile store, select it for iRacing, and
+confirm it selects MOZA Qualy without changing existing wheel hardware settings. Check all three
+dashboard keys, save/reload the formulas by switching dashboards, and verify live Race/Qualy and
+Settings behavior. Record the AZOM/SimHub versions and wheel models in `docs/verification.md`.

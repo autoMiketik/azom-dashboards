@@ -16,6 +16,9 @@ MEMBERS = {
     "01-race.mzdash": ROOT / "dashboards/exports/01-race.mzdash",
     "02-settings.mzdash": ROOT / "dashboards/exports/02-settings.mzdash",
     "03-qualy.mzdash": ROOT / "dashboards/exports/03-qualy.mzdash",
+    "profiles/iRacing-MOZA-Dashboards.shmozawheel": (
+        ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
+    ),
     "README.md": ROOT / "dashboards/INSTALL.md",
     "bindings.csv": ROOT / "dashboards/bindings.csv",
     "setting-change-notice.js": ROOT / "dashboards/setting-change-notice.js",

@@ -1,0 +1,63 @@
+{
+  "CarChoices": [],
+  "WheelTelemetryMode": -1,
+  "WheelKnobLedMode": -1,
+  "WheelButtonsLedMode": -1,
+  "WheelRpmBrightness": -1,
+  "WheelButtonsBrightness": -1,
+  "WheelFlagsBrightness": -1,
+  "WheelESRpmBrightness": -1,
+  "WheelRpmIndicatorMode": -1,
+  "WheelRpmDisplayMode": -1,
+  "WheelPaddlesMode": -1,
+  "WheelClutchPoint": -1,
+  "WheelKnobMode": -1,
+  "WheelStickMode": -1,
+  "WheelKnobSignalModes": null,
+  "WheelRpmColors": null,
+  "WheelRpmBlinkColors": null,
+  "WheelButtonColors": null,
+  "WheelButtonDefaultDuringTelemetry": null,
+  "WheelFlagColors": null,
+  "WheelIdleColor": null,
+  "WheelESRpmColors": null,
+  "WheelKnobPrimaryColors": null,
+  "WheelKnobRingColors": null,
+  "WheelKnobRingBrightness": -1,
+  "WheelKnobDefaultDuringTelemetry": null,
+  "WheelKnobStaticTimeoutMs": -1,
+  "DashDisplayBrightness": -1,
+  "DashDisplayStandbyMin": -1,
+  "DashDisplayRotation": -1,
+  "TelemetryProfileName": "MOZA Qualy",
+  "TelemetryMzdashPath": "",
+  "TelemetryDashboardKey": "wheel:MOZA Qualy",
+  "ChannelMappings": {
+    "wheel:MOZA Race": {
+      "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
+      "v1/gameData/FuelConsumeLap": "DataCorePlugin.Computed.Fuel_LitersPerLap",
+      "v1/gameData/CarSettings_RPMShiftLight2": "if([DataCorePlugin.GameData.CarSettings_RPMShiftLight2] > 0 and [DataCorePlugin.GameData.Gear] > 0 and [DataCorePlugin.GameData.Gear] < [DataCorePlugin.GameData.CarSettings_MaxGears], 1, 0)",
+      "v1/gameData/TimeGapCarAhead": "js:var gap = $prop(\"PersistantTrackerPlugin.DriverAhead_00_Gap\"); return $prop(\"PersistantTrackerPlugin.DriverAhead_00_Name\") && gap != null && gap !== \"\" && isFinite(Number(gap)) ? 1 + Math.abs(Number(gap)) : 0;",
+      "v1/gameData/TimeGapCarBehind": "js:var gap = $prop(\"PersistantTrackerPlugin.DriverBehind_00_Gap\"); return $prop(\"PersistantTrackerPlugin.DriverBehind_00_Name\") && gap != null && gap !== \"\" && isFinite(Number(gap)) ? 1 + Math.abs(Number(gap)) : 0;",
+      "v1/gameData/SessionTypeName": "js:return MozaDash.settingNotice(root, $prop);"
+    },
+    "wheel:MOZA Settings": {
+      "v1/gameData/CarModel": "js:return MozaDash.settingsFrame(root, $prop);",
+      "v1/gameData/SessionTypeName": "js:return MozaDash.settingNotice(root, $prop);"
+    },
+    "wheel:MOZA Qualy": {
+      "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
+      "v1/gameData/EstimatedLapTime": "PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub",
+      "v1/gameData/CarSettings_RPMShiftLight2": "if([DataCorePlugin.GameData.CarSettings_RPMShiftLight2] > 0 and [DataCorePlugin.GameData.Gear] > 0 and [DataCorePlugin.GameData.Gear] < [DataCorePlugin.GameData.CarSettings_MaxGears], 1, 0)",
+      "v1/gameData/TimeGapCarAhead": "js:var gap = $prop(\"PersistantTrackerPlugin.DriverAhead_00_Gap\"); return $prop(\"PersistantTrackerPlugin.DriverAhead_00_Name\") && gap != null && gap !== \"\" && isFinite(Number(gap)) ? 1 + Math.abs(Number(gap)) : 0;",
+      "v1/gameData/TimeGapCarBehind": "js:var gap = $prop(\"PersistantTrackerPlugin.DriverBehind_00_Gap\"); return $prop(\"PersistantTrackerPlugin.DriverBehind_00_Name\") && gap != null && gap !== \"\" && isFinite(Number(gap)) ? 1 + Math.abs(Number(gap)) : 0;",
+      "v1/gameData/SessionTypeName": "js:return MozaDash.settingNotice(root, $prop);"
+    }
+  },
+  "Fsr1Mappings": {},
+  "LastLoaded": "0001-01-01T00:00:00",
+  "Name": "iRacing - MOZA Dashboards",
+  "ProfileId": "fd3972b6-c10d-48df-8f60-366be4f921e9",
+  "GameCode": "IRacing",
+  "CarChoice": null
+}

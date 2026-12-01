@@ -1,18 +1,26 @@
 # Installation guide
 
-This package contains three MOZA Dash Studio `.mzdash` layouts, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and a design preview. It uses SimHub with the AZOM plugin; no separate runtime is required.
+This package contains three MOZA Dash Studio `.mzdash` layouts, an importable iRacing wheel profile with dashboard mappings, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and a design preview. It uses SimHub with the AZOM plugin; no separate runtime is required.
 
 ## Upload the dashboards
 
 1. Extract this ZIP.
 2. In SimHub, open AZOM, select the connected MOZA wheel under Devices, and open Files.
-3. Upload and enable `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`.
+3. Upload and enable `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Keep their titles as `MOZA Race`, `MOZA Settings`, and `MOZA Qualy`; the included mappings use those dashboard names.
 4. Copy `JavascriptExtensions/MozaDash.js` and `JavascriptExtensions/MozaDashConfig.js` into SimHub's global `JavascriptExtensions` folder (typically `<SimHub install>\JavascriptExtensions`). Restart SimHub after adding or changing extension files.
-5. Open the layouts in MOZA Dashboard Studio to inspect or edit them. View `dashboard-preview.png` from the extracted package as a design reference; it is not a file to upload to AZOM or MOZA Dashboard Studio, and it does not test the saved AZOM mappings or live wheel output.
-6. In AZOM's Dashboard & Channels view, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_RPMShiftLight2` on both using the formula in `bindings.csv`.
-7. On Race, map `v1/gameData/FuelConsumeLap` to `DataCorePlugin.Computed.Fuel_LitersPerLap`. On Qualy, map `v1/gameData/EstimatedLapTime` to `PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub`. AZOM converts a SimHub time span to seconds when reading a property mapping. The estimate displays a placeholder until SimHub has a positive estimate. [AZOM value conversion](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/Frames/PropertyCoercion.cs#L28-L50)
+5. With AZOM 1.7.6 or newer, import `profiles/iRacing-MOZA-Dashboards.shmozawheel` through the CS Pro wheel profile controls. Repeat on the KS Pro page because each wheel has its own profile store. Select `iRacing - MOZA Dashboards` for iRacing. It preloads 12 required channel mappings and the two optional Race/Qualy notice mappings. It keeps the reference's MOZA Qualy dashboard selection and leaves wheel LED, input, brightness, standby, and rotation settings unset.
+6. In AZOM's Dashboard & Channels view, check that mappings appear on all three dashboard names and that formulas are saved. If a mapping is absent, use the manual fallback sections below. The profile import and this check do not verify live telemetry values or wheel output.
+7. Open the layouts in MOZA Dashboard Studio to inspect or edit them. View `dashboard-preview.png` from the extracted package as a design reference; it is not a file to upload to AZOM or MOZA Dashboard Studio, and it does not test the saved AZOM mappings or live wheel output.
 
-## Set up adaptive Settings
+### Manual fallback for telemetry mappings
+
+Use these mappings only if the imported profile does not populate a channel. In AZOM's Dashboard & Channels view, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_RPMShiftLight2` on both using the formula in `bindings.csv`.
+
+On Race, map `v1/gameData/FuelConsumeLap` to `DataCorePlugin.Computed.Fuel_LitersPerLap`. On Qualy, map `v1/gameData/EstimatedLapTime` to `PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub`. AZOM converts a SimHub time span to seconds when reading a property mapping. The estimate displays a placeholder until SimHub has a positive estimate. [AZOM value conversion](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/Frames/PropertyCoercion.cs#L28-L50)
+
+## Manual fallback for adaptive Settings
+
+The imported profile preloads the two Settings formulas below. Use them manually only if those mappings are missing after import.
 
 `MozaDashConfig.js` is the user-editable palette and page configuration. Edit `colors` using six-digit `#RRGGBB` values, `tilesPerPage` from 1 through 6, and `pageSeconds` as a positive whole number of seconds (default 8). Colors need 4.5:1 contrast against `#0D1117`. Missing or invalid color entries use each control's built-in accent; invalid tile limits use 6 and invalid rotation intervals use 8 seconds. Restart SimHub after changing either extension file.
 
@@ -30,13 +38,15 @@ return MozaDash.settingsFrame(root, $prop);
 return MozaDash.settingNotice(root, $prop);
 ```
 
-The first formula supplies the Settings tiles and page rotation. The second supplies its five-second setting-change overlay. The same `SessionTypeName` notice formula is optional on already-installed Race and Qualy dashboards. It does not change their driving bindings. If a dashboard should keep the legacy notice behavior, paste the complete inline formula from `setting-change-notice.js` into its `SessionTypeName` mapping instead. The package's `README.md` is this guide; the legacy formula is also available as a separate top-level file.
+The first formula supplies the Settings tiles and page rotation. The second supplies its five-second setting-change overlay. The included profile also applies that notice formula to Race and Qualy. It does not change their driving bindings. If a dashboard should keep the legacy notice behavior, paste the complete inline formula from `setting-change-notice.js` into its `SessionTypeName` mapping instead. The package's `README.md` is this guide; the legacy formula is also available as a separate top-level file.
 
 For a smoke test, enter `return MozaDash.version();` on a temporary AZOM formula mapping. It should return `MozaDash 1`. Then verify the saved `CarModel` and `SessionTypeName` mappings themselves in AZOM and change a live setting; the editor preview does not exercise these mappings.
 
 AZOM 1.7.5 and 1.7.6 have a documented string-mapping behavior: live edits skip text channels, while switching away from a dashboard and back reloads its stored override. After saving each string formula, select another dashboard, select the target dashboard again, and reopen its channel to check the saved formula. This check is separate from checking what the formula editor preview displays. [AZOM live update](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/ChannelMappingCoordinator.cs#L119-L143) · [AZOM dashboard switch](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/DashboardBindingCoordinator.cs#L871-L892)
 
-## Set up the live relative gaps
+## Manual fallback for live relative gaps
+
+The imported profile preloads these Race and Qualy gap formulas. Use them manually only if those mappings are missing after import.
 
 Race and Qualy use SimHub's nearest on-track opponents for **Ahead** and **Behind**. With **Race** active, find each channel below and open **ƒx / Compound value**. Enable **Use JavaScript**, paste its formula into the main field, and click **OK**. Repeat on **Qualy**.
 
@@ -58,7 +68,7 @@ The formulas send zero when the opponent or gap is unavailable. Valid values inc
 
 The library formula detects supported setting changes using a baseline sample, preserves valid zero values, and shows the changed setting with its configured accent for five seconds. A second change restarts the timer. It resets its baseline when the game, car, track, session, or restart state changes. The Settings page holds the page containing the changed control during the notice and its following page interval.
 
-To keep Race or Qualy's prior overlay, restore its `SessionTypeName` formula from the included `setting-change-notice.js`. AZOM 1.7.5 or newer is required for formula channel mappings. SimHub evaluates formulas as part of its normal telemetry flow; no console or additional process needs to stay open.
+To keep Race or Qualy's prior overlay, restore its `SessionTypeName` formula from the included `setting-change-notice.js`. AZOM 1.7.6 or newer is required for the included wheel profile; formula channel mappings require AZOM 1.7.5 or newer. SimHub evaluates formulas as part of its normal telemetry flow; no console or additional process needs to stay open.
 
 See AZOM's [wheel files guide](https://giant.orth.cc/guides/wheel-files/) for `.mzdash` upload and Dashboard Studio editing. Exact signal availability, units, sign, and conversion depend on installed versions and the active car. Confirm them against live telemetry before relying on a value.
 
