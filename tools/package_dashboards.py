@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import sys
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 
@@ -28,11 +29,16 @@ def check_archive() -> bool:
     """Check ZIP integrity, its exact member list, and every member's source bytes."""
     try:
         with zipfile.ZipFile(ARCHIVE) as archive:
+            names = archive.namelist()
+            duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
+            if duplicates:
+                print(f"ZIP contains duplicate member names: {duplicates}", file=sys.stderr)
+                return False
             bad_member = archive.testzip()
             if bad_member is not None:
                 print(f"Corrupt ZIP member: {bad_member}", file=sys.stderr)
                 return False
-            actual = set(archive.namelist())
+            actual = set(names)
             expected = set(MEMBERS)
             if actual != expected:
                 print(f"ZIP members differ; missing={sorted(expected - actual)}, extra={sorted(actual - expected)}",
@@ -58,6 +64,7 @@ def build_archive() -> None:
 
 
 def main() -> int:
+    """Run the package build or read-only archive check."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the existing archive without writing")
     args = parser.parse_args()
