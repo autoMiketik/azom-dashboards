@@ -146,7 +146,7 @@ test("keeps the Settings status header and decoded tile colors in the AZOM expor
         ["Position", "text.text", { CurrentPos: 4 }, "P4"],
         ["Gap ahead", "text.text", { TimeGapCarAhead: 2.25 }, "1.3 s"],
         ["Gap behind", "text.text", { TimeGapCarBehind: 1.75 }, "0.8 s"],
-        ["Session time", "text.text", { SessionTimeLeft: 125 }, "2:05.000"]
+        ["Session time", "text.text", { SessionTypeName: "2:05.000~" }, "2:05.000"]
     ];
     for (const [name, property, telemetry, value] of expected) {
         const widget = screen.children.find((item) => item.name === name);
@@ -308,14 +308,14 @@ test("uses the captured notice sample for Settings and the unchanged Race and Qu
     values.BrakeBias = 56.2;
     const notice = context.MozaDash.settingNotice(state, prop, 10);
     assert.equal(notice, "Brake Bias|56.2%|#12E7FF");
-    const captured = { ...values, SessionTypeName: notice };
+    const captured = { ...values, SessionTypeName: `Race~${notice}` };
     const settingsBackdrop = settingScreen.children.find((widget) => widget.name === "Setting change backdrop");
     const settingsHeading = settingScreen.children.find((widget) => widget.name === "Setting change heading");
     const settingsNotice = settingScreen.children.find((widget) => widget.name === "Setting change notice");
     assert.equal(evaluate(settingsBackdrop, "general.backgroundColor", captured), "#12E7FF");
     assert.equal(evaluate(settingsHeading, "text.text", captured), "Brake Bias");
     assert.equal(evaluate(settingsNotice, "text.text", captured), "56.2%");
-    const expired = { ...captured, SessionTypeName: "" };
+    const expired = { ...captured, SessionTypeName: "Race~" };
     assert.equal(evaluate(settingsBackdrop, "general.backgroundColor", expired), "#00000000");
     assert.equal(evaluate(settingsHeading, "text.text", expired), "");
     assert.equal(evaluate(settingsNotice, "text.text", expired), "");
@@ -354,4 +354,82 @@ test("preserves Settings identity, distinct widget IDs, overlay stacking, and ex
     assert.ok(settingScreen.children.indexOf(settingScreen.children.find((widget) => widget.name === "Setting change backdrop")) >
         settingScreen.children.indexOf(settingScreen.children.find((widget) => widget.name === "Settings unavailable")));
     assert.ok(settingScreen.children.indexOf(settingScreen.children.find((widget) => widget.name === "Setting change notice")) === ids.length - 1);
+});
+
+test("shares the session and lap header formatter across all dashboards", () => {
+    const names = ["01-race", "02-settings", "03-qualy"];
+    const bindings = names.map((name) => readJson(`dashboards/editable/${name}.mzdash`).children[0].children
+        .find((widget) => widget.name === "Session time").binding["text.text"].methods[0]);
+    assert.ok(bindings.every((binding) => binding === 'Telemetry.get("v1/gameData/SessionTypeName").value'));
+    const rawNames = JSON.stringify(names.map((name) => readJson(`dashboards/editable/${name}.mzdash`)))
+        .match(/Telemetry\.get\("([^"]+)"\)/g) || [];
+    assert.ok(rawNames.every((call) => call.startsWith('Telemetry.get("v1/gameData/')));
+});
+
+test("profile mapping reads raw SimHub inputs and formats overall P1 session laps", () => {
+    const profile = readJson("dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel");
+    const formula = profile.ChannelMappings["wheel:MOZA Race"]["v1/gameData/SessionTypeName"];
+    assert.match(formula, /^js:return /);
+    assert.match(formula, /CarIdxPosition/);
+    assert.match(formula, /settingNotice\(root, prop, now\)/);
+    for (const dashboard of ["wheel:MOZA Race", "wheel:MOZA Settings", "wheel:MOZA Qualy"]) {
+        assert.equal(profile.ChannelMappings[dashboard]["v1/gameData/SessionTypeName"], formula);
+    }
+    const state = {};
+    function render(extra, now = 5000, session = "Race", rootState = state) {
+        const data = { "DataCorePlugin.GameData.SessionTimeLeft": 60, "DataCorePlugin.GameData.CompletedLaps": 4,
+            "DataCorePlugin.GameData.TotalLaps": 0, "DataCorePlugin.GameData.SessionTypeName": session,
+            "DataCorePlugin.GameRunning": true, "DataCorePlugin.GameData.IsSessionRestart": false,
+            "DataCorePlugin.GameData.BrakeBias": 55, ...extra };
+        const context = vm.createContext({ root: rootState, $prop: (name) => data[name], Date: { now: () => now } });
+        return vm.runInContext(formula.slice("js:return ".length), context);
+    }
+    const raw = "DataCorePlugin.GameRawData.Telemetry.";
+    const leader = { [raw + "CarIdxPosition"]: [2, 1, 3], [raw + "CarIdxClassPosition"]: [1, 2, 1],
+        [raw + "CarIdxLapCompleted"]: [9, 10, 8],
+        [raw + "CarIdxLapDistPct"]: [50, 25, 70], [raw + "CarIdxLastLapTime"]: [90, 100, 80] };
+    assert.equal(render(leader), "4/10.9 laps~");
+    assert.equal(render({ ...leader, [raw + "CarIdxPosition"]: [1, 2, 3] }), "4/10.2 laps~");
+    assert.equal(render({ ...leader, [raw + "CarIdxPosition"]: [] }), "1:00.000~");
+    assert.equal(render({ ...leader, [raw + "CarIdxLastLapTime"]: [90, 0, 80] }), "4/10.9 laps~");
+    assert.equal(render({ ...leader, [raw + "CarIdxLastLapTime"]: [90, 0, 80] }, 5000, "Race", {}),
+        "1:00.000~");
+    assert.equal(render({ ...leader, [raw + "CarIdxLapDistPct"]: [50, 200, 70] }), "1:00.000~");
+    assert.equal(render({}, 0), "1:00.000~");
+    assert.equal(render(leader, 5000, "Practice"), "1:00.000~");
+    assert.equal(render(leader, 5001), "4/10.9 laps~");
+    const changed = { ...leader, "DataCorePlugin.GameData.BrakeBias": 56 };
+    assert.equal(render(changed, 5002), "4/10.9 laps~Brake Bias|56.0%|#E8B760");
+    assert.equal(render(changed, 10003), "1:00.000~");
+});
+
+test("tracks recent overall-leader laps by session and skips an observed pit lap", () => {
+    const profile = readJson("dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel");
+    const formula = profile.ChannelMappings["wheel:MOZA Race"]["v1/gameData/SessionTypeName"];
+    const root = {};
+    const raw = "DataCorePlugin.GameRawData.Telemetry.";
+    function render(extra, now = 5000) {
+        const data = { "DataCorePlugin.GameData.SessionTimeLeft": 300,
+            "DataCorePlugin.GameData.CompletedLaps": 4, "DataCorePlugin.GameData.TotalLaps": 0,
+            "DataCorePlugin.GameData.SessionTypeName": "Race", "DataCorePlugin.GameName": "iRacing",
+            "DataCorePlugin.GameData.CarId": "dallarap217", "DataCorePlugin.GameData.TrackId": "spa",
+            "DataCorePlugin.GameData.IsSessionRestart": false, "DataCorePlugin.GameRunning": true,
+            [raw + "CarIdxPosition"]: [1, 2], [raw + "CarIdxLapCompleted"]: [10, 8],
+            [raw + "CarIdxLapDistPct"]: [50, 30], [raw + "CarIdxLastLapTime"]: [100, 90],
+            [raw + "CarIdxOnPitRoad"]: [false, false], ...extra };
+        const context = vm.createContext({ root, $prop: (name) => data[name], Date: { now: () => now } });
+        return vm.runInContext(formula.slice("js:return ".length), context);
+    }
+
+    assert.equal(render({}), "4/13.5 laps~");
+    assert.equal(render({ [raw + "CarIdxLapCompleted"]: [11, 8], [raw + "CarIdxLastLapTime"]: [120, 90] }, 5001),
+        "4/14.2 laps~");
+    assert.equal(render({ [raw + "CarIdxLapCompleted"]: [11, 8], [raw + "CarIdxOnPitRoad"]: [true, false] }, 5002),
+        "5:00.000~");
+    assert.equal(render({ [raw + "CarIdxLapCompleted"]: [12, 8], [raw + "CarIdxLastLapTime"]: [50, 90],
+        [raw + "CarIdxOnPitRoad"]: [false, false] }, 5003), "4/15.2 laps~");
+    assert.equal(render({ [raw + "CarIdxLapCompleted"]: [13, 8], [raw + "CarIdxLastLapTime"]: [90, 90] }, 5004),
+        "4/16.4 laps~");
+    assert.equal(render({ "DataCorePlugin.GameData.IsSessionRestart": true,
+        [raw + "CarIdxLapCompleted"]: [13, 8], [raw + "CarIdxLastLapTime"]: [90, 90] }, 5005), "4/16.8 laps~");
 });

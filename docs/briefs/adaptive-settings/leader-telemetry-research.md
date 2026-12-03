@@ -5,6 +5,11 @@
 - `telemetry/iracing.csv` lists `CarIdxPosition`, `CarIdxLapCompleted`, `CarIdxLapDistPct`,
   `CarIdxLastLapTime`, `CarIdxOnPitRoad`, and `CarIdxTrackSurface`, but their SimHub property-path
   cells are blank. These are raw SDK candidates, not confirmed `$prop` names.
+- The iRacing [live telemetry appendix](https://us.v-cdn.net/6034148/uploads/8DD84H30FIC8/telemetry-11-23-15.pdf)
+  lists `CarIdxPosition` as cars' position in the race and separately lists
+  `CarIdxClassPosition` as class position. The implementation selects `CarIdxPosition == 1`, so
+  the candidate is overall P1 rather than the player's class leader. This SDK description does not
+  verify that SimHub exposes/indexes the arrays at the candidate paths used by the profile.
 - The iRacing catalog describes lap fraction as percent, last-lap time in seconds, and lap/position
   counts as unitless integers. It does not document invalid-value sentinels. Zero may be valid.
 - `telemetry/simhub.csv` documents `DataCorePlugin.GameData.Position` but does not establish whether

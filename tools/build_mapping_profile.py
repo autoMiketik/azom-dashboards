@@ -38,7 +38,7 @@ GAP_BEHIND_FORMULA = (
 
 def inline_moza_formula(function_name: str) -> str:
     """Return a self-contained AZOM JavaScript formula for one library call."""
-    if function_name not in {"settingNotice", "settingsFrame"}:
+    if function_name not in {"settingNotice", "settingsFrame", "sessionHeader"}:
         raise ValueError(f"Unsupported MOZA formula function: {function_name}")
     library = MOZA_DASH.read_text(encoding="utf-8").rstrip()
     config = MOZA_CONFIG.read_text(encoding="utf-8").rstrip()
@@ -75,7 +75,7 @@ def build_profile() -> dict[str, object]:
     ):
         profile[key] = None
 
-    notice = inline_moza_formula("settingNotice")
+    session_header = inline_moza_formula("sessionHeader")
     frame = inline_moza_formula("settingsFrame")
     profile["ChannelMappings"] = {
         "wheel:MOZA Race": {
@@ -84,13 +84,13 @@ def build_profile() -> dict[str, object]:
             "v1/gameData/CarSettings_RPMShiftLight2": SHIFT_LIGHT_FORMULA,
             "v1/gameData/TimeGapCarAhead": GAP_AHEAD_FORMULA,
             "v1/gameData/TimeGapCarBehind": GAP_BEHIND_FORMULA,
-            "v1/gameData/SessionTypeName": notice,
+            "v1/gameData/SessionTypeName": session_header,
         },
         "wheel:MOZA Settings": {
             "v1/gameData/CarModel": frame,
             "v1/gameData/TimeGapCarAhead": GAP_AHEAD_FORMULA,
             "v1/gameData/TimeGapCarBehind": GAP_BEHIND_FORMULA,
-            "v1/gameData/SessionTypeName": notice,
+            "v1/gameData/SessionTypeName": session_header,
         },
         "wheel:MOZA Qualy": {
             "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
@@ -100,7 +100,7 @@ def build_profile() -> dict[str, object]:
             "v1/gameData/CarSettings_RPMShiftLight2": SHIFT_LIGHT_FORMULA,
             "v1/gameData/TimeGapCarAhead": GAP_AHEAD_FORMULA,
             "v1/gameData/TimeGapCarBehind": GAP_BEHIND_FORMULA,
-            "v1/gameData/SessionTypeName": notice,
+            "v1/gameData/SessionTypeName": session_header,
         },
     }
     return profile

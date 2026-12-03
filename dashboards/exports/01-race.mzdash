@@ -138,8 +138,8 @@
           "binding": {
             "text.text": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/SessionTimeLeft\").value",
-                "((v)=>{const n=Number(v);if(!Number.isFinite(n)||n<0)return '--:--.---';const m=Math.floor(n/60),whole=Math.floor(n%60),ms=Math.floor((n%1)*1000);return String(m)+':'+String(whole).padStart(2,'0')+'.'+String(ms).padStart(3,'0');})(_result)"
+                "Telemetry.get(\"v1/gameData/SessionTypeName\").value",
+                "((v)=>v===undefined||v===null?\"--:--.---\":String(v).split(\"~\")[0])(_result)"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -2283,7 +2283,7 @@
             "general.backgroundColor": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/SessionTypeName\").value",
-                "((v)=>{if(v===undefined||v===null||String(v)==='')return '#00000000';const p=String(v).split('|');return p.length===3?p[2]:'#00000000';})(_result)"
+                "((v)=>{if(v===undefined||v===null)return '#00000000';const n=String(v).split('~')[1]||'';const p=n.split('|');return p.length===3?p[2]:'#00000000';})(_result)"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -2360,7 +2360,7 @@
             "text.text": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/SessionTypeName\").value",
-                "((v)=>{if(v===undefined||v===null)return '';const p=String(v).split('|');return p.length===3?p[0]:'';})(_result)"
+                "((v)=>{if(v===undefined||v===null)return '';const n=String(v).split('~')[1]||'';const p=n.split('|');return p.length===3?p[0]:'';})(_result)"
               ],
               "type": "METHOD_CHAINING"
             }
@@ -2455,7 +2455,7 @@
             "text.text": {
               "methods": [
                 "Telemetry.get(\"v1/gameData/SessionTypeName\").value",
-                "((v)=>{if(v===undefined||v===null)return '';const p=String(v).split('|');return p.length===3?p[1]:'';})(_result)"
+                "((v)=>{if(v===undefined||v===null)return '';const n=String(v).split('~')[1]||'';const p=n.split('|');return p.length===3?p[1]:'';})(_result)"
               ],
               "type": "METHOD_CHAINING"
             }
