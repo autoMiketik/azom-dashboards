@@ -1,6 +1,13 @@
 # MOZA dashboard improvements from wheel feedback
 
-Implement in this project with Codex GPT-6 Luna high. Use the current importable profile workflow and keep the editable and exported dashboards in sync. The user reported that profile import worked, then reported small Settings cards, no visible card accent, and intermittent loss of settings data and notices after switching dashboards while driving data continued to update.
+Implement in this project with Codex GPT-6 Luna medium. Use the current importable profile workflow and keep the editable and exported dashboards in sync. The user reported that profile import worked, then reported small Settings cards, no visible card accent, and intermittent loss of settings data and notices after switching dashboards while driving data continued to update.
+
+Keep the implementation to 400 changed source lines or fewer. If the full scope needs more, stop and report a proposed split without exceeding the limit. Run `node --test tests/moza-settings.test.cjs tests/moza-settings-layout.test.cjs`, `node tools/update_settings_bindings.cjs --check`, `python3 -B tests/test_package_dashboards.py`, `python3 -B tools/package_dashboards.py --check`, and `git diff --check`.
+
+## Route and review
+
+- Worker: `codex:gpt-6-luna@medium`, standard tier, pinned with no provider fallback because the user restricted this session to Codex models.
+- Review: one `codex:gpt-6.2-sol@medium` code review. Only Codex reviewers are allowed, so this is a same-family fallback. Address any real findings in one `codex:gpt-6-luna@xhigh` fix round, as previously requested.
 
 ## Settings layout and color
 
