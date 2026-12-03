@@ -24,8 +24,12 @@ valid.
 
 ## Data and safety
 
-Use the shared SimHub `CompletedLaps`, `TotalLaps`, and `SessionTimeLeft` where their session
-semantics support the view. The iRacing catalog lists `CarIdxPosition`, `CarIdxLapCompleted`,
+Use the shared SimHub `CompletedLaps` and `SessionTimeLeft` where their session semantics support
+the view. For iRacing, the profile treats a positive integer `SessionLapsTotal` as the candidate
+fixed-race total. It does not infer a lap-limited race from `GameData.TotalLaps`, which may also be
+populated in timed sessions. The raw path is unverified in SimHub; other simulators need a
+confirmed fixed-race signal before showing a scheduled total. The iRacing catalog lists
+`CarIdxPosition`, `CarIdxLapCompleted`,
 `CarIdxLapDistPct`, `CarIdxLastLapTime`, and `CarIdxOnPitRoad`, but it does not contain confirmed
 SimHub property paths for these per-car fields. Read
 `leader-telemetry-research.md`. Do not present guessed paths as verified: keep any candidate paths

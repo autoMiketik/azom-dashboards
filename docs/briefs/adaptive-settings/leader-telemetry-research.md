@@ -12,6 +12,9 @@
   verify that SimHub exposes/indexes the arrays at the candidate paths used by the profile.
 - The iRacing catalog describes lap fraction as percent, last-lap time in seconds, and lap/position
   counts as unitless integers. It does not document invalid-value sentinels. Zero may be valid.
+- The catalog also lists `SessionLapsTotal` as an integer field, suitable as a candidate scheduled
+  total for lap-limited sessions. The candidate path through `DataCorePlugin.GameRawData.Telemetry`
+  and its behavior in timed versus lap-limited sessions still need live SimHub verification.
 - `telemetry/simhub.csv` documents `DataCorePlugin.GameData.Position` but does not establish whether
   it is overall or class position. Player-only SDK fields cannot identify the global leader's pace.
 - SimHub's [JavaScript Formula Engine](https://github.com/SHWotever/SimHub/wiki/Javascript-Formula-Engine)

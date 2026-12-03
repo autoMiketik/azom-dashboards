@@ -358,12 +358,22 @@ test("preserves Settings identity, distinct widget IDs, overlay stacking, and ex
 
 test("shares the session and lap header formatter across all dashboards", () => {
     const names = ["01-race", "02-settings", "03-qualy"];
-    const bindings = names.map((name) => readJson(`dashboards/editable/${name}.mzdash`).children[0].children
+    const screens = names.map((name) => readJson(`dashboards/editable/${name}.mzdash`).children[0].children);
+    const bindings = screens.map((widgets) => widgets
         .find((widget) => widget.name === "Session time").binding["text.text"].methods[0]);
     assert.ok(bindings.every((binding) => binding === 'Telemetry.get("v1/gameData/SessionTypeName").value'));
     const rawNames = JSON.stringify(names.map((name) => readJson(`dashboards/editable/${name}.mzdash`)))
         .match(/Telemetry\.get\("([^"]+)"\)/g) || [];
     assert.ok(rawNames.every((call) => call.startsWith('Telemetry.get("v1/gameData/')));
+    const raceWidgets = screens[0];
+    assert.equal(evaluate(raceWidgets.find((widget) => widget.name === "Session time"), "text.text",
+        { SessionTypeName: "Brake Bias|56.0%|#E8B760", SessionTimeLeft: 125 }), "2:05.000");
+    assert.equal(evaluate(raceWidgets.find((widget) => widget.name === "Setting change heading"), "text.text",
+        { SessionTypeName: "Brake Bias|56.0%|#E8B760" }), "Brake Bias");
+    assert.equal(evaluate(raceWidgets.find((widget) => widget.name === "Setting change notice"), "text.text",
+        { SessionTypeName: "Brake Bias|56.0%|#E8B760" }), "56.0%");
+    assert.equal(evaluate(raceWidgets.find((widget) => widget.name === "Setting change backdrop"),
+        "general.backgroundColor", { SessionTypeName: "Brake Bias|56.0%|#E8B760" }), "#E8B760");
 });
 
 test("profile mapping reads raw SimHub inputs and formats overall P1 session laps", () => {
@@ -374,6 +384,10 @@ test("profile mapping reads raw SimHub inputs and formats overall P1 session lap
     assert.match(formula, /settingNotice\(root, prop, now\)/);
     for (const dashboard of ["wheel:MOZA Race", "wheel:MOZA Settings", "wheel:MOZA Qualy"]) {
         assert.equal(profile.ChannelMappings[dashboard]["v1/gameData/SessionTypeName"], formula);
+    }
+    const settingsFrame = profile.ChannelMappings["wheel:MOZA Settings"]["v1/gameData/CarModel"];
+    for (const dashboard of ["wheel:MOZA Race", "wheel:MOZA Settings", "wheel:MOZA Qualy"]) {
+        assert.equal(profile.ChannelMappings[dashboard]["v1/gameData/CarModel"], settingsFrame);
     }
     const state = {};
     function render(extra, now = 5000, session = "Race", rootState = state) {
@@ -389,6 +403,10 @@ test("profile mapping reads raw SimHub inputs and formats overall P1 session lap
         [raw + "CarIdxLapCompleted"]: [9, 10, 8],
         [raw + "CarIdxLapDistPct"]: [50, 25, 70], [raw + "CarIdxLastLapTime"]: [90, 100, 80] };
     assert.equal(render(leader), "4/10.9 laps~");
+    assert.equal(render({ ...leader, "DataCorePlugin.GameData.TotalLaps": 16 }), "4/10.9 laps~");
+    assert.equal(render({ ...leader, [raw + "SessionLapsTotal"]: 16 }), "4/16 laps~");
+    assert.equal(render({ ...leader, [raw + "SessionLapsTotal"]: 0,
+        "DataCorePlugin.GameData.TotalLaps": 16 }), "4/10.9 laps~");
     assert.equal(render({ ...leader, [raw + "CarIdxPosition"]: [1, 2, 3] }), "4/10.2 laps~");
     assert.equal(render({ ...leader, [raw + "CarIdxPosition"]: [] }), "1:00.000~");
     assert.equal(render({ ...leader, [raw + "CarIdxLastLapTime"]: [90, 0, 80] }), "4/10.9 laps~");
@@ -401,6 +419,10 @@ test("profile mapping reads raw SimHub inputs and formats overall P1 session lap
     const changed = { ...leader, "DataCorePlugin.GameData.BrakeBias": 56 };
     assert.equal(render(changed, 5002), "4/10.9 laps~Brake Bias|56.0%|#E8B760");
     assert.equal(render(changed, 10003), "1:00.000~");
+    assert.equal(render({ "DataCorePlugin.GameData.SessionTimeLeft": "00:05:00" }, 0, "Practice", {}),
+        "5:00.000~");
+    assert.equal(render({ "DataCorePlugin.GameData.SessionTimeLeft": { TotalSeconds: 300 } }, 0, "Practice", {}),
+        "5:00.000~");
 });
 
 test("tracks recent overall-leader laps by session and skips an observed pit lap", () => {
@@ -430,6 +452,11 @@ test("tracks recent overall-leader laps by session and skips an observed pit lap
         [raw + "CarIdxOnPitRoad"]: [false, false] }, 5003), "4/15.2 laps~");
     assert.equal(render({ [raw + "CarIdxLapCompleted"]: [13, 8], [raw + "CarIdxLastLapTime"]: [90, 90] }, 5004),
         "4/16.4 laps~");
+    assert.equal(render({ "DataCorePlugin.GameData.SessionTypeName": "Practice",
+        [raw + "CarIdxPosition"]: undefined, [raw + "CarIdxLapCompleted"]: undefined,
+        [raw + "CarIdxLapDistPct"]: undefined, [raw + "CarIdxLastLapTime"]: undefined }, 5005), "5:00.000~");
+    assert.equal(render({ [raw + "CarIdxLapCompleted"]: [13, 8], [raw + "CarIdxLastLapTime"]: [200, 90] }, 5006),
+        "4/15 laps~");
     assert.equal(render({ "DataCorePlugin.GameData.IsSessionRestart": true,
-        [raw + "CarIdxLapCompleted"]: [13, 8], [raw + "CarIdxLastLapTime"]: [90, 90] }, 5005), "4/16.8 laps~");
+        [raw + "CarIdxLapCompleted"]: [13, 8], [raw + "CarIdxLastLapTime"]: [90, 90] }, 5007), "4/16.8 laps~");
 });

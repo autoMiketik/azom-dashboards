@@ -221,13 +221,34 @@ var MozaDash = (function () {
         if (now === undefined) now = Date.now();
         function numeric(value) {
             if (value === null || value === undefined || value === "") return null;
+            if (typeof value === "object" && value.TotalSeconds !== undefined) {
+                value = value.TotalSeconds;
+            }
+            if (typeof value === "string" && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) {
+                var time = /^([+-])?(?:(\d+)\.)?(\d+):([0-5]?\d):([0-5]?\d)(?:\.(\d+))?$/.exec(value.trim());
+                if (!time) return null;
+                var fraction = time[6] ? Number("0." + time[6]) : 0;
+                value = Number(time[2] || 0) * 86400 + Number(time[3]) * 3600 +
+                    Number(time[4]) * 60 + Number(time[5]) + fraction;
+                if (time[1] === "-") value *= -1;
+            }
             var parsed = Number(value);
             return isFinite(parsed) ? parsed : null;
         }
         var remaining = numeric(prop("DataCorePlugin.GameData.SessionTimeLeft"));
         var completed = numeric(prop("DataCorePlugin.GameData.CompletedLaps"));
-        var total = numeric(prop("DataCorePlugin.GameData.TotalLaps"));
         var sessionName = prop("DataCorePlugin.GameData.SessionTypeName");
+        var game = normalizeId(prop("DataCorePlugin.GameName"));
+        var playerCar = normalizeId(prop("DataCorePlugin.GameData.CarId"));
+        var track = normalizeId(prop("DataCorePlugin.GameData.TrackId"));
+        var restarted = gameFlag(prop("DataCorePlugin.GameData.IsSessionRestart"));
+        var rawPrefix = "DataCorePlugin.GameRawData.Telemetry.";
+        var lapContext = JSON.stringify([game, playerCar, track, sessionName, restarted,
+            numeric(prop(rawPrefix + "SessionNum"))]);
+        if (root.mozaLapContext !== lapContext) {
+            root.mozaLapContext = lapContext;
+            root.mozaLapHistory = {};
+        }
         var raceSession = /race/i.test(String(sessionName || ""));
         var clock = "";
         var lap = "";
@@ -238,13 +259,16 @@ var MozaDash = (function () {
             clock = String(minutes) + ":" + (seconds < 10 ? "0" : "") + seconds + "." +
                 (millis < 100 ? (millis < 10 ? "00" : "0") : "") + millis;
         }
+        // GameData.TotalLaps can be populated during timed events, so it cannot identify race mode.
+        var scheduledLaps = numeric(prop(rawPrefix + "SessionLapsTotal"));
+        if (scheduledLaps === null || scheduledLaps <= 0 || scheduledLaps > 1000 ||
+                scheduledLaps !== Math.floor(scheduledLaps)) scheduledLaps = null;
         if (raceSession && completed !== null && completed >= 0 && completed <= 100000 &&
                 completed === Math.floor(completed)) {
-            if (total !== null && total > 0 && total <= 1000 && total === Math.floor(total)) {
-                lap = String(completed) + "/" + String(total) + " laps";
+            if (scheduledLaps !== null) {
+                lap = String(completed) + "/" + String(scheduledLaps) + " laps";
             } else if (remaining !== null && remaining >= 0) {
                 // These raw paths are unverified candidates listed in leader-telemetry-research.md.
-                var rawPrefix = "DataCorePlugin.GameRawData.Telemetry.";
                 var positions = prop(rawPrefix + "CarIdxPosition");
                 var cars = prop(rawPrefix + "CarIdxLapCompleted");
                 var fractions = prop(rawPrefix + "CarIdxLapDistPct");
@@ -264,13 +288,6 @@ var MozaDash = (function () {
                     if (fraction !== null && fraction >= 0 && fraction <= 100 && fraction > 1) fraction /= 100;
                     if (laps !== null && laps >= 0 && laps <= 100000 && fraction !== null && fraction >= 0 && fraction <= 1) {
                         var validPace = pace !== null && pace > 0 && pace < 3600;
-                        var historyContext = JSON.stringify([prop("DataCorePlugin.GameName"),
-                            prop("DataCorePlugin.GameData.CarId"), prop("DataCorePlugin.GameData.TrackId"),
-                            sessionName, gameFlag(prop("DataCorePlugin.GameData.IsSessionRestart"))]);
-                        if (root.mozaLapContext !== historyContext) {
-                            root.mozaLapContext = historyContext;
-                            root.mozaLapHistory = {};
-                        }
                         var historyKey = String(leader);
                         var histories = root.mozaLapHistory;
                         var history = histories[historyKey] ||
