@@ -6,16 +6,17 @@ The user confirmed the imported profile worked on the first try, then reported s
 cards, missing accents, and intermittent loss of Settings data and notices after switching screens.
 The [wheel feedback brief](docs/briefs/adaptive-settings/wheel-feedback.md) is split into bounded
 slices. First implement the Settings cards, accents and shared header in
-`/home/mike/.herdr/worktrees/moza/agent-settings-wheel-feedback`. Worker 923 and Sol review 924 are
-queued. Then implement the time/lap header and diagnose telemetry continuity in dependent slices.
-Windows reproduction details remain unrecorded.
+`/home/mike/.herdr/worktrees/moza/agent-settings-wheel-feedback`. Job 923 was stopped at 120 seconds
+with partial edits. Fresh worker 925 and Sol review 926 are queued to complete and check that slice.
+Then implement the time/lap header and diagnose telemetry continuity in dependent slices. Windows
+reproduction details remain unrecorded.
 
 ### 2026-12-03 — Wheel feedback implementation
 - Status: In progress
-- Implemented: Initial full-scope handoff exceeded the 400-line cap and returned no changes. First bounded slice dispatched.
+- Implemented: Initial full-scope handoff exceeded the cap and returned no changes. Worker 923 began the first slice but exceeded its original cap before verification. Its partial edits are preserved for fresh worker 925.
 - Files: `docs/briefs/adaptive-settings/wheel-feedback.md`, `docs/briefs/adaptive-settings/settings-cards-and-color.md`; reusable worktree `/home/mike/.herdr/worktrees/moza/agent-settings-wheel-feedback`
-- Verification: Job 921 returned no changes; its listed checks passed. Job 923 verification pending.
-- Review: Job 922 was cancelled because its worker dependency failed. Job 924 Sol medium review queued.
-- Commit/push: Brief/status at `ada2c0a`, status updates at `c5d7e7e` and `7685582`.
+- Verification: Job 921 returned no changes; its listed checks passed. Job 923 stopped before verification. Job 925 verification pending.
+- Review: Jobs 922 and 924 stopped because their worker dependencies failed. Job 926 Sol medium review queued.
+- Commit/push: Brief/status at `ada2c0a`, status updates at `c5d7e7e`, `7685582`, and `452bbfb`.
 - Blockers: Windows reproduction details are not recorded.
-- Exact next step: Wait for jobs 923 and 924, inspect the diff and evidence, fix reproduced findings with one Luna xhigh round, then integrate the slice before dispatching the dependent session field slice.
+- Exact next step: Wait for jobs 925 and 926, inspect the full diff and evidence, fix reproduced findings with one Luna xhigh round, then integrate the slice before dispatching the dependent session field slice.
