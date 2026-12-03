@@ -386,9 +386,9 @@ test("profile mapping reads raw SimHub inputs and formats overall P1 session lap
         assert.equal(profile.ChannelMappings[dashboard]["v1/gameData/SessionTypeName"], formula);
     }
     const settingsFrame = profile.ChannelMappings["wheel:MOZA Settings"]["v1/gameData/CarModel"];
-    for (const dashboard of ["wheel:MOZA Race", "wheel:MOZA Settings", "wheel:MOZA Qualy"]) {
-        assert.equal(profile.ChannelMappings[dashboard]["v1/gameData/CarModel"], settingsFrame);
-    }
+    assert.match(settingsFrame, /return MozaDash\.settingsFrame\(root, \$prop\);/);
+    assert.equal(profile.ChannelMappings["wheel:MOZA Race"]["v1/gameData/CarModel"], undefined);
+    assert.equal(profile.ChannelMappings["wheel:MOZA Qualy"]["v1/gameData/CarModel"], undefined);
     const state = {};
     function render(extra, now = 5000, session = "Race", rootState = state) {
         const data = { "DataCorePlugin.GameData.SessionTimeLeft": 60, "DataCorePlugin.GameData.CompletedLaps": 4,

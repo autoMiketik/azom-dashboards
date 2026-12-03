@@ -79,7 +79,6 @@ def build_profile() -> dict[str, object]:
     frame = inline_moza_formula("settingsFrame")
     profile["ChannelMappings"] = {
         "wheel:MOZA Race": {
-            "v1/gameData/CarModel": frame,
             "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
             "v1/gameData/FuelConsumeLap": "DataCorePlugin.Computed.Fuel_LitersPerLap",
             "v1/gameData/CarSettings_RPMShiftLight2": SHIFT_LIGHT_FORMULA,
@@ -94,7 +93,6 @@ def build_profile() -> dict[str, object]:
             "v1/gameData/SessionTypeName": session_header,
         },
         "wheel:MOZA Qualy": {
-            "v1/gameData/CarModel": frame,
             "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
             "v1/gameData/EstimatedLapTime": (
                 "PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub"
