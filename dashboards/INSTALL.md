@@ -45,9 +45,9 @@ AZOM 1.7.5 and 1.7.6 have a documented string-mapping behavior: live edits skip 
 
 ## Manual fallback for live relative gaps
 
-The imported profile preloads these Race and Qualy gap formulas. Use them manually only if those mappings are missing after import.
+The imported profile preloads these gap formulas on Race, Settings, and Qualy. Keep profile import as the normal setup path; use the manual steps only if a channel mapping is missing after import.
 
-Race and Qualy use SimHub's nearest on-track opponents for **Ahead** and **Behind**. With **Race** active, find each channel below and open **ƒx / Compound value**. Enable **Use JavaScript**, paste its formula into the main field, and click **OK**. Repeat on **Qualy**.
+Race, Settings, and Qualy use SimHub's nearest on-track opponents for **Ahead** and **Behind**. With each dashboard active, find each channel below and open **ƒx / Compound value**. Enable **Use JavaScript**, paste its formula into the main field, and click **OK**. Repeat for all three dashboards.
 
 **Time Gap to Car Ahead** (`v1/gameData/TimeGapCarAhead`)
 

@@ -88,6 +88,8 @@ def build_profile() -> dict[str, object]:
         },
         "wheel:MOZA Settings": {
             "v1/gameData/CarModel": frame,
+            "v1/gameData/TimeGapCarAhead": GAP_AHEAD_FORMULA,
+            "v1/gameData/TimeGapCarBehind": GAP_BEHIND_FORMULA,
             "v1/gameData/SessionTypeName": notice,
         },
         "wheel:MOZA Qualy": {

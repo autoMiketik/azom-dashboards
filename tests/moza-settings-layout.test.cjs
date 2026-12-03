@@ -10,7 +10,7 @@ const librarySource = fs.readFileSync(path.join(root, "dashboards/JavascriptExte
 const libraryConfig = fs.readFileSync(path.join(root, "dashboards/JavascriptExtensions/MozaDashConfig.js"), "utf8");
 const settings = readJson("dashboards/editable/02-settings.mzdash");
 const settingScreen = settings.children[0];
-const { expectedLayout } = require("../tools/update_settings_bindings.cjs");
+const { expectedLayout, tileWidgets } = require("../tools/update_settings_bindings.cjs");
 const labels = { B: "Brake Bias", A: "ABS", T: "Traction Control", M: "Engine Map", E: "Engine Braking", S: "TC 2" };
 const props = ["BrakeBias", "ABSLevel", "TCLevel", "ECUMap", "EngineBrake", "TC_B"];
 const valuesFor = (count = 6) => Object.fromEntries(props.slice(0, count).map((name, index) => [name, index === 0 ? 55 : index]));
@@ -38,15 +38,6 @@ function evaluate(widget, property, data) {
     return result;
 }
 
-function tileWidgets(index, screen = settingScreen) {
-    const number = index + 1;
-    return {
-        label: screen.children.find((widget) => widget.name === `Tile ${number} label`),
-        value: screen.children.find((widget) => widget.name === `Tile ${number} value`),
-        accent: screen.children.find((widget) => widget.name === `Tile ${number} accent`)
-    };
-}
-
 function dataWithFrame(frame, extras = {}) {
     return { CarModel: frame, SessionTypeName: "Race", ...extras };
 }
@@ -58,11 +49,12 @@ function assertTileGeometry(screen, packet, count) {
     assert.equal(canvasHeight, 248);
     const boxes = [];
     for (let slot = 0; slot < count; slot++) {
-        const widgets = tileWidgets(slot, screen);
+        const widgets = tileWidgets(screen, slot);
         const parts = [widgets.label, widgets.value, widgets.accent].map((widget) => {
             const x = evaluate(widget, "general.x", packet);
             const y = evaluate(widget, "general.y", packet);
-            const bounds = { left: x, top: y, right: x + widget.general.width, bottom: y + widget.general.height };
+            const width = evaluate(widget, "general.width", packet);
+            const bounds = { left: x, top: y, right: x + width, bottom: y + widget.general.height };
             assert.ok(bounds.left >= 0 && bounds.top >= 0 && bounds.right <= canvasWidth && bounds.bottom <= canvasHeight,
                 `${widget.name} exceeds the authored canvas: ${JSON.stringify(bounds)}`);
             return bounds;
@@ -108,16 +100,22 @@ function encodedFrame(records) {
 
 test("offline binding evaluation renders one to six controls in centered, non-overlapping rows", () => {
     const { MozaDash } = loadLibrary();
+    const cardWidths = [760, 370, 240, 210, 210, 210];
     for (let count = 1; count <= 6; count++) {
         const packet = dataWithFrame(frameFor(MozaDash, count));
         const boxes = assertTileGeometry(settingScreen, packet, count);
         for (let slot = 0; slot < 6; slot++) {
-            const widgets = tileWidgets(slot);
+            const widgets = tileWidgets(settingScreen, slot);
             const visible = slot < count;
             assert.equal(evaluate(widgets.label, "general.visible", packet), visible);
             assert.equal(evaluate(widgets.value, "general.visible", packet), visible);
             assert.equal(evaluate(widgets.accent, "general.visible", packet), visible);
             if (!visible) continue;
+            for (const widget of Object.values(widgets)) {
+                assert.equal(evaluate(widget, "general.width", packet), cardWidths[count - 1]);
+            }
+            assert.equal(evaluate(widgets.label, "text.fontSize", packet), count <= 3 ? 19 : 15);
+            assert.equal(evaluate(widgets.value, "text.fontSize", packet), count <= 3 ? 50 : 39);
             assert.equal(evaluate(widgets.label, "text.text", packet), Object.values(labels)[slot]);
         }
         if (count <= 3) {
@@ -127,6 +125,38 @@ test("offline binding evaluation renders one to six controls in centered, non-ov
         if (count >= 4) assert.ok(boxes[3].top > boxes[0].top);
         if (count === 5) assert.equal(boxes[3].left + boxes[4].right, settingScreen.general.width);
     }
+    assert.equal(tileWidgets(settingScreen, 0).label.general.width, 240);
+    assert.equal(tileWidgets(settingScreen, 0).label.text.fontSize, 19);
+    assert.equal(tileWidgets(settingScreen, 0).value.text.fontSize, 50);
+    assert.equal(tileWidgets(settingScreen, 0).accent.general.width, 240);
+    assert.equal(tileWidgets(settingScreen, 0).accent.general.height, 8);
+    const packet = dataWithFrame(frameFor(loadLibrary().MozaDash, 4));
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "general.width", packet), 210);
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.fontSize", packet), 39);
+    const smallPacket = dataWithFrame(frameFor(loadLibrary().MozaDash, 3));
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "general.width", smallPacket), 240);
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.fontSize", smallPacket), 50);
+});
+
+test("keeps the Settings status header and decoded tile colors in the AZOM export", () => {
+    const exported = readJson("dashboards/exports/02-settings.mzdash");
+    const screen = exported.children[0];
+    const packet = dataWithFrame(encodedFrame([encodedRecord("B", "55.0%", "#12E7FF")]));
+    const expected = [
+        ["Position", "text.text", { CurrentPos: 4 }, "P4"],
+        ["Gap ahead", "text.text", { TimeGapCarAhead: 2.25 }, "1.3 s"],
+        ["Gap behind", "text.text", { TimeGapCarBehind: 1.75 }, "0.8 s"],
+        ["Session time", "text.text", { SessionTimeLeft: 125 }, "2:05.000"]
+    ];
+    for (const [name, property, telemetry, value] of expected) {
+        const widget = screen.children.find((item) => item.name === name);
+        assert.ok(widget, `Settings includes ${name}`);
+        assert.equal(evaluate(widget, property, telemetry), value);
+    }
+    const accent = tileWidgets(screen, 0).accent;
+    assert.equal(accent.general.backgroundColor.color, "#E8B760");
+    assert.equal(evaluate(accent, "general.backgroundColor", packet), "#12E7FF");
+    assert.equal(screen.children.find((widget) => widget.name === "Settings page indicator").general.y, 48);
 });
 
 test("derives safe positions from altered authored tile dimensions", () => {
@@ -135,7 +165,10 @@ test("derives safe positions from altered authored tile dimensions", () => {
         if (/^Tile [1-6] label$/.test(widget.name) || /^Tile [1-6] value$/.test(widget.name)) {
             widget.general.width = 230;
         }
-        if (/^Tile [1-6] accent$/.test(widget.name)) widget.general.width = 50;
+        if (/^Tile [1-6] accent$/.test(widget.name)) {
+            widget.general.width = 50;
+            widget.general.x += 25;
+        }
     }
     const generated = expectedLayout(JSON.stringify(authored), labels);
     const screen = generated.children[0];
@@ -145,6 +178,24 @@ test("derives safe positions from altered authored tile dimensions", () => {
         const boxes = assertTileGeometry(screen, packet, count);
         if (count <= 3) assert.equal((boxes[0].left + boxes.at(-1).right) / 2, screen.general.width / 2);
         if (count === 5) assert.equal(boxes[3].left + boxes[4].right, screen.general.width);
+    }
+
+    const offsetAccent = readJson("dashboards/editable/02-settings.mzdash");
+    for (const widget of offsetAccent.children[0].children) {
+        if (/^Tile [1-6] accent$/.test(widget.name)) {
+            widget.general.width = 50;
+            widget.general.x += 25;
+        }
+    }
+    const offsetScreen = expectedLayout(JSON.stringify(offsetAccent), labels).children[0];
+    for (let count = 1; count <= 6; count++) {
+        const packet = dataWithFrame(frameFor(MozaDash, count));
+        const boxes = assertTileGeometry(offsetScreen, packet, count);
+        for (let slot = 0; slot < count; slot++) {
+            const accent = tileWidgets(offsetScreen, slot).accent;
+            assert.equal(evaluate(accent, "general.x", packet), boxes[slot].left);
+            assert.equal(evaluate(accent, "general.width", packet), boxes[slot].right - boxes[slot].left);
+        }
     }
 
     const tooWide = readJson("dashboards/editable/02-settings.mzdash");
@@ -188,9 +239,9 @@ test("decodes uppercase base-36 page headers through D and renders their tile da
     const packet = dataWithFrame(`MS1DD${frame.slice(5)}`);
     const pageWidget = settingScreen.children.find((widget) => widget.name === "Settings page indicator");
     assert.equal(evaluate(pageWidget, "text.text", packet), "14/14");
-    assert.equal(evaluate(tileWidgets(0).label, "general.visible", packet), true);
-    assert.equal(evaluate(tileWidgets(0).label, "text.text", packet), "Brake Bias");
-    assert.equal(evaluate(tileWidgets(0).value, "text.text", packet), "55.0%");
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "general.visible", packet), true);
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "text.text", packet), "Brake Bias");
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.text", packet), "55.0%");
 });
 
 test("clears empty and malformed frames, marks unavailable values, and decodes tile accents", () => {
@@ -199,19 +250,19 @@ test("clears empty and malformed frames, marks unavailable values, and decodes t
     for (const frame of ["MS1", "MS100B55.0%   A   0???"]) {
         const packet = dataWithFrame(frame);
         assert.equal(evaluate(status, "text.text", packet), "SETTINGS UNAVAILABLE");
-        for (let slot = 0; slot < 6; slot++) assert.equal(evaluate(tileWidgets(slot).label, "general.visible", packet), false);
+        for (let slot = 0; slot < 6; slot++) assert.equal(evaluate(tileWidgets(settingScreen, slot).label, "general.visible", packet), false);
     }
     const data = valuesFor();
     const prop = (name) => name === "DataCorePlugin.GameRunning" ? true : name === "DataCorePlugin.GameName" ?
         "Other Sim" : data[name.replace("DataCorePlugin.GameData.", "")];
     const state = {};
     let frame = MozaDash.settingsFrame(state, prop, 0);
-    assert.equal(evaluate(tileWidgets(0).accent, "general.backgroundColor", dataWithFrame(frame)), "#12E7FF");
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).accent, "general.backgroundColor", dataWithFrame(frame)), "#12E7FF");
     data.TC_B = null;
     frame = MozaDash.settingsFrame(state, prop, 1);
     const packet = dataWithFrame(frame);
-    assert.equal(evaluate(tileWidgets(5).label, "general.visible", packet), true);
-    assert.equal(evaluate(tileWidgets(5).value, "text.text", packet), "—");
+    assert.equal(evaluate(tileWidgets(settingScreen, 5).label, "general.visible", packet), true);
+    assert.equal(evaluate(tileWidgets(settingScreen, 5).value, "text.text", packet), "—");
     assert.equal(evaluate(status, "text.text", packet), "");
 });
 
@@ -223,13 +274,13 @@ test("rejects duplicate and impossible setting records while preserving valid bo
     ]);
     const validPacket = dataWithFrame(valid);
     assert.equal(evaluate(status, "text.text", validPacket), "");
-    assert.deepEqual(Array.from({ length: 6 }, (_, slot) => evaluate(tileWidgets(slot).value, "text.text", validPacket)),
+    assert.deepEqual(Array.from({ length: 6 }, (_, slot) => evaluate(tileWidgets(settingScreen, slot).value, "text.text", validPacket)),
         ["10.0%", "99", "OFF", "0", "99", "—"]);
 
     const upperBrakeBias = dataWithFrame(encodedFrame([
         encodedRecord("B", "90.0%")
     ]));
-    assert.equal(evaluate(tileWidgets(0).value, "text.text", upperBrakeBias), "90.0%");
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.text", upperBrakeBias), "90.0%");
 
     const brake = encodedRecord("B", "55.0%");
     const invalidFrames = [
@@ -242,7 +293,7 @@ test("rejects duplicate and impossible setting records while preserving valid bo
         const packet = dataWithFrame(frame);
         assert.equal(evaluate(status, "text.text", packet), "SETTINGS UNAVAILABLE");
         for (let slot = 0; slot < 6; slot++) {
-            assert.equal(evaluate(tileWidgets(slot).label, "general.visible", packet), false);
+            assert.equal(evaluate(tileWidgets(settingScreen, slot).label, "general.visible", packet), false);
         }
     }
 });
