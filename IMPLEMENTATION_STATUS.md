@@ -5,21 +5,19 @@
 The user confirmed the imported profile worked on the first try, then reported small Settings
 cards, missing accents, and intermittent loss of Settings data and notices after switching screens.
 The [wheel feedback brief](docs/briefs/adaptive-settings/wheel-feedback.md) is split into bounded
-slices. Worker 925 passed its named checks; Sol 6.2 medium review 926 found an overlap risk and
-documentation/test gaps. Luna xhigh job 927 is applying the targeted fix in
-`fix-settings-cards-color-1.md` in the existing Settings worktree. Read-only research job 928 found
-no evidenced SimHub paths for iRacing per-car fields; see
-`leader-telemetry-research.md`. Duplicate broad research job 929 was stopped after its context
-reached 183,859 input tokens. Inspect and integrate the visual slice, then continue with the
-time/lap header and a focused local dropout diagnosis. Windows reproduction details remain
-unrecorded.
+slices. Settings visual slice review-fix job 927 passed and is committed as `fd09931` on the
+existing task branch. Sol 6.2 medium review findings were addressed. Research job 928 found no
+evidenced SimHub paths for iRacing per-car fields; see `leader-telemetry-research.md`. Duplicate
+research job 929 was stopped. Job 927 accumulated 2.2M input tokens, so keep subsequent worker
+briefs focused and use Luna medium. Continue with the time/lap header and a focused local dropout
+diagnosis. Windows reproduction details remain unrecorded.
 
 ### 2026-12-03 — Wheel feedback implementation
-- Status: In progress (review-fix job 927 running; research job 928 complete; job 929 stopped)
-- Implemented: Worker 925 completed the visual slice and passed its checks. Sol review 926 found one overlap risk, missing Settings profile assertions and docs, and helper duplication.
+- Status: In progress (Settings visual slice complete; session field and dropout remain)
+- Implemented: Worker 925 completed the visual slice; Luna xhigh job 927 addressed Sol review 926's overlap risk, profile assertions, docs, and helper duplication.
 - Files: `docs/briefs/adaptive-settings/wheel-feedback.md`, `docs/briefs/adaptive-settings/settings-cards-and-color.md`, `docs/briefs/adaptive-settings/fix-settings-cards-color-1.md`, `docs/briefs/adaptive-settings/leader-telemetry-research.md`; reusable worktree `/home/mike/.herdr/worktrees/moza/agent-settings-wheel-feedback`
-- Verification: Job 921 returned no changes; its listed checks passed. Job 923 stopped before verification. Job 925 named checks passed; hardware rendering remains unverified.
+- Verification: Job 925 and 927 named Settings, profile, package, parity, and diff checks passed. Hardware rendering remains unverified. Job 928 research confirms no SimHub paths for the iRacing per-car fields in the catalogs; job 929 stopped.
 - Review: Jobs 922 and 924 stopped because their worker dependencies failed. Job 926 Sol medium review completed with one reproducible geometry issue and follow-up test/documentation findings.
-- Commit/push: Brief/status at `ada2c0a`, status updates at `c5d7e7e`, `7685582`, `452bbfb`, `ecacdd0`, and `936ac1e`.
+- Commit/push: Visual slice `fd09931` on `agent/settings-wheel-feedback`; main coordination commits `cbff989` and `8797cc0` pushed. Previous brief/status commits remain in the main history.
 - Blockers: Windows reproduction details are not recorded.
-- Exact next step: Collect job 927 and inspect its diff; then use the global-leader research caveat to scope the timed-race field and finish offline dropout diagnosis. Do not rely on a per-car SimHub path until verified live. Timed-race projection must use overall race leader, not class leader.
+- Exact next step: Write a focused session-field brief that uses overall race leader and safely falls back when raw fields are unavailable; dispatch Luna medium. Then inspect `MozaDash.js` dropout behavior and prepare a narrow diagnostic/fix only for an offline-reproducible defect. Live SimHub verification remains required for raw fields and wheel rendering.
