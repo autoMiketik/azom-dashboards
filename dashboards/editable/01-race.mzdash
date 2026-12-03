@@ -1539,8 +1539,8 @@
             },
             "text.fontColor": {
               "methods": [
-                "Telemetry.get(\"v1/gameData/CarSettings_RPMShiftLight2\").value",
-                "((v)=>v===true||Number(v)>0?'#FF5967':'#F4F7FB')(_result)"
+                "Telemetry.get(\"v1/gameData/CarSettings_CurrentDisplayedRPMPercent\").value",
+                "((v)=>Number(v)>=100?'#FF5967':'#F4F7FB')(_result)"
               ],
               "type": "METHOD_CHAINING"
             }

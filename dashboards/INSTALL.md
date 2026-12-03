@@ -1,19 +1,21 @@
 # Installation guide
 
-This package contains three MOZA Dash Studio `.mzdash` layouts, an importable iRacing wheel profile with dashboard mappings, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and a design preview. It uses SimHub with the AZOM plugin; no separate runtime is required.
+This package contains three MOZA Dash Studio `.mzdash` layouts, iRacing profiles for AZOM Master Defaults and the wheel, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and a design preview.
 
 ## Upload the dashboards
 
 1. Extract this ZIP.
 2. In SimHub, open AZOM, select the connected MOZA wheel under Devices, and open Files.
-3. Upload and enable `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Keep their titles as `MOZA Race`, `MOZA Settings`, and `MOZA Qualy`; the included mappings use those dashboard names.
-4. With AZOM 1.7.6 or newer, import `profiles/iRacing-MOZA-Dashboards.shmozawheel` through the CS Pro wheel profile controls. Repeat on the KS Pro page because each wheel has its own profile store. Select `iRacing - MOZA Dashboards` for iRacing. It preloads the custom mappings for Race, Settings, and Qualy, including their shared session header and notice formula. It keeps the reference's MOZA Qualy dashboard selection and leaves wheel LED, input, brightness, standby, and rotation settings unset.
-5. In AZOM's Dashboard & Channels view, check that mappings appear on all three dashboard names and that formulas are saved. The profile embeds the Settings, session header, and notice helpers, so these formulas do not require the **Include global JS extensions** option to remain selected. Copying the two `JavascriptExtensions` files into SimHub is only needed for the short helper-call formulas in the manual section. If you edit the library or palette and want the changes in the profile, rebuild the profile and package, then import the updated profile. This check does not verify live telemetry values or wheel output.
+3. Upload and enable the included `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Replace the earlier Race and Qualy layouts so the shift cue reads the new channel.
+4. In AZOM 1.7.6 or newer, open **Dashboard & Channels → Master Defaults → Manage** and import `profiles/iRacing-MOZA-Channels.shmozachannels`. Select **iRacing - MOZA Dashboard Channels**. The same master profile supplies both wheels. The Settings and session formulas embed their JavaScript and work with **Include global JS extensions** off.
+5. Select each uploaded dashboard from AZOM and check the mapped fields. If a field still uses an older custom formula, use **Reset field** on that row to let the master default take effect. Master Defaults apply across dashboards while selected. Other iRacing layouts that use the same channels will receive the MOZA dashboard values, including the Settings packet on `CarModel`. Select your usual master profile when using those layouts. See the [AZOM mapping priority](https://giant.orth.cc/guides/dashboard-and-channels/#master-channel-defaults).
 6. Open the layouts in MOZA Dashboard Studio to inspect or edit them. View `dashboard-preview.png` from the extracted package as a design reference; it is not a file to upload to AZOM or MOZA Dashboard Studio, and it does not test the saved AZOM mappings or live wheel output.
 
 ### Manual fallback for telemetry mappings
 
-Use these mappings only if the imported profile does not populate a channel. In AZOM's Dashboard & Channels view, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_RPMShiftLight2` on both using the formula in `bindings.csv`.
+For dashboard-specific mappings instead of Master Defaults, import the optional `profiles/iRacing-MOZA-Dashboards.shmozawheel` from the wheel profile controls and select **iRacing - MOZA Dashboards**. Import it separately for each wheel and keep the layout titles **MOZA Race**, **MOZA Settings**, and **MOZA Qualy**.
+
+For manual entry, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_CurrentDisplayedRPMPercent` on both using the NCalc formula in `bindings.csv`. It carries the shift cue as 0 or 100.
 
 On Race, map `v1/gameData/FuelConsumeLap` to `DataCorePlugin.Computed.Fuel_LitersPerLap`. On Qualy, map `v1/gameData/EstimatedLapTime` to `PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub`. AZOM converts a SimHub time span to seconds when reading a property mapping. The estimate displays a placeholder until SimHub has a positive estimate. [AZOM value conversion](https://github.com/giantorth/AZOM/blob/v1.7.6/Telemetry/Frames/PropertyCoercion.cs#L28-L50)
 

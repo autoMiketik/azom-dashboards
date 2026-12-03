@@ -13,7 +13,7 @@ TOOLS = Path(__file__).resolve().parent
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from build_mapping_profile import check_profile, write_profile
+from build_mapping_profile import MASTER_PROFILE, check_profile, write_profile
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +25,7 @@ MEMBERS = {
     "profiles/iRacing-MOZA-Dashboards.shmozawheel": (
         ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
     ),
+    f"profiles/{MASTER_PROFILE.name}": MASTER_PROFILE,
     "README.md": ROOT / "dashboards/INSTALL.md",
     "bindings.csv": ROOT / "dashboards/bindings.csv",
     "setting-change-notice.js": ROOT / "dashboards/setting-change-notice.js",

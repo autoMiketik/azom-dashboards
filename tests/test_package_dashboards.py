@@ -21,6 +21,27 @@ SPEC.loader.exec_module(package_dashboards)
 
 
 class PackageDashboardTests(unittest.TestCase):
+    def test_master_profile_covers_all_custom_dashboard_channels(self) -> None:
+        profile = json.loads(package_dashboards.MASTER_PROFILE.read_text(encoding="utf-8"))
+        wheel_path = ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
+        wheel = json.loads(wheel_path.read_text(encoding="utf-8"))
+        mappings = profile["Mappings"]
+        self.assertEqual(profile["GameCode"], wheel["GameCode"])
+        self.assertNotEqual(profile["ProfileId"], wheel["ProfileId"])
+        self.assertEqual(mappings, {
+            url: formula for dashboard in wheel["ChannelMappings"].values()
+            for url, formula in dashboard.items()
+        })
+        self.assertTrue(mappings["v1/gameData/SessionTypeName"].startswith("js:"))
+        self.assertTrue(mappings["v1/gameData/CarModel"].startswith("js:"))
+        shift_channel = "v1/gameData/CarSettings_CurrentDisplayedRPMPercent"
+        self.assertTrue(mappings[shift_channel].startswith("if("))
+        for name in ("01-race", "03-qualy"):
+            layout = json.loads((ROOT / "dashboards/exports" / f"{name}.mzdash").read_text())
+            gear = next(widget for widget in layout["children"][0]["children"] if widget["name"] == "Gear")
+            self.assertEqual(gear["binding"]["text.fontColor"]["methods"][0],
+                             f'Telemetry.get("{shift_channel}").value')
+
     def test_settings_profile_includes_race_and_qualy_gap_formulas(self) -> None:
         profile_path = ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
         profile = json.loads(profile_path.read_text(encoding="utf-8"))

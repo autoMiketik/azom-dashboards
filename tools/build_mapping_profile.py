@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the iRacing wheel profile with self-contained MOZA JavaScript formulas."""
+"""Build the AZOM wheel and master channel profiles."""
 
 from __future__ import annotations
 
@@ -12,15 +12,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = ROOT / "docs/IRacing - iRacing.shmozawheel"
 PROFILE = ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
+MASTER_REFERENCE = ROOT / "docs/Any Game - Default.shmozachannels"
+MASTER_PROFILE = ROOT / "dashboards/profiles/iRacing-MOZA-Channels.shmozachannels"
 MOZA_DASH = ROOT / "dashboards/JavascriptExtensions/MozaDash.js"
 MOZA_CONFIG = ROOT / "dashboards/JavascriptExtensions/MozaDashConfig.js"
 PROFILE_ID = "fd3972b6-c10d-48df-8f60-366be4f921e9"
+MASTER_PROFILE_ID = "9ff753c0-6022-444a-84c1-90d92970248d"
+SHIFT_LIGHT_CHANNEL = "v1/gameData/CarSettings_CurrentDisplayedRPMPercent"
 
 SHIFT_LIGHT_FORMULA = (
     "if([DataCorePlugin.GameData.CarSettings_RPMShiftLight2] > 0 and "
     "[DataCorePlugin.GameData.Gear] > 0 and "
     "[DataCorePlugin.GameData.Gear] < "
-    "[DataCorePlugin.GameData.CarSettings_MaxGears], 1, 0)"
+    "[DataCorePlugin.GameData.CarSettings_MaxGears], 100, 0)"
 )
 GAP_AHEAD_FORMULA = (
     'js:var gap = $prop("PersistantTrackerPlugin.DriverAhead_00_Gap"); '
@@ -81,7 +85,7 @@ def build_profile() -> dict[str, object]:
         "wheel:MOZA Race": {
             "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
             "v1/gameData/FuelConsumeLap": "DataCorePlugin.Computed.Fuel_LitersPerLap",
-            "v1/gameData/CarSettings_RPMShiftLight2": SHIFT_LIGHT_FORMULA,
+            SHIFT_LIGHT_CHANNEL: SHIFT_LIGHT_FORMULA,
             "v1/gameData/TimeGapCarAhead": GAP_AHEAD_FORMULA,
             "v1/gameData/TimeGapCarBehind": GAP_BEHIND_FORMULA,
             "v1/gameData/SessionTypeName": session_header,
@@ -97,7 +101,7 @@ def build_profile() -> dict[str, object]:
             "v1/gameData/EstimatedLapTime": (
                 "PersistantTrackerPlugin.EstimatedLapTime_SessionBestBasedSimhub"
             ),
-            "v1/gameData/CarSettings_RPMShiftLight2": SHIFT_LIGHT_FORMULA,
+            SHIFT_LIGHT_CHANNEL: SHIFT_LIGHT_FORMULA,
             "v1/gameData/TimeGapCarAhead": GAP_AHEAD_FORMULA,
             "v1/gameData/TimeGapCarBehind": GAP_BEHIND_FORMULA,
             "v1/gameData/SessionTypeName": session_header,
@@ -106,30 +110,46 @@ def build_profile() -> dict[str, object]:
     return profile
 
 
-def profile_bytes() -> bytes:
-    """Serialize the package profile with stable indentation and a final newline."""
-    return (json.dumps(build_profile(), indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+def profile_files() -> dict[Path, bytes]:
+    """Build both profiles from one set of dashboard formulas."""
+    wheel = build_profile()
+    master = json.loads(MASTER_REFERENCE.read_text(encoding="utf-8-sig"))
+    mappings = {}
+    for dashboard in wheel["ChannelMappings"].values():
+        for channel, formula in dashboard.items():
+            if mappings.setdefault(channel, formula) != formula:
+                raise ValueError(f"Conflicting master defaults for {channel}")
+    master.update(
+        Name="iRacing - MOZA Dashboard Channels",
+        ProfileId=MASTER_PROFILE_ID,
+        GameCode=wheel["GameCode"],
+        Mappings=mappings,
+    )
+    return {
+        path: (json.dumps(profile, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        for path, profile in ((PROFILE, wheel), (MASTER_PROFILE, master))
+    }
 
 
 def write_profile() -> None:
     """Write the generated profile used by the dashboard package."""
-    PROFILE.parent.mkdir(parents=True, exist_ok=True)
-    PROFILE.write_bytes(profile_bytes())
-    print(f"Built mapping profile: {PROFILE}")
+    for path, content in profile_files().items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        print(f"Built mapping profile: {path}")
 
 
 def check_profile() -> bool:
     """Check that the committed profile matches its reference and JS sources."""
     try:
-        actual = PROFILE.read_bytes()
-        expected = profile_bytes()
-    except (OSError, json.JSONDecodeError) as error:
+        for path, expected in profile_files().items():
+            if path.read_bytes() != expected:
+                print(f"Mapping profile is out of date: {path}", file=sys.stderr)
+                return False
+            print(f"Mapping profile is current: {path}")
+    except (OSError, ValueError) as error:
         print(f"Unable to validate mapping profile: {error}", file=sys.stderr)
         return False
-    if actual != expected:
-        print(f"Mapping profile is out of date: {PROFILE}", file=sys.stderr)
-        return False
-    print(f"Mapping profile is current: {PROFILE}")
     return True
 
 
