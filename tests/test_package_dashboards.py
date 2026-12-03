@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import json
 import tempfile
 import unittest
 import warnings
@@ -20,6 +21,32 @@ SPEC.loader.exec_module(package_dashboards)
 
 
 class PackageDashboardTests(unittest.TestCase):
+    def test_settings_profile_includes_race_and_qualy_gap_formulas(self) -> None:
+        profile_path = ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
+        profile = json.loads(profile_path.read_text(encoding="utf-8"))
+        mappings = profile["ChannelMappings"]
+        settings = mappings["wheel:MOZA Settings"]
+        race = mappings["wheel:MOZA Race"]
+        qualy = mappings["wheel:MOZA Qualy"]
+
+        for channel in ("v1/gameData/TimeGapCarAhead", "v1/gameData/TimeGapCarBehind"):
+            with self.subTest(channel=channel):
+                self.assertIn(channel, settings)
+                self.assertTrue(settings[channel].startswith("js:"))
+                self.assertEqual(settings[channel], race[channel])
+                self.assertEqual(settings[channel], qualy[channel])
+
+    def test_session_channel_mapping_transports_profile_header_and_notices(self) -> None:
+        profile_path = ROOT / "dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel"
+        mappings = json.loads(profile_path.read_text(encoding="utf-8"))["ChannelMappings"]
+        formulas = [mappings[f"wheel:MOZA {name}"]["v1/gameData/SessionTypeName"]
+                    for name in ("Race", "Settings", "Qualy")]
+        self.assertEqual(formulas[0], formulas[1])
+        self.assertEqual(formulas[0], formulas[2])
+        self.assertIn("sessionHeader(root, $prop)", formulas[0])
+        self.assertIn("settingNotice(root, prop, now)", formulas[0])
+        self.assertIn("CarIdxPosition", formulas[0])
+
     def test_rejects_duplicate_stale_member_even_when_latest_bytes_match(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             archive_path = Path(directory) / "duplicate.zip"

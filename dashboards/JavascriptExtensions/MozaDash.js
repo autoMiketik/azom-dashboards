@@ -216,6 +216,96 @@ var MozaDash = (function () {
         return [control.label, state.readings[state.active].value, accent(control, config().colors)].join("|");
     }
 
+    /** Return the session header and current setting notice in one SessionTypeName packet. */
+    function sessionHeader(root, prop, now) {
+        if (now === undefined) now = Date.now();
+        function numeric(value) {
+            if (value === null || value === undefined || value === "") return null;
+            var parsed = Number(value);
+            return isFinite(parsed) ? parsed : null;
+        }
+        var remaining = numeric(prop("DataCorePlugin.GameData.SessionTimeLeft"));
+        var completed = numeric(prop("DataCorePlugin.GameData.CompletedLaps"));
+        var total = numeric(prop("DataCorePlugin.GameData.TotalLaps"));
+        var sessionName = prop("DataCorePlugin.GameData.SessionTypeName");
+        var raceSession = /race/i.test(String(sessionName || ""));
+        var clock = "";
+        var lap = "";
+        if (remaining !== null && remaining >= 0) {
+            var minutes = Math.floor(remaining / 60);
+            var seconds = Math.floor(remaining % 60);
+            var millis = Math.floor((remaining % 1) * 1000);
+            clock = String(minutes) + ":" + (seconds < 10 ? "0" : "") + seconds + "." +
+                (millis < 100 ? (millis < 10 ? "00" : "0") : "") + millis;
+        }
+        if (raceSession && completed !== null && completed >= 0 && completed <= 100000 &&
+                completed === Math.floor(completed)) {
+            if (total !== null && total > 0 && total <= 1000 && total === Math.floor(total)) {
+                lap = String(completed) + "/" + String(total) + " laps";
+            } else if (remaining !== null && remaining >= 0) {
+                // These raw paths are unverified candidates listed in leader-telemetry-research.md.
+                var rawPrefix = "DataCorePlugin.GameRawData.Telemetry.";
+                var positions = prop(rawPrefix + "CarIdxPosition");
+                var cars = prop(rawPrefix + "CarIdxLapCompleted");
+                var fractions = prop(rawPrefix + "CarIdxLapDistPct");
+                var lastLaps = prop(rawPrefix + "CarIdxLastLapTime");
+                var onPitRoad = prop(rawPrefix + "CarIdxOnPitRoad");
+                var leader = -1;
+                if (positions && cars && fractions && lastLaps) {
+                    for (var i = 0; i < positions.length; i++) {
+                        if (numeric(positions[i]) === 1) { leader = i; break; }
+                    }
+                }
+                if (leader >= 0 && leader < cars.length && leader < fractions.length && leader < lastLaps.length) {
+                    var laps = numeric(cars[leader]);
+                    var fraction = numeric(fractions[leader]);
+                    var pace = numeric(lastLaps[leader]);
+                    var onPit = onPitRoad && gameFlag(onPitRoad[leader]);
+                    if (fraction !== null && fraction >= 0 && fraction <= 100 && fraction > 1) fraction /= 100;
+                    if (laps !== null && laps >= 0 && laps <= 100000 && fraction !== null && fraction >= 0 && fraction <= 1) {
+                        var validPace = pace !== null && pace > 0 && pace < 3600;
+                        var historyContext = JSON.stringify([prop("DataCorePlugin.GameName"),
+                            prop("DataCorePlugin.GameData.CarId"), prop("DataCorePlugin.GameData.TrackId"),
+                            sessionName, gameFlag(prop("DataCorePlugin.GameData.IsSessionRestart"))]);
+                        if (root.mozaLapContext !== historyContext) {
+                            root.mozaLapContext = historyContext;
+                            root.mozaLapHistory = {};
+                        }
+                        var historyKey = String(leader);
+                        var histories = root.mozaLapHistory;
+                        var history = histories[historyKey] ||
+                            (histories[historyKey] = { completed: null, pitLap: false, times: [] });
+                        if (history.completed === null) {
+                            history.completed = laps;
+                            history.pitLap = false;
+                            if (!onPit && validPace) history.times.push(pace);
+                        } else if (laps < history.completed) {
+                            history.completed = laps;
+                            history.pitLap = onPit;
+                            history.times = [];
+                        } else if (laps > history.completed) {
+                            if (!history.pitLap && !onPit && validPace) history.times.push(pace);
+                            history.completed = laps;
+                            history.pitLap = false;
+                        }
+                        if (onPit) history.pitLap = true;
+                        if (history.times.length > 3) history.times.shift();
+                        if (!onPit && history.times.length) {
+                            pace = history.times.reduce(function (sum, value) { return sum + value; }, 0) /
+                                history.times.length;
+                            var estimate = laps + fraction + remaining / pace;
+                            var rounded = String(Math.floor(estimate * 10 + 0.5) / 10).replace(/\.0$/, "");
+                            lap = String(completed) + "/" + rounded + " laps";
+                        }
+                    }
+                }
+            }
+        }
+        var session = !lap && !clock ? "--:--.---" : !lap ? clock : !clock ? lap :
+            (Math.floor(now / 5000) % 2 === 0 ? clock : lap);
+        return session + "~" + settingNotice(root, prop, now);
+    }
+
     /** Return the current Settings page packet for AZOM's CarModel mapping. */
     function settingsFrame(root, prop, now) {
         if (now === undefined) now = Date.now();
@@ -273,6 +363,7 @@ var MozaDash = (function () {
     return {
         version: version,
         settingNotice: settingNotice,
+        sessionHeader: sessionHeader,
         settingsFrame: settingsFrame,
         settingLabels: settingLabels
     };

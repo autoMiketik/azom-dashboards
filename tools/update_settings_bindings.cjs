@@ -36,8 +36,9 @@ function tileWidgets(screen, slot) {
 function geometryFor(screen) {
     const canvas = screen.general;
     const page = screen.children.find((widget) => widget.name === "Settings page indicator");
-    if (!canvas || !Number.isFinite(canvas.width) || !Number.isFinite(canvas.height) || !page) {
-        throw new Error("Missing authored Settings canvas or page indicator geometry");
+    const headerDivider = screen.children.find((widget) => widget.name === "Status bar divider");
+    if (!canvas || !Number.isFinite(canvas.width) || !Number.isFinite(canvas.height) || !page || !headerDivider) {
+        throw new Error("Missing authored Settings canvas, header, or page indicator geometry");
     }
     const first = tileWidgets(screen, 0);
     const second = tileWidgets(screen, 1);
@@ -68,15 +69,19 @@ function geometryFor(screen) {
     const height = bottom - top;
     const valueOffset = [valueOffsetX - left, valueOffsetY - top];
     const accentOffset = [accentOffsetX - left, accentOffsetY - top];
+    const gapX = Math.max(0, second.label.general.x - first.label.general.x - width);
     const geometry = {
         canvasWidth: canvas.width,
         canvasHeight: canvas.height,
+        headerBottom: headerDivider.general.y + headerDivider.general.height + 3,
         tileWidth: width,
+        compactWidth: Math.max(1, width - 30),
+        marginX: Math.max(0, Math.floor((canvas.width - (3 * width + 2 * gapX)) / 2)),
         tileHeight: height,
-        gapX: Math.max(0, second.label.general.x - first.label.general.x - width),
+        gapX,
         gapY: Math.max(0, fourth.label.general.y - first.label.general.y - height),
         pageTop: page.general.y + page.general.height,
-        xOffsets: [-left, valueOffset[0], accentOffset[0]],
+        xOffsets: [-left, valueOffset[0], 0],
         yOffsets: [-top, valueOffset[1], accentOffset[1]],
         maxColumns: 0
     };
@@ -115,7 +120,7 @@ function layoutForCount(geometry, count, multipage) {
     const preferredColumns = count <= 3 ? count : 3;
     const columns = Math.min(preferredColumns, geometry.maxColumns);
     const rows = Math.ceil(count / columns);
-    const top = multipage ? geometry.pageTop : 0;
+    const top = multipage ? geometry.pageTop : geometry.headerBottom;
     const availableHeight = geometry.canvasHeight - top;
     const spareHeight = availableHeight - rows * geometry.tileHeight;
     if (spareHeight < 0) return null;
@@ -143,7 +148,19 @@ function decoder(labels) {
 function positionExpression(slot, axis, role, labels, geometry) {
     const offsetIndex = { label: 0, value: 1, accent: 2 }[role];
     const layout = JSON.stringify(geometry);
-    return `(function(d){if(!d||!d.records[${slot}])return 0;var g=${layout},count=d.records.length,preferred=count<=3?count:3,columns=Math.min(preferred,g.maxColumns),rows=Math.ceil(count/columns),row=Math.floor(${slot}/columns),inRow=Math.min(columns,count-row*columns),column=${slot}%columns,top=d.lastPage>0?g.pageTop:0,available=g.canvasHeight-top,spare=available-rows*g.tileHeight,gapY=rows>1?Math.min(g.gapY,spare/(rows-1)):0,y=top+Math.round((available-rows*g.tileHeight-(rows-1)*gapY)/2)+row*(g.tileHeight+gapY),x=(g.canvasWidth-inRow*g.tileWidth-(inRow-1)*g.gapX)/2+column*(g.tileWidth+g.gapX);return Math.round(${axis === "x" ? `x+g.xOffsets[${offsetIndex}]` : `y+g.yOffsets[${offsetIndex}]`});})(${decoder(labels)})`;
+    return `(function(d){if(!d||!d.records[${slot}])return 0;var g=${layout},count=d.records.length,preferred=count<=3?Math.max(1,count):3,columns=Math.min(preferred,g.maxColumns),rows=Math.ceil(count/columns),row=Math.floor(${slot}/columns),inRow=Math.min(columns,count-row*columns),column=${slot}%columns,width=count<=3?Math.floor((g.canvasWidth-2*g.marginX-(columns-1)*g.gapX)/columns):g.compactWidth,top=d.lastPage>0?g.pageTop:g.headerBottom,available=g.canvasHeight-top,spare=available-rows*g.tileHeight,gapY=rows>1?Math.min(g.gapY,spare/(rows-1)):0,y=top+Math.round((available-rows*g.tileHeight-(rows-1)*gapY)/2)+row*(g.tileHeight+gapY),x=(g.canvasWidth-inRow*width-(inRow-1)*g.gapX)/2+column*(width+g.gapX);return Math.round(${axis === "x" ? `x+g.xOffsets[${offsetIndex}]` : `y+g.yOffsets[${offsetIndex}]`});})(${decoder(labels)})`;
+}
+
+function widthBinding(labels, role, geometry) {
+    const offsetIndex = { label: 0, value: 1, accent: 2 }[role];
+    const offset = role === "accent" ? 0 : geometry.xOffsets[offsetIndex];
+    const layout = JSON.stringify(geometry);
+    return methodChain(`(function(d){if(!d||!d.records)return 0;var g=${layout},count=d.records.length,preferred=count<=3?Math.max(1,count):3,columns=Math.min(preferred,g.maxColumns),width=count<=3?Math.floor((g.canvasWidth-2*g.marginX-(columns-1)*g.gapX)/columns):g.compactWidth;return Math.max(1,Math.floor(width-${offset}));})(${decoder(labels)})`);
+}
+
+function sizeBinding(labels, kind) {
+    const parsed = decoder(labels);
+    return methodChain(`(function(d){return d&&d.records.length<=3?${kind === "label" ? 19 : 50}:${kind === "label" ? 15 : 39};})(${parsed})`);
 }
 
 function dynamicBinding(labels, slot, kind, geometry) {
@@ -176,6 +193,11 @@ function expectedLayout(source, labels) {
         label.binding = { "text.text": dynamicBinding(labels, slot, "label", geometry), "general.visible": dynamicBinding(labels, slot, "visibility", geometry) };
         value.binding = { "text.text": dynamicBinding(labels, slot, "value", geometry), "general.visible": dynamicBinding(labels, slot, "visibility", geometry) };
         accent.binding = { "general.backgroundColor": dynamicBinding(labels, slot, "accent", geometry), "general.visible": dynamicBinding(labels, slot, "visibility", geometry) };
+        label.binding["general.width"] = widthBinding(labels, "label", geometry);
+        value.binding["general.width"] = widthBinding(labels, "value", geometry);
+        accent.binding["general.width"] = widthBinding(labels, "accent", geometry);
+        label.binding["text.fontSize"] = sizeBinding(labels, "label");
+        value.binding["text.fontSize"] = sizeBinding(labels, "value");
         [
             [label, "label"], [value, "value"], [accent, "accent"]
         ].forEach(([widget, role]) => {
@@ -212,4 +234,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { expectedLayout };
+module.exports = { expectedLayout, tileWidgets };

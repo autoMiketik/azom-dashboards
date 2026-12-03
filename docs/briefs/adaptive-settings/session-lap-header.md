@@ -30,6 +30,11 @@ semantics support the view. The iRacing catalog lists `CarIdxPosition`, `CarIdxL
 SimHub property paths for these per-car fields. Read
 `leader-telemetry-research.md`. Do not present guessed paths as verified: keep any candidate paths
 isolated and clearly marked unverified, guard invalid/missing values, and fall back to time-only.
+The profile reads those raw candidate paths through `$prop`; `.mzdash` layouts read only AZOM
+channels. The current profile retains up to three valid last-lap samples for the selected leader,
+keyed by game, player car, track, session, and car index. Since a representative-lap signal is not
+confirmed, this rolling last-lap history is a best-effort fallback. The raw pit-road candidate is
+used to skip samples only when available; no confirmed signal yet identifies an out lap separately.
 Record the exact live paths, values, units, invalid values, simulator/car/session, and software
 versions in `telemetry/iracing.csv` and `docs/verification.md` only after a Windows SimHub check.
 

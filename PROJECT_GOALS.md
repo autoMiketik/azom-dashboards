@@ -1,6 +1,6 @@
 # Project goals
 
-**Status:** Three dashboards and the adaptive Settings library are packaged. Offline simulation is covered; live wheel verification remains.
+**Status:** Three dashboards, the adaptive Settings library, and the shared session/lap header are packaged. Offline simulation is covered; live SimHub and wheel verification remain.
 
 ## Scope
 
@@ -10,6 +10,6 @@ The current package provides Race, Qualy, and adaptive Settings layouts, editabl
 
 ## Remaining verification
 
-On Windows, import the profile and confirm saved AZOM mappings after switching away from and back to each dashboard. Verify its Settings and notice formulas with **Include global JS extensions** off. Copy the extension files and run the `MozaDash 1` probe only when checking the optional manual helper-call path. On the target wheel, confirm live property paths, values, units, configured tile and overlay colors, valid zero, single and repeated changes, timeout on the same dashboard, overflow wrap, later-page pinning, and baseline reset after a car switch. Compare values with the cockpit and check readability at normal driving distance. Record simulator, car, session, wheel, firmware, software versions, paths, values, and units in [verification notes](docs/verification.md). Record Windows profile import, live SimHub readings, replay results, and physical wheel results separately.
+On Windows, import the profile and confirm saved AZOM mappings after switching away from and back to each dashboard. Verify its Settings frame and shared session/header formulas with **Include global JS extensions** off. Copy the extension files and run the `MozaDash 1` probe only when checking the optional manual helper-call path. On the target wheel, confirm live property paths, values, and units; verify configured tile and overlay colors; and test valid zero, single and repeated setting changes, timeout on the same dashboard, overflow wrap, later-page pinning, and baseline reset after a car switch. Confirm the top bar alternates time and lap progress on all three screens. In multiclass timed races, compare the estimate against overall P1 when that differs from the player's class leader; test lead changes and time-only fallback when leader telemetry is unavailable. Reproduce the reported Settings data dropout and follow the capture steps in [the diagnostic brief](docs/briefs/adaptive-settings/dropout-diagnostic.md). Compare values with the cockpit and check readability at normal driving distance. Record simulator, car, session, wheel, firmware, software versions, paths, values, and units in [verification notes](docs/verification.md). Record Windows profile import, live SimHub readings, replay results, and physical wheel results separately.
 
 See the [telemetry guide](telemetry/README.md) for property lookup and [reference index](docs/REFERENCES.md) for upstream documentation.
