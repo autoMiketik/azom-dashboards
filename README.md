@@ -21,6 +21,12 @@ Three MOZA Dash Studio layouts—Race, Settings, and Qualy—use SimHub telemetr
 
 The Master Defaults profile applies to other iRacing dashboards that use the same channels. Select your usual profile when you use those dashboards. For the complete instructions and manual fallbacks, see the [installation guide](dashboards/INSTALL.md).
 
+## Profiles and custom JavaScript
+
+The recommended setup above imports `profiles/iRacing-MOZA-Channels.shmozachannels` under **Master Defaults**. If you prefer a dashboard-specific wheel profile instead, import `profiles/iRacing-MOZA-Dashboards.shmozawheel` from the wheel's profile controls and select **iRacing - MOZA Dashboards** for each wheel.
+
+You do **not** need to copy JavaScript files for the recommended profile: its Settings and session formulas are embedded, so leave **Include global JS extensions** off. Only for the optional manual helper-call formulas, copy `JavascriptExtensions/MozaDash.js` and `JavascriptExtensions/MozaDashConfig.js` from the extracted ZIP into SimHub's global `JavascriptExtensions` folder inside the SimHub installation, then restart SimHub. Enable **Include global JS extensions** when evaluating those helper-call formulas in AZOM. `MozaDashConfig.js` contains the editable palette and page settings; the imported profile embeds a snapshot, so rebuild and re-import the profile after changing those settings.
+
 ## More information
 
 - [Troubleshooting](dashboards/INSTALL.md#troubleshooting)
