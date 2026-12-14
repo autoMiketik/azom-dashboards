@@ -115,7 +115,7 @@ test("offline binding evaluation renders one to six controls in centered, non-ov
                 assert.equal(evaluate(widget, "general.width", packet), cardWidths[count - 1]);
             }
             assert.equal(evaluate(widgets.label, "text.fontSize", packet), count <= 3 ? 19 : 15);
-            assert.equal(evaluate(widgets.value, "text.fontSize", packet), count <= 3 ? 50 : 39);
+            assert.equal(evaluate(widgets.value, "text.fontSize", packet), count <= 3 ? 46 : 42);
             assert.equal(evaluate(widgets.label, "text.text", packet), Object.values(labels)[slot]);
         }
         if (count <= 3) {
@@ -127,15 +127,38 @@ test("offline binding evaluation renders one to six controls in centered, non-ov
     }
     assert.equal(tileWidgets(settingScreen, 0).label.general.width, 240);
     assert.equal(tileWidgets(settingScreen, 0).label.text.fontSize, 19);
-    assert.equal(tileWidgets(settingScreen, 0).value.text.fontSize, 50);
+    assert.equal(tileWidgets(settingScreen, 0).value.text.fontSize, 46);
     assert.equal(tileWidgets(settingScreen, 0).accent.general.width, 240);
-    assert.equal(tileWidgets(settingScreen, 0).accent.general.height, 8);
+    assert.equal(tileWidgets(settingScreen, 0).accent.general.height, 82);
     const packet = dataWithFrame(frameFor(loadLibrary().MozaDash, 4));
     assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "general.width", packet), 210);
-    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.fontSize", packet), 39);
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.fontSize", packet), 42);
     const smallPacket = dataWithFrame(frameFor(loadLibrary().MozaDash, 3));
     assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "general.width", smallPacket), 240);
-    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.fontSize", smallPacket), 50);
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.fontSize", smallPacket), 46);
+});
+
+test("renders the setting palette as a full-card background beneath its text", () => {
+    const packet = dataWithFrame(encodedFrame([encodedRecord("B", "55.0%", "#12E7FF")]));
+    const { label, value, accent } = tileWidgets(settingScreen, 0);
+    assert.equal(evaluate(accent, "general.backgroundColor", packet), "#12E7FF");
+    assert.equal(evaluate(accent, "general.x", packet), evaluate(label, "general.x", packet));
+    assert.equal(evaluate(accent, "general.y", packet), evaluate(label, "general.y", packet));
+    assert.ok(accent.general.height >= value.general.y - label.general.y + value.general.height);
+    const order = settingScreen.children.map((widget) => widget.name);
+    assert.ok(order.indexOf(accent.name) < order.indexOf(label.name));
+    assert.ok(order.indexOf(accent.name) < order.indexOf(value.name));
+});
+
+test("uses dark text and readable sizes for the two-decimal Brake Bias value", () => {
+    const { MozaDash } = loadLibrary();
+    const widgets = tileWidgets(settingScreen, 0);
+    const normal = dataWithFrame(encodedFrame([encodedRecord("B", "55.24%", "#E8B760")]));
+    const compact = dataWithFrame(frameFor(MozaDash, 6));
+    assert.equal(widgets.label.text.fontColor.color, "#0D1117");
+    assert.equal(widgets.value.text.fontColor.color, "#0D1117");
+    assert.equal(evaluate(widgets.value, "text.fontSize", normal), 46);
+    assert.equal(evaluate(widgets.value, "text.fontSize", compact), 42);
 });
 
 test("keeps the Settings status header and decoded tile colors in the AZOM export", () => {
@@ -242,6 +265,13 @@ test("decodes uppercase base-36 page headers through D and renders their tile da
     assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "general.visible", packet), true);
     assert.equal(evaluate(tileWidgets(settingScreen, 0).label, "text.text", packet), "Brake Bias");
     assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.text", packet), "55.0%");
+});
+
+test("renders a two-decimal Brake Bias packet as valid Settings data", () => {
+    const packet = dataWithFrame(encodedFrame([encodedRecord("B", "55.24%")]));
+    const status = settingScreen.children.find((widget) => widget.name === "Settings unavailable");
+    assert.equal(evaluate(status, "text.text", packet), "");
+    assert.equal(evaluate(tileWidgets(settingScreen, 0).value, "text.text", packet), "55.24%");
 });
 
 test("clears empty and malformed frames, marks unavailable values, and decodes tile accents", () => {
@@ -416,13 +446,38 @@ test("profile mapping reads raw SimHub inputs and formats overall P1 session lap
     assert.equal(render({}, 0), "1:00.000~");
     assert.equal(render(leader, 5000, "Practice"), "1:00.000~");
     assert.equal(render(leader, 5001), "4/10.9 laps~");
-    const changed = { ...leader, "DataCorePlugin.GameData.BrakeBias": 56 };
-    assert.equal(render(changed, 5002), "4/10.9 laps~Brake Bias|56.0%|#E8B760");
+    const changed = { ...leader, "DataCorePlugin.GameData.BrakeBias": 56.24 };
+    assert.equal(render(changed, 5002), "4/10.9 laps~Brake Bias|56.24%|#E8B760");
     assert.equal(render(changed, 10003), "1:00.000~");
     assert.equal(render({ "DataCorePlugin.GameData.SessionTimeLeft": "00:05:00" }, 0, "Practice", {}),
         "5:00.000~");
     assert.equal(render({ "DataCorePlugin.GameData.SessionTimeLeft": { TotalSeconds: 300 } }, 0, "Practice", {}),
         "5:00.000~");
+});
+
+test("generated wheel profile resolves a reviewed archive alias through CarModel", () => {
+    const profile = readJson("dashboards/profiles/iRacing-MOZA-Dashboards.shmozawheel");
+    const formula = profile.ChannelMappings["wheel:MOZA Settings"]["v1/gameData/CarModel"];
+    const values = {
+        "DataCorePlugin.GameRunning": true,
+        "DataCorePlugin.GameName": "iRacing",
+        "DataCorePlugin.GameData.CarId": "",
+        "DataCorePlugin.GameData.CarModel": "BMW M Hybrid V8 Evo",
+        "DataCorePlugin.GameData.TrackId": "spa",
+        "DataCorePlugin.GameData.SessionTypeName": "Race",
+        "DataCorePlugin.GameData.IsSessionRestart": false,
+        "DataCorePlugin.GameData.BrakeBias": 55,
+        "DataCorePlugin.GameData.ABSLevel": 2,
+        "DataCorePlugin.GameData.TCLevel": 3,
+        "DataCorePlugin.GameData.ECUMap": 4,
+        "DataCorePlugin.GameData.EngineBrake": 5,
+        "DataCorePlugin.GameData.TC_B": 6
+    };
+    const context = vm.createContext({ root: {}, $prop: (name) => values[name] });
+    const frame = vm.runInContext(formula.slice("js:return ".length), context);
+    const codes = [];
+    for (let offset = 5; offset < frame.length; offset += 13) codes.push(frame[offset]);
+    assert.equal(codes.join(""), "BT");
 });
 
 test("tracks recent overall-leader laps by session and skips an observed pit lap", () => {

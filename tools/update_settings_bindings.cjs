@@ -142,7 +142,7 @@ function validateFit(geometry, count, multipage) {
 
 function decoder(labels) {
     const codes = Object.keys(labels).join("");
-    return `(function(f){if(typeof f!=="string"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f==="MS1")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),lastPage=parseInt(f[4],36),records=[],seen={},a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",hex=function(n){return (n<16?"0":"")+n.toString(16).toUpperCase();};if(page>lastPage)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,""),rgb=0;if(${JSON.stringify(codes)}.indexOf(code)<0||seen[code]||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;seen[code]=true;if(value!==""){if(code==="B"){var bias=Number(value.slice(0,-1));if(!/^\\d{2}\\.\\d%$/.test(value)||bias<10||bias>90)return null;}else if(!(code==="T"&&value==="OFF")&&!/^(?:[0-9]|[1-9][0-9])$/.test(value))return null;}for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:"#"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:lastPage,records:records};})(_result)`;
+    return `(function(f){if(typeof f!=="string"||!/^MS1(?:[0-9A-Z][0-9A-Z](?:[A-Z0-9][\\x20-\\x7E]{8}[A-Za-z0-9_-]{4}){1,6})?$/.test(f))return null;if(f==="MS1")return {page:0,lastPage:0,records:[]};var page=parseInt(f[3],36),lastPage=parseInt(f[4],36),records=[],seen={},a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",hex=function(n){return (n<16?"0":"")+n.toString(16).toUpperCase();};if(page>lastPage)return null;for(var i=5;i<f.length;i+=13){var code=f[i],value=f.slice(i+1,i+9).replace(/ +$/,""),rgb=0;if(${JSON.stringify(codes)}.indexOf(code)<0||seen[code]||!/^(?:[-+]?\\d+(?:\\.\\d+)?%?|OFF)?$/.test(value))return null;seen[code]=true;if(value!==""){if(code==="B"){var bias=Number(value.slice(0,-1));if(!/^\\d{2}\\.\\d{1,2}%$/.test(value)||bias<10||bias>90)return null;}else if(!(code==="T"&&value==="OFF")&&!/^(?:[0-9]|[1-9][0-9])$/.test(value))return null;}for(var j=0;j<4;j++){var digit=a.indexOf(f[i+9+j]);if(digit<0)return null;rgb=(rgb<<6)|digit;}records.push({code:code,value:value,color:"#"+hex((rgb>>>16)&255)+hex((rgb>>>8)&255)+hex(rgb&255)});}return {page:page,lastPage:lastPage,records:records};})(_result)`;
 }
 
 function positionExpression(slot, axis, role, labels, geometry) {
@@ -160,7 +160,7 @@ function widthBinding(labels, role, geometry) {
 
 function sizeBinding(labels, kind) {
     const parsed = decoder(labels);
-    return methodChain(`(function(d){return d&&d.records.length<=3?${kind === "label" ? 19 : 50}:${kind === "label" ? 15 : 39};})(${parsed})`);
+    return methodChain(`(function(d){return d&&d.records.length<=3?${kind === "label" ? 19 : 46}:${kind === "label" ? 15 : 42};})(${parsed})`);
 }
 
 function dynamicBinding(labels, slot, kind, geometry) {
@@ -187,9 +187,20 @@ function dynamicBinding(labels, slot, kind, geometry) {
 function expectedLayout(source, labels) {
     const layout = JSON.parse(source);
     const screen = layout.children[0];
+    for (let slot = 0; slot < 6; slot++) {
+        const { label, value, accent } = tileWidgets(screen, slot);
+        accent.general.x = label.general.x;
+        accent.general.y = label.general.y;
+        accent.general.width = label.general.width;
+        accent.general.height = Math.max(label.general.height,
+            value.general.y - label.general.y + value.general.height) + 4;
+    }
     const geometry = geometryFor(screen);
     for (let slot = 0; slot < 6; slot++) {
         const { label, value, accent } = tileWidgets(screen, slot);
+        label.text.fontColor.color = "#0D1117";
+        value.text.fontColor.color = "#0D1117";
+        value.text.fontSize = 46;
         label.binding = { "text.text": dynamicBinding(labels, slot, "label", geometry), "general.visible": dynamicBinding(labels, slot, "visibility", geometry) };
         value.binding = { "text.text": dynamicBinding(labels, slot, "value", geometry), "general.visible": dynamicBinding(labels, slot, "visibility", geometry) };
         accent.binding = { "general.backgroundColor": dynamicBinding(labels, slot, "accent", geometry), "general.visible": dynamicBinding(labels, slot, "visibility", geometry) };
@@ -213,6 +224,10 @@ function expectedLayout(source, labels) {
         "text.text": dynamicBinding(labels, 0, "page", geometry),
         "general.visible": methodChain(`(function(d){return !!(d&&d.lastPage>0);})(${decoder(labels)})`)
     };
+    screen.children = [
+        ...screen.children.filter((widget) => /^Tile [1-6] accent$/.test(widget.name)),
+        ...screen.children.filter((widget) => !/^Tile [1-6] accent$/.test(widget.name))
+    ];
     return layout;
 }
 

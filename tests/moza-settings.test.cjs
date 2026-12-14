@@ -123,6 +123,116 @@ test("uses exact iRacing IDs or documented aliases and keeps other cars on share
     }
 });
 
+test("keeps all 37 reviewed Phase 1 identities on their approved Settings order and six sources", () => {
+    const { MozaDash } = load();
+    const cases = [
+        ["Acura ARX-06 GTP", "acuraarx06gtp", "BT"],
+        ["Audi R18", "audir18", "B"],
+        ["BMW M Hybrid V8", "bmwlmdh", "BT"],
+        ["Cadillac V-Series.R GTP", "cadillacvseriesgtp", "BT"],
+        ["Dallara P217", "dallarap217", "BT"],
+        ["Ferrari 499P", "ferrari499p", "BT"],
+        ["HPD ARX-01c", "hpdarx01c", "BT"],
+        ["Ligier JS P320", "ligierjsp320", "BT"],
+        ["Porsche 919", "porsche919", "B"],
+        ["Porsche 963 GTP", "porsche963gtp", "BT"],
+        ["Aston Martin Valkyrie AMR-LMH", "", "B"],
+        ["Formula Vee - Conqueror", "formulavee", codes],
+        ["Formula Vee - Sabre", "formulavee", codes],
+        ["Formula Vee - Classic", "formulavee", codes],
+        ["Dallara IL-15", "dallarail15", codes],
+        ["Super Formula Lights", "superformulalights324", codes],
+        ["Super Formula SF23 - Honda", "superformulasf23/honda", codes],
+        ["Super Formula SF23 - Toyota", "superformulasf23/toyota", codes],
+        ["Ray FF1600", "raygr22", codes],
+        ["Mercedes-AMG W13 E Performance", "mercedesw13", codes],
+        ["Mercedes-AMG W12 E Performance", "mercedesw12", codes],
+        ["Indy Pro 2000 PM-18", "indypropm18", codes],
+        ["FIA F4", "formulair04", codes],
+        ["Dallara iR-01", "dallarair01", codes],
+        ["USF 2000", "usf2000usf17", codes],
+        ["McLaren MP4-30", "mclarenmp430", codes],
+        ["Williams FW31", "williamsfw31", codes],
+        ["Dallara IR18", "dallarair18", codes],
+        ["Formula Renault 3.5", "formularenault35", codes],
+        ["Dallara F3", "dallaraf3", codes],
+        ["Formula Renault 2.0", "formularenault20", codes],
+        ["Pro Mazda", "formulamazda", codes],
+        ["Skip Barber Formula 2000", "rt2000", codes],
+        ["Lotus 49", "lotus49", codes],
+        ["Lotus 79", "lotus79", codes],
+        ["Dallara DW12", "dallaradw12", codes],
+        ["Dallara IR-05", "dallara", codes]
+    ];
+    assert.equal(cases.length, 37);
+    const settingNames = new Set([
+        "BrakeBias", "ABSLevel", "TCLevel", "ECUMap", "EngineBrake", "TC_B"
+    ]);
+    const contextNames = new Set(["CarId", "CarModel", "TrackId", "SessionTypeName", "IsSessionRestart"]);
+    for (const [name, token, expected] of cases) {
+        const car = token ? { CarId: token } : { CarId: "", CarModel: name };
+        const { prop } = telemetry({ ...sharedValues, ...car });
+        const reads = [];
+        const frame = MozaDash.settingsFrame({}, (property) => {
+            if (property.startsWith("DataCorePlugin.GameData.")) {
+                const field = property.slice("DataCorePlugin.GameData.".length);
+                if (!contextNames.has(field)) reads.push(field);
+            }
+            return prop(property);
+        }, 0);
+        assert.equal(recordCodes(frame), expected, name);
+        assert.deepEqual(reads, expected.split("").map((code) => ({
+            B: "BrakeBias", A: "ABSLevel", T: "TCLevel", M: "ECUMap", E: "EngineBrake", S: "TC_B"
+        })[code]), name);
+        assert.ok(reads.every((field) => settingNames.has(field)), name);
+    }
+});
+
+test("resolves reviewed archive aliases to stable CarId identities when CarId is absent", () => {
+    const { MozaDash } = load();
+    const cases = [
+        ["BMW M Hybrid V8 Evo", "bmwlmdh", "BT"],
+        ["Audi R18 LMP1", "audir18", "B"],
+        ["Porsche 919 LMP1", "porsche919", "B"],
+        ["HPD ARX 01c", "hpdarx01c", "BT"],
+        ["Dallara P217 LMP2", "dallarap217", "BT"],
+        ["Dallara IR18 INDYCAR", "dallarair18", codes],
+        ["McLaren Honda MP4-30", "mclarenmp430", codes],
+        ["Williams-Toyota FW31", "williamsfw31", codes],
+        ["Mercedes-AMG F1 W12 E Performance", "mercedesw12", codes],
+        ["Mercedes-AMG F1 W13 E Performance", "mercedesw13", codes],
+        ["USF2000", "usf2000usf17", codes],
+        ["Indy Pro 2000", "indypropm18", codes],
+        ["Dallara IR05- Circa 2009", "dallara", codes]
+    ];
+    for (const [CarModel, CarId, expected] of cases) {
+        const { values, prop } = telemetry({ ...sharedValues, CarId: "", CarModel, BrakeBias: 55 });
+        const root = {};
+        assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 0)), expected, CarModel);
+        assert.equal(MozaDash.settingNotice(root, prop, 0), "", CarModel);
+        values.CarId = CarId;
+        values.BrakeBias = 56;
+        assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 1)), expected, CarModel);
+        assert.equal(MozaDash.settingNotice(root, prop, 1), "Brake Bias|56.0%|#E8B760", CarModel);
+    }
+    const { prop } = telemetry({ ...sharedValues, CarId: "", CarModel: " bMw   M hYbRiD v8 EvO " });
+    assert.equal(recordCodes(MozaDash.settingsFrame({}, prop, 0)), "BT");
+});
+
+test("keeps SF23 identities distinct while sharing fallback and rebaselining on a car switch", () => {
+    const { MozaDash } = load();
+    const { values, prop } = telemetry({ ...sharedValues, CarId: "superformulasf23/honda", BrakeBias: 55 });
+    const root = {};
+    assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 0)), codes);
+    assert.equal(MozaDash.settingNotice(root, prop, 0), "");
+    values.CarId = "superformulasf23/toyota";
+    values.BrakeBias = 56;
+    assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 1)), codes);
+    assert.equal(MozaDash.settingNotice(root, prop, 1), "");
+    values.TCLevel = 4;
+    assert.equal(MozaDash.settingNotice(root, prop, 2), "Traction Control|4|#B5A1EC");
+});
+
 test("validates numeric sources and preserves zero and the Ligier OFF mode", () => {
     const { MozaDash } = load();
     const { values, prop } = telemetry({ CarId: "ligierjsp320", BrakeBias: " 0.551 ", TCLevel: "0" });
@@ -142,6 +252,50 @@ test("validates numeric sources and preserves zero and the Ligier OFF mode", () 
     }
 });
 
+test("preserves Brake Bias hundredths in the Settings packet", () => {
+    const { MozaDash } = load();
+    const { prop } = telemetry({ BrakeBias: 55.24 });
+    assert.equal(decode(MozaDash.settingsFrame({}, prop, 0)).records[0].value, "55.24%");
+});
+
+test("legacy notice formula preserves Brake Bias hundredths", () => {
+    const source = fs.readFileSync(path.join(extensions, "../setting-change-notice.js"), "utf8")
+        .split("\n").find((line) => line.startsWith("js:")).replace(/^js:\s*return\s*/, "");
+    const values = {
+        "DataCorePlugin.GameRunning": true,
+        "DataCorePlugin.GameName": "iRacing",
+        "DataCorePlugin.GameData.CarId": "unknown",
+        "DataCorePlugin.GameData.TrackId": "spa",
+        "DataCorePlugin.GameData.SessionTypeName": "Race",
+        "DataCorePlugin.GameData.IsSessionRestart": false,
+        "DataCorePlugin.GameData.BrakeBias": 55
+    };
+    const context = vm.createContext({ root: {}, $prop: (name) => values[name] });
+    const evaluate = () => vm.runInContext(source, context);
+    assert.equal(evaluate(), "");
+    values["DataCorePlugin.GameData.BrakeBias"] = 55.24;
+    assert.equal(evaluate(), "Brake Bias|55.24%|#E8B760");
+});
+
+test("legacy notice formula rejects implausible Brake Bias values", () => {
+    const source = fs.readFileSync(path.join(extensions, "../setting-change-notice.js"), "utf8")
+        .split("\n").find((line) => line.startsWith("js:")).replace(/^js:\s*return\s*/, "");
+    const values = {
+        "DataCorePlugin.GameRunning": true,
+        "DataCorePlugin.GameName": "iRacing",
+        "DataCorePlugin.GameData.CarId": "unknown",
+        "DataCorePlugin.GameData.TrackId": "spa",
+        "DataCorePlugin.GameData.SessionTypeName": "Race",
+        "DataCorePlugin.GameData.IsSessionRestart": false,
+        "DataCorePlugin.GameData.BrakeBias": 55
+    };
+    const context = vm.createContext({ root: {}, $prop: (name) => values[name] });
+    const evaluate = () => vm.runInContext(source, context);
+    assert.equal(evaluate(), "");
+    values["DataCorePlugin.GameData.BrakeBias"] = 5;
+    assert.equal(evaluate(), "");
+});
+
 test("compares displayed precision, prioritizes brake bias, and clears exactly 5000 ms after a repeat", () => {
     const { MozaDash } = load();
     const { values, prop } = telemetry(sharedValues);
@@ -149,7 +303,7 @@ test("compares displayed precision, prioritizes brake bias, and clears exactly 5
     assert.equal(MozaDash.settingNotice(root, prop, 0), "");
     values.BrakeBias = "55.04";
     values.TCLevel = "3";
-    assert.equal(MozaDash.settingNotice(root, prop, 30), "");
+    assert.equal(MozaDash.settingNotice(root, prop, 30), "Brake Bias|55.04%|#E8B760");
     values.BrakeBias = 55.2;
     values.ABSLevel = 3;
     assert.equal(MozaDash.settingNotice(root, prop, 50), "Brake Bias|55.2%|#E8B760");
@@ -217,6 +371,10 @@ test("a nonempty unknown car ID ignores a conflicting recognized model", () => {
     values.BrakeBias = 56;
     assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 1)), codes);
     assert.equal(MozaDash.settingNotice(root, prop, 1), "Brake Bias|56.0%|#E8B760");
+    values.CarModel = "BMW M Hybrid V8 Evo";
+    values.BrakeBias = 56.2;
+    assert.equal(recordCodes(MozaDash.settingsFrame(root, prop, 2)), codes);
+    assert.equal(MozaDash.settingNotice(root, prop, 2), "Brake Bias|56.2%|#E8B760");
 });
 
 test("resets for car, game, track, session, restart, and newly eligible settings", () => {

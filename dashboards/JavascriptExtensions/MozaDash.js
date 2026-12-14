@@ -23,18 +23,23 @@ var MozaDash = (function () {
             sources: [gameData + "TC_B"], display: discreteMode }
     };
 
-    // Candidate sources and profile order are based on telemetry/prototype-adjustments.csv
-    // and telemetry/simhub.csv. The shared TC level does not identify the Gain/Slip field.
-    // Pending live validation: prototype TC field order, throttle shape, deployment mode
-    // and signed offset, brake migration and target, and the Valkyrie's filepath and F8 controls.
+    // Reviewed Phase 1 identity aliases affect car selection only; they do not add sources.
     var iracingProfiles = [
-        { cars: [["audir18", "audi r18"], ["porsche919", "porsche 919"]], order: "B" },
-        { cars: [["dallarap217", "dallara p217"], ["hpdarx01c", "hpd arx-01c"],
-            ["acuraarx06gtp", "acura arx-06"], ["bmwlmdh", "bmw m hybrid v8"],
+        { cars: [["audir18", "audi r18", "audi r18 lmp1"],
+            ["porsche919", "porsche 919", "porsche 919 lmp1"]], order: "B" },
+        { cars: [["dallarap217", "dallara p217", "dallara p217 lmp2"],
+            ["hpdarx01c", "hpd arx-01c", "hpd arx 01c"],
+            ["acuraarx06gtp", "acura arx-06"], ["bmwlmdh", "bmw m hybrid v8", "bmw m hybrid v8 evo"],
             ["cadillacvseriesgtp", "cadillac v-series.r"], ["porsche963gtp", "porsche 963"],
             ["ferrari499p", "ferrari 499p"]], order: "BT" },
         { cars: [["ligierjsp320", "ligier js p320"]], order: "BT", zeroTcIsOff: true },
-        { cars: [["aston martin valkyrie amr-lmh"]], order: "B" }
+        { cars: [["aston martin valkyrie amr-lmh"]], order: "B" },
+        { cars: [["dallarair18", "dallara ir18 indycar"],
+            ["mclarenmp430", "mclaren honda mp4-30"], ["williamsfw31", "williams-toyota fw31"],
+            ["mercedesw12", "mercedes-amg f1 w12 e performance"],
+            ["mercedesw13", "mercedes-amg f1 w13 e performance"],
+            ["usf2000usf17", "usf2000"], ["indypropm18", "indy pro 2000"],
+            ["dallara", "dallara ir05- circa 2009"]], order: "BATMES" }
     ];
     var sharedProfile = { order: "BATMES" };
 
@@ -74,7 +79,7 @@ var MozaDash = (function () {
         // SimHub sources can report a fraction or a front-axle percentage.
         if (value > 0 && value <= 1) value *= 100;
         // Reject implausible front-bias readings, including fraction/percent sentinels.
-        return value >= 10 && value <= 90 ? value.toFixed(1) + "%" : null;
+        return value >= 10 && value <= 90 ? value.toFixed(2).replace(/0$/, "") + "%" : null;
     }
 
     function discreteMode(value) {
