@@ -1,15 +1,26 @@
 # Installation guide
 
-This package contains three MOZA Dash Studio `.mzdash` layouts, iRacing profiles for AZOM Master Defaults and the wheel, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and a design preview.
+This ZIP contains three MOZA Dash Studio `.mzdash` layouts, iRacing profiles for AZOM Master Defaults and the wheel, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and an offline design preview.
 
-## Upload the dashboards
+## Requirements
+
+The supported setup in this guide is a Windows PC running SimHub 9.12.0 or newer and AZOM 1.7.6 or newer, with iRacing and a MOZA CS Pro or KS Pro wheel connected in AZOM. AZOM's [v1.7.6 README](https://github.com/giantorth/AZOM/blob/v1.7.6/README.md#install) lists SimHub 9.12.0 as its minimum; see [AZOM stable releases](https://github.com/giantorth/AZOM/releases/latest). The included iRacing Master Defaults profile requires AZOM 1.7.6 or newer; formula channel mappings alone require 1.7.5 or newer. Fully close MOZA Pit House before AZOM connects: they share the wheel's serial port, and minimizing Pit House is not enough ([AZOM README](https://github.com/giantorth/AZOM/blob/v1.7.7/README.md)).
+
+## Quick install
 
 1. Extract this ZIP.
 2. In SimHub, open AZOM, select the connected MOZA wheel under Devices, and open Files.
 3. Upload and enable the included `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Replace the earlier Race and Qualy layouts so the shift cue reads the new channel.
 4. In AZOM 1.7.6 or newer, open **Dashboard & Channels → Master Defaults → Manage** and import `profiles/iRacing-MOZA-Channels.shmozachannels`. Select **iRacing - MOZA Dashboard Channels**. The same master profile supplies both wheels. The Settings and session formulas embed their JavaScript and work with **Include global JS extensions** off.
-5. Select each uploaded dashboard from AZOM and check the mapped fields. If a field still uses an older custom formula, use **Reset field** on that row to let the master default take effect. Master Defaults apply across dashboards while selected. Other iRacing layouts that use the same channels will receive the MOZA dashboard values, including the Settings packet on `CarModel`. Select your usual master profile when using those layouts. See the [AZOM mapping priority](https://giant.orth.cc/guides/dashboard-and-channels/#master-channel-defaults).
-6. Open the layouts in MOZA Dashboard Studio to inspect or edit them. View `dashboard-preview.png` from the extracted package as a design reference; it is not a file to upload to AZOM or MOZA Dashboard Studio, and it does not test the saved AZOM mappings or live wheel output.
+5. Select each uploaded dashboard from AZOM, start iRacing, and check the mapped fields. If a field still uses an older custom formula, use **Reset field** on that row to let the master default take effect. Master Defaults apply across dashboards while selected. Other iRacing layouts that use the same channels will receive the MOZA dashboard values, including the Settings packet on `CarModel`. Select your usual master profile when using those layouts. See the [AZOM mapping priority](https://giant.orth.cc/guides/dashboard-and-channels/#master-channel-defaults).
+6. Open the layouts in MOZA Dashboard Studio to inspect or edit them. `dashboard-preview.png` is an offline design reference, not a file to upload or a screenshot from a wheel; it does not test saved AZOM mappings or live wheel output.
+
+## Troubleshooting
+
+- **A channel still shows an older custom formula:** select that dashboard in AZOM and use **Reset field** on the affected row so the selected Master Defaults profile can apply.
+- **A saved text mapping appears to revert or is not visible after editing:** AZOM 1.7.5 and 1.7.6 do not apply live edits to text channels. Select another dashboard, return to the target dashboard, and reopen the channel to check the saved mapping. The formula editor preview alone does not confirm it was saved.
+- **A telemetry value is blank or unexpected:** availability and units depend on the car, session, and installed versions. Check the exact property in SimHub's **Available Properties** and use the [binding map](bindings.csv); follow the [telemetry guide](../telemetry/README.md) to verify a live binding. A zero can be a valid value.
+- **Settings formulas are missing:** re-import the included Master Defaults profile. The imported formulas are self-contained and do not need global JavaScript extensions; the optional helper-call fallback below does.
 
 ### Manual fallback for telemetry mappings
 
@@ -73,7 +84,7 @@ To keep Race or Qualy's prior overlay, restore its `SessionTypeName` formula fro
 
 See AZOM's [wheel files guide](https://giant.orth.cc/guides/wheel-files/) for `.mzdash` upload and Dashboard Studio editing. Exact signal availability, units, sign, and conversion depend on installed versions and the active car. Confirm them against live telemetry before relying on a value.
 
-The prototype settings profiles are evidence-led candidates, not live-verified mappings. Prototype control types that remain unverified include TC Gain/Slip source ordering, throttle shape, hybrid deployment mode and signed offset, brake migration and target, and the Valkyrie's exact filepath and F8 controls. See the [prototype adjustment evidence](https://github.com/autoMiketik/azom-dashboards/blob/main/telemetry/prototype-adjustments.csv).
+The prototype settings profiles are evidence-led candidates, not live-verified mappings. Prototype control types that remain unverified include TC Gain/Slip source ordering, throttle shape, hybrid deployment mode and signed offset, brake migration and target, and the Valkyrie's exact filepath and F8 controls. See the [prototype adjustment evidence](../telemetry/prototype-adjustments.csv).
 
 ### Post-delivery wheel checklist
 
