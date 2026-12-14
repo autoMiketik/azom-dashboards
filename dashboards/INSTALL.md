@@ -1,6 +1,6 @@
 # Installation guide
 
-This ZIP contains three MOZA Dash Studio `.mzdash` layouts, iRacing profiles for AZOM Master Defaults and the wheel, the adaptive Settings library and palette, a telemetry binding map, a legacy notice formula, and an offline design preview.
+**For a normal install, upload the three dashboards and import one AZOM Master Defaults profile.** You do not need the separate wheel profile, any manual formulas, or any files copied into SimHub's `JavascriptExtensions` folder.
 
 ## Requirements
 
@@ -9,11 +9,15 @@ The supported setup in this guide is a Windows PC running SimHub 9.12.0 or newer
 ## Quick install
 
 1. Extract this ZIP.
-2. In SimHub, open AZOM, select the connected MOZA wheel under Devices, and open Files.
-3. Upload and enable the included `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Replace the earlier Race and Qualy layouts so the shift cue reads the new channel.
-4. In AZOM 1.7.6 or newer, open **Dashboard & Channels → Master Defaults → Manage** and import `profiles/iRacing-MOZA-Channels.shmozachannels`. Select **iRacing - MOZA Dashboard Channels**. The same master profile supplies both wheels. The Settings and session formulas embed their JavaScript and work with **Include global JS extensions** off.
-5. Select each uploaded dashboard from AZOM, start iRacing, and check the mapped fields. If a field still uses an older custom formula, use **Reset field** on that row to let the master default take effect. Master Defaults apply across dashboards while selected. Other iRacing layouts that use the same channels will receive the MOZA dashboard values, including the Settings packet on `CarModel`. Select your usual master profile when using those layouts. See the [AZOM mapping priority](https://giant.orth.cc/guides/dashboard-and-channels/#master-channel-defaults).
-6. Open the layouts in MOZA Dashboard Studio to inspect or edit them. `dashboard-preview.png` is an offline design reference, not a file to upload or a screenshot from a wheel; it does not test saved AZOM mappings or live wheel output.
+2. **Upload the dashboards.** In SimHub, open AZOM, select your wheel under **Devices**, and open its **Files** tab. Use **Pick .mzdash…** and **Upload Now** for each file from the extracted ZIP: `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Enable any of the three that show as disabled. If upgrading, replace older Race and Qualy layouts so the shift cue uses the updated channel.
+3. **Import and select one profile.** Go to **Dashboard & Channels → Master Defaults → Manage**, import `profiles/iRacing-MOZA-Channels.shmozachannels`, then choose **iRacing - MOZA Dashboard Channels** in the Master Defaults dropdown. The same profile is used for the CS Pro and KS Pro.
+4. **Check it in iRacing.** On the wheel's **Dashboard** tab in AZOM, turn on **Enable dashboard telemetry**, select an uploaded dashboard, and start an iRacing session. Check that the Settings page shows live values. Change a supported in-car setting: the notice should show the new value for five seconds, then clear to reveal the same dashboard.
+
+**Leave Include global JS extensions off.** Settings and the change notice use JavaScript that is already embedded in the imported profile. You don't need to paste it or install the separate `.js` files. The `.shmozawheel` profile below is an alternative, not a second import.
+
+Master Defaults also affect other iRacing dashboards that use the same channels, including `CarModel`. Select your usual master profile when using those dashboards. See the [AZOM mapping priority](https://giant.orth.cc/guides/dashboard-and-channels/#master-channel-defaults).
+
+`dashboard-preview.png` is an offline design preview, not a file to upload or a photo of the wheel. Use MOZA Dashboard Studio only if you want to inspect or edit the layouts.
 
 ## Troubleshooting
 
@@ -22,9 +26,11 @@ The supported setup in this guide is a Windows PC running SimHub 9.12.0 or newer
 - **A telemetry value is blank or unexpected:** availability and units depend on the car, session, and installed versions. Check the exact property in SimHub's **Available Properties** and use the [binding map](bindings.csv); follow the [telemetry guide](../telemetry/README.md) to verify a live binding. A zero can be a valid value.
 - **Settings formulas are missing:** re-import the included Master Defaults profile. The imported formulas are self-contained and do not need global JavaScript extensions; the optional helper-call fallback below does.
 
-### Manual fallback for telemetry mappings
+## Optional: per-wheel profile instead of Master Defaults
 
 For dashboard-specific mappings instead of Master Defaults, import the optional `profiles/iRacing-MOZA-Dashboards.shmozawheel` from the wheel profile controls and select **iRacing - MOZA Dashboards**. Import it separately for each wheel and keep the layout titles **MOZA Race**, **MOZA Settings**, and **MOZA Qualy**.
+
+## Manual fallback for telemetry mappings
 
 For manual entry, map `v1/gameData/FuelLaps` to `DataCorePlugin.Computed.Fuel_RemainingLaps` on Race and Qualy. Set `v1/gameData/CarSettings_CurrentDisplayedRPMPercent` on both using the NCalc formula in `bindings.csv`. It carries the shift cue as 0 or 100.
 

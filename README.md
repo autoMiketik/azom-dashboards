@@ -16,16 +16,17 @@ Three MOZA Dash Studio layouts—Race, Settings, and Qualy—use SimHub telemetr
 
 1. Download and extract the ZIP.
 2. In SimHub, open AZOM, select your connected MOZA wheel under **Devices**, and open **Files**. Upload and enable `01-race.mzdash`, `02-settings.mzdash`, and `03-qualy.mzdash`. Replace older Race and Qualy layouts so the shift cue uses the updated channel.
-3. In AZOM, open **Dashboard & Channels → Master Defaults → Manage**. Import `profiles/iRacing-MOZA-Channels.shmozachannels` and select **iRacing - MOZA Dashboard Channels**. This profile works with either supported wheel; its Settings and session formulas are included, so **Include global JS extensions** can stay off.
-4. Select the dashboard you want to use in AZOM, then start iRacing.
+3. In AZOM, open **Dashboard & Channels → Master Defaults → Manage**. Import `profiles/iRacing-MOZA-Channels.shmozachannels` and select **iRacing - MOZA Dashboard Channels**. This is the only profile needed for the recommended setup.
+4. In AZOM, turn on **Enable dashboard telemetry**, select an uploaded dashboard, and start iRacing.
 
 The Master Defaults profile applies to other iRacing dashboards that use the same channels. Select your usual profile when you use those dashboards. For the complete instructions and manual fallbacks, see the [installation guide](dashboards/INSTALL.md).
 
 ## Profiles and custom JavaScript
 
-The recommended setup above imports `profiles/iRacing-MOZA-Channels.shmozachannels` under **Master Defaults**. If you prefer a dashboard-specific wheel profile instead, import `profiles/iRacing-MOZA-Dashboards.shmozawheel` from the wheel's profile controls and select **iRacing - MOZA Dashboards** for each wheel.
+**No separate JavaScript install is needed.** The profile includes the JavaScript that drives Settings and the change notice. Leave **Include global JS extensions** off.
 
-You do **not** need to copy JavaScript files for the recommended profile: its Settings and session formulas are embedded, so leave **Include global JS extensions** off. Only for the optional manual helper-call formulas, copy `JavascriptExtensions/MozaDash.js` and `JavascriptExtensions/MozaDashConfig.js` from the extracted ZIP into SimHub's global `JavascriptExtensions` folder inside the SimHub installation, then restart SimHub. Enable **Include global JS extensions** when evaluating those helper-call formulas in AZOM. `MozaDashConfig.js` contains the editable palette and page settings; the imported profile embeds a snapshot, so rebuild and re-import the profile after changing those settings.
+- `profiles/iRacing-MOZA-Dashboards.shmozawheel` is an [alternative per-wheel profile](dashboards/INSTALL.md#optional-per-wheel-profile-instead-of-master-defaults), not a second import.
+- `MozaDash.js` and `MozaDashConfig.js` only need to be copied into SimHub if you're using the [manual helper-call formulas](dashboards/INSTALL.md#manual-fallback-for-adaptive-settings).
 
 ## More information
 
